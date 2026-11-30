@@ -1,0 +1,170 @@
+@page "/revision/practice"
+@layout Layout.StudentLayout
+@attribute [Authorize(Roles = Roles.Student)]
+@inject ICurrentUserService CurrentUser
+@inject IRevisionService RevisionService
+
+<PageTitle>Revision practice — EduQuest</PageTitle>
+
+<a class="back-link" href="/revision">← Revision Room</a>
+
+@if (Loading)
+{
+    <div class="eq-loading">Finding your next question…</div>
+}
+else if (Current is null)
+{
+    <div class="eq-empty">
+        <span class="emoji">🎉</span>
+        <h3>@(Answered > 0 ? "Revision session complete!" : "Nothing is due right now")</h3>
+        @if (Answered > 0)
+        {
+            <p>You revised @Answered question@(Answered == 1 ? "" : "s") and got @Correct right@(XpEarned > 0 ? $", earning {XpEarned} XP" : "").</p>
+        }
+        else
+        {
+            <p>Come back later: missed questions return on their scheduled day.</p>
+        }
+        <div class="btn-row" style="justify-content:center">
+            <a class="btn-eq" href="/revision">Back to the Revision Room</a>
+            <a class="btn-eq secondary" href="/student/play">Play a game</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="game-head">
+        <div>
+            <span class="eyebrow">Revision · @Current.CategoryName@(Current.TopicName is null ? "" : $" · {Current.TopicName}") · @Current.LevelName</span>
+            <h1>@(SpecificReview ? "Practise this question" : $"{Current.RemainingDue} question{(Current.RemainingDue == 1 ? "" : "s")} due")</h1>
+        </div>
+        @if (Answered > 0)
+        {
+            <span class="score-pill">✔ @Correct/@Answered</span>
+        }
+    </div>
+
+    @if (!string.IsNullOrEmpty(Error))
+    {
+        <div class="eq-alert error" role="alert" style="margin-bottom:1rem">@Error</div>
+    }
+
+    <QuestionCard Question="Current.Question"
+                  Feedback="Result?.Feedback"
+                  @bind-SelectedOptionId="SelectedOptionId"
+                  OnValidate="SubmitAsync"
+                  Busy="Busy"
+                  ShowRevisionHint="false">
+        <Actions>
+            @if (Result is not null)
+            {
+                <span class="chip @(Result.Mastered ? "success" : "info")" style="align-self:center">
+                    @(Result.Mastered ? "🏅 Mastered!" : $"Next review: {Result.NextReviewDate.ToLocalTime():MMM d}")
+                    @(Result.XpEarned > 0 ? $" · +{Result.XpEarned} XP" : "")
+                </span>
+            }
+            @if (SpecificReview)
+            {
+                <a class="btn-eq secondary" href="/revision">Done</a>
+                <button type="button" class="btn-eq" @onclick="ContinueWithDueAsync">Revise due questions →</button>
+            }
+            else
+            {
+                <button type="button" class="btn-eq lg" @onclick="NextAsync">Next →</button>
+            }
+        </Actions>
+    </QuestionCard>
+}
+
+@code {
+    [SupplyParameterFromQuery(Name = "review")] public int? ReviewId { get; set; }
+
+    private RevisionPracticeQuestion? Current;
+    private RevisionAnswerResult? Result;
+    private readonly List<int> Done = new();
+    private string PlayerId = string.Empty;
+    private int SelectedOptionId;
+    private int Answered;
+    private int Correct;
+    private int XpEarned;
+    private bool Loading = true;
+    private bool Busy;
+    private bool SpecificReview;
+    private string? Error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            PlayerId = await CurrentUser.RequireUserIdAsync();
+            if (ReviewId is { } reviewId)
+            {
+                Current = await RevisionService.GetPracticeQuestionAsync(PlayerId, reviewId);
+                SpecificReview = Current is not null;
+            }
+
+            Current ??= await RevisionService.GetNextDueQuestionAsync(PlayerId);
+        }
+        catch (Exception)
+        {
+            Error = "The revision question could not be loaded.";
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+
+    private async Task SubmitAsync()
+    {
+        if (Current is null || SelectedOptionId == 0 || Busy || Result is not null)
+        {
+            return;
+        }
+
+        Busy = true;
+        Error = null;
+        try
+        {
+            Result = await RevisionService.SubmitRevisionAnswerAsync(PlayerId, Current.ReviewId, SelectedOptionId);
+            Done.Add(Current.ReviewId);
+            Answered++;
+            if (Result.Feedback.IsCorrect) Correct++;
+            XpEarned += Result.XpEarned;
+        }
+        catch (Exception)
+        {
+            Error = "Your answer could not be saved. Please try again.";
+        }
+        finally
+        {
+            Busy = false;
+        }
+    }
+
+    private async Task NextAsync()
+    {
+        Loading = true;
+        Result = null;
+        SelectedOptionId = 0;
+        try
+        {
+            Current = await RevisionService.GetNextDueQuestionAsync(PlayerId, Done);
+        }
+        catch (Exception)
+        {
+            Error = "The next question could not be loaded.";
+            Current = null;
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+
+    private Task ContinueWithDueAsync()
+    {
+        SpecificReview = false;
+        return NextAsync();
+    }
+}

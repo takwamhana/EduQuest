@@ -1,0 +1,164 @@
+@page "/category/{CategoryId:int}"
+@layout Layout.StudentLayout
+@attribute [Authorize(Roles = Roles.Student)]
+@inject ICurrentUserService CurrentUser
+@inject ICategoryService CategoryService
+@inject ITopicService TopicService
+@inject ILevelService LevelService
+@inject IAnalyticsService AnalyticsService
+@inject NavigationManager Navigation
+
+<PageTitle>@(Category?.Name ?? "Subject") — EduQuest</PageTitle>
+
+<a class="back-link" href="/student/play">← All subjects</a>
+
+@if (Loading)
+{
+    <div class="eq-loading">Loading subject…</div>
+}
+else if (Category is null)
+{
+    <div class="eq-empty"><span class="emoji">😕</span><h3>Subject not found</h3>This subject doesn't exist or is no longer available.</div>
+}
+else
+{
+    <section class="eq-card">
+        <div class="category-hero">
+            <div class="art" aria-hidden="true">@Category.Icon</div>
+            <div>
+                <span class="eyebrow">Your adventure starts here</span>
+                <h1>@Category.Name</h1>
+                <p class="muted" style="margin:0">@Category.Description</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section eq-card">
+        <div class="eq-card-header">
+            <div><span class="eyebrow">Step 1</span><h2>Choose a topic</h2></div>
+        </div>
+        <div class="choice-grid">
+            <button type="button" class="choice @(SelectedTopicId is null ? "selected" : "")" @onclick="() => SelectTopic(null)">
+                <strong>🌈 All topics</strong>
+                <small>A mix of every @Category.Name topic</small>
+                <span class="chip neutral">@CountFor(null, null) questions</span>
+            </button>
+            @foreach (var topic in Topics)
+            {
+                var performance = Performance.FirstOrDefault(p => p.TopicId == topic.Id);
+                <button type="button" class="choice @(SelectedTopicId == topic.Id ? "selected" : "")" @onclick="() => SelectTopic(topic.Id)" disabled="@(CountFor(topic.Id, null) == 0)">
+                    <strong>@topic.Name</strong>
+                    <small>@topic.Description</small>
+                    @if (performance is not null)
+                    {
+                        <span class="chip @(performance.Percent >= 70 ? "success" : performance.Percent >= 50 ? "warning" : "danger")">@performance.Percent% · @performance.BandLabel</span>
+                    }
+                    else
+                    {
+                        <span class="chip neutral">@CountFor(topic.Id, null) questions</span>
+                    }
+                </button>
+            }
+        </div>
+    </section>
+
+    <section class="section eq-card">
+        <div class="eq-card-header">
+            <div><span class="eyebrow">Step 2</span><h2>Choose a difficulty</h2></div>
+        </div>
+        <div class="choice-grid">
+            @foreach (var level in Levels)
+            {
+                var count = CountFor(SelectedTopicId, level.Id);
+                <button type="button" class="choice @(SelectedLevelId == level.Id ? "selected" : "")" disabled="@(count == 0)" @onclick="() => SelectedLevelId = level.Id">
+                    <strong>
+                        @level.Name
+                        <span class="level-dots" aria-hidden="true">
+                            @for (var d = 1; d <= Math.Min(3, Levels.Count); d++)
+                            {
+                                <i class="@(d <= level.LevelNumber ? "on" : "")"></i>
+                            }
+                        </span>
+                    </strong>
+                    <small>@(count == 0 ? "No questions yet" : $"{count} questions available · {Math.Min(count, GameSettings.QuestionsPerSession)} per game")</small>
+                </button>
+            }
+        </div>
+
+        <div class="start-bar">
+            <span class="muted small">
+                <strong style="color:var(--eq-text)">@(SelectedTopicName ?? "All topics")</strong>
+                · @(Levels.FirstOrDefault(l => l.Id == SelectedLevelId)?.Name ?? "Choose a difficulty")
+            </span>
+            <button type="button" class="btn-eq lg" disabled="@(SelectedLevelId == 0 || CountFor(SelectedTopicId, SelectedLevelId) == 0)" @onclick="Start">Start the game →</button>
+        </div>
+    </section>
+}
+
+@code {
+    [Parameter] public int CategoryId { get; set; }
+    [SupplyParameterFromQuery(Name = "topic")] public int? TopicQuery { get; set; }
+    [Inject] private EduQuest.Application.Settings.GameSettings GameSettings { get; set; } = null!;
+
+    private Category? Category;
+    private IReadOnlyList<Topic> Topics = Array.Empty<Topic>();
+    private List<Level> Levels = new();
+    private IReadOnlyDictionary<(int? TopicId, int LevelId), int> Counts = new Dictionary<(int?, int), int>();
+    private IReadOnlyList<TopicPerformance> Performance = Array.Empty<TopicPerformance>();
+    private int? SelectedTopicId;
+    private int SelectedLevelId;
+    private bool Loading = true;
+
+    private string? SelectedTopicName => Topics.FirstOrDefault(t => t.Id == SelectedTopicId)?.Name;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        Loading = true;
+        try
+        {
+            var category = await CategoryService.GetCategoryByIdAsync(CategoryId);
+            Category = category is { IsActive: true } ? category : null;
+            if (Category is null)
+            {
+                return;
+            }
+
+            Topics = await TopicService.GetActiveTopicsAsync(CategoryId);
+            Levels = (await LevelService.GetAllLevelsAsync()).ToList();
+            Counts = await TopicService.GetPlayableCountsAsync(CategoryId);
+            Performance = await AnalyticsService.GetTopicPerformanceAsync(await CurrentUser.RequireUserIdAsync(), CategoryId);
+
+            SelectedTopicId = TopicQuery is { } t && Topics.Any(topic => topic.Id == t) ? t : null;
+            SelectedLevelId = Levels.FirstOrDefault(level => CountFor(SelectedTopicId, level.Id) > 0)?.Id ?? 0;
+        }
+        catch (Exception)
+        {
+            Category = null;
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+
+    private void SelectTopic(int? topicId)
+    {
+        SelectedTopicId = topicId;
+        if (CountFor(topicId, SelectedLevelId) == 0)
+        {
+            SelectedLevelId = Levels.FirstOrDefault(level => CountFor(topicId, level.Id) > 0)?.Id ?? 0;
+        }
+    }
+
+    /// <summary>Playable questions for a topic (null = all topics) and a level (null = all levels).</summary>
+    private int CountFor(int? topicId, int? levelId) =>
+        Counts.Where(entry => (topicId is null || entry.Key.TopicId == topicId) && (levelId is null || entry.Key.LevelId == levelId))
+              .Where(entry => topicId is not null || entry.Key.TopicId is null || Topics.Any(t => t.Id == entry.Key.TopicId))
+              .Sum(entry => entry.Value);
+
+    private void Start()
+    {
+        var url = $"/game/{CategoryId}/{SelectedLevelId}" + (SelectedTopicId is { } topic ? $"?topic={topic}" : "");
+        Navigation.NavigateTo(url);
+    }
+}

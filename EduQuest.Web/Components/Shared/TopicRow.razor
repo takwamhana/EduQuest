@@ -1,0 +1,38 @@
+<div class="topic-row">
+    <div class="name">
+        <strong>@Topic.TopicName</strong>
+        <small>@Topic.CategoryName · @Topic.Answered answer@(Topic.Answered == 1 ? "" : "s")</small>
+    </div>
+    <div class="bar">
+        <ProgressBar Value="Topic.Percent" Label="@($"{Topic.TopicName} success rate")" Tone="@ToneFor(Topic.Band)" />
+        <div style="margin-top:.3rem;display:flex;gap:.35rem;flex-wrap:wrap">
+            <span class="chip @ChipFor(Topic.Band)">@Topic.BandLabel</span>
+            @if (Topic.Trend is { } trend && trend != 0)
+            {
+                <span class="chip @(trend > 0 ? "success" : "danger")" title="Last 10 answers compared with earlier answers">@(trend > 0 ? "▲" : "▼") @Math.Abs(trend) pts</span>
+            }
+        </div>
+    </div>
+    <span class="pct">@Topic.Percent%</span>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public TopicPerformance Topic { get; set; } = null!;
+
+    private static string ToneFor(PerformanceBand band) => band switch
+    {
+        PerformanceBand.Excellent or PerformanceBand.Good => "success",
+        PerformanceBand.NeedsPractice => "warning",
+        PerformanceBand.NeedsReview => "danger",
+        _ => ""
+    };
+
+    private static string ChipFor(PerformanceBand band) => band switch
+    {
+        PerformanceBand.Excellent => "success",
+        PerformanceBand.Good => "info",
+        PerformanceBand.NeedsPractice => "warning",
+        PerformanceBand.NeedsReview => "danger",
+        _ => "neutral"
+    };
+}

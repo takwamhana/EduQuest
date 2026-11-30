@@ -1,0 +1,30 @@
+@if (Visible)
+{
+    <div class="eq-modal-backdrop" @onclick="Cancel">
+        <div class="eq-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" @onclick:stopPropagation="true">
+            <h2 id="confirm-title">@Title</h2>
+            <p class="muted">@Message</p>
+            @ChildContent
+            <div class="btn-row">
+                <button type="button" class="btn-eq secondary" @onclick="Cancel" disabled="@Busy">@CancelText</button>
+                <button type="button" class="btn-eq @(Danger ? "danger" : "")" @onclick="Confirm" disabled="@Busy">@ConfirmText</button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public bool Visible { get; set; }
+    [Parameter] public string Title { get; set; } = "Are you sure?";
+    [Parameter] public string Message { get; set; } = string.Empty;
+    [Parameter] public string ConfirmText { get; set; } = "Confirm";
+    [Parameter] public string CancelText { get; set; } = "Cancel";
+    [Parameter] public bool Danger { get; set; }
+    [Parameter] public bool Busy { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public EventCallback OnConfirm { get; set; }
+    [Parameter] public EventCallback OnCancel { get; set; }
+
+    private Task Confirm() => OnConfirm.InvokeAsync();
+    private Task Cancel() => Busy ? Task.CompletedTask : OnCancel.InvokeAsync();
+}

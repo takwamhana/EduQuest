@@ -1,0 +1,252 @@
+@page "/admin/questions"
+@layout Layout.AdminLayout
+@attribute [Authorize(Roles = Roles.Admin)]
+@inject IQuestionService QuestionService
+@inject ICategoryService CategoryService
+@inject ITopicService TopicService
+@inject ILevelService LevelService
+
+<PageTitle>Questions — EduQuest admin</PageTitle>
+
+<div class="page-header">
+    <div><span class="eyebrow">Content</span><h1>Question bank ❓</h1><p>@(Result?.TotalCount ?? 0) question@(Result?.TotalCount == 1 ? "" : "s") match the current filters.</p></div>
+    <div class="btn-row">
+        <a class="btn-eq secondary" href="/admin/import">Import JSON</a>
+        <a class="btn-eq" href="/admin/questions/new">＋ New question</a>
+    </div>
+</div>
+
+@if (Message is not null)
+{
+    <div class="eq-alert @(MessageIsError ? "error" : "success")" role="status">@Message</div>
+}
+
+<section class="eq-card" style="margin-bottom:1rem">
+    <div class="toolbar">
+        <div class="eq-field grow">
+            <label for="q-search">Search</label>
+            <input id="q-search" class="eq-input" placeholder="Question or explanation text…" @bind="Filter.Search" @bind:event="oninput" @onkeydown="OnSearchKey" />
+        </div>
+        <div class="eq-field">
+            <label for="q-cat">Category</label>
+            <select id="q-cat" value="@(Filter.CategoryId?.ToString() ?? "")" @onchange="OnCategoryChanged">
+                <option value="">All</option>
+                @foreach (var category in Categories)
+                {
+                    <option value="@category.Id">@category.Name</option>
+                }
+            </select>
+        </div>
+        <div class="eq-field">
+            <label for="q-topic">Topic</label>
+            <select id="q-topic" value="@(Filter.TopicId?.ToString() ?? "")" @onchange="args => SetAndSearch(() => Filter.TopicId = ParseId(args))" disabled="@(Filter.CategoryId is null)">
+                <option value="">All</option>
+                @foreach (var topic in Topics)
+                {
+                    <option value="@topic.Id">@topic.Name</option>
+                }
+            </select>
+        </div>
+        <div class="eq-field">
+            <label for="q-level">Level</label>
+            <select id="q-level" value="@(Filter.LevelId?.ToString() ?? "")" @onchange="args => SetAndSearch(() => Filter.LevelId = ParseId(args))">
+                <option value="">All</option>
+                @foreach (var level in Levels)
+                {
+                    <option value="@level.Id">@level.Name</option>
+                }
+            </select>
+        </div>
+        <div class="eq-field">
+            <label for="q-status">Status</label>
+            <select id="q-status" value="@(Filter.IsActive?.ToString() ?? "")" @onchange="args => SetAndSearch(() => Filter.IsActive = bool.TryParse(args.Value?.ToString(), out var b) ? b : null)">
+                <option value="">All</option>
+                <option value="True">Active</option>
+                <option value="False">Inactive</option>
+            </select>
+        </div>
+        <button type="button" class="btn-eq" @onclick="() => SearchAsync(1)">Search</button>
+    </div>
+</section>
+
+@if (Loading)
+{
+    <div class="eq-loading">Loading questions…</div>
+}
+else if (Result is null || Result.Items.Count == 0)
+{
+    <div class="eq-empty"><span class="emoji">🔍</span>No questions match these filters.</div>
+}
+else
+{
+    <div class="eq-card flush">
+        <div class="table-wrap">
+            <table class="eq-table">
+                <thead><tr><th>Question</th><th>Category / topic</th><th>Level</th><th>Options</th><th>Played</th><th>Status</th><th class="text-right">Actions</th></tr></thead>
+                <tbody>
+                    @foreach (var item in Result.Items)
+                    {
+                        <tr>
+                            <td class="cell-text">
+                                <a href="/admin/questions/@item.Id" style="color:inherit;font-weight:700;text-decoration:none">@item.Text</a>
+                                @if (!item.HasExplanation)
+                                {
+                                    <div><span class="chip warning">No explanation</span></div>
+                                }
+                            </td>
+                            <td>@item.CategoryName<div class="small muted">@(item.TopicName ?? "No topic")</div></td>
+                            <td>@item.LevelName</td>
+                            <td>@item.OptionCount</td>
+                            <td>@item.TimesAnswered</td>
+                            <td><span class="chip @(item.IsActive ? "success" : "neutral")">@(item.IsActive ? "Active" : "Inactive")</span></td>
+                            <td>
+                                <div class="actions">
+                                    <a class="btn-eq secondary sm" href="/admin/questions/@item.Id">Edit</a>
+                                    <button type="button" class="btn-eq ghost sm" @onclick="() => ToggleAsync(item)">@(item.IsActive ? "Deactivate" : "Activate")</button>
+                                    <button type="button" class="btn-eq danger soft sm" @onclick="() => PendingDelete = item">Delete</button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="pager">
+            <span class="small muted">Page @Result.Page of @Result.TotalPages</span>
+            <div class="btn-row">
+                <button type="button" class="btn-eq secondary sm" disabled="@(Result.Page <= 1)" @onclick="() => SearchAsync(Result.Page - 1)">← Previous</button>
+                <button type="button" class="btn-eq secondary sm" disabled="@(Result.Page >= Result.TotalPages)" @onclick="() => SearchAsync(Result.Page + 1)">Next →</button>
+            </div>
+        </div>
+    </div>
+}
+
+<ConfirmDialog Visible="PendingDelete is not null"
+               Title="Delete this question?"
+               Message="A question that never appeared in a game is permanently deleted. If students have already seen it, it is deactivated instead so their history stays intact."
+               ConfirmText="Delete"
+               Danger="true"
+               Busy="Busy"
+               OnConfirm="DeleteAsync"
+               OnCancel="() => PendingDelete = null">
+    <p style="font-weight:700">“@PendingDelete?.Text”</p>
+</ConfirmDialog>
+
+@code {
+    [SupplyParameterFromQuery(Name = "category")] public int? CategoryQuery { get; set; }
+    [SupplyParameterFromQuery(Name = "topic")] public int? TopicQuery { get; set; }
+    [SupplyParameterFromQuery(Name = "level")] public int? LevelQuery { get; set; }
+
+    private readonly QuestionFilter Filter = new() { PageSize = 20 };
+    private IReadOnlyList<Category> Categories = Array.Empty<Category>();
+    private IReadOnlyList<Topic> Topics = Array.Empty<Topic>();
+    private IReadOnlyList<Level> Levels = Array.Empty<Level>();
+    private PagedResult<QuestionListItem>? Result;
+    private QuestionListItem? PendingDelete;
+    private bool Loading = true;
+    private bool Busy;
+    private string? Message;
+    private bool MessageIsError;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            Categories = (await CategoryService.GetAllCategoriesAsync()).OrderBy(c => c.Name).ToList();
+            Levels = (await LevelService.GetAllLevelsAsync()).ToList();
+            Filter.CategoryId = CategoryQuery;
+            Filter.LevelId = LevelQuery;
+            if (CategoryQuery is { } categoryId)
+            {
+                Topics = await TopicService.GetTopicsForCategoryAsync(categoryId);
+                Filter.TopicId = TopicQuery;
+            }
+        }
+        catch (Exception)
+        {
+            Show("The filters could not be loaded.", true);
+        }
+
+        await SearchAsync(1);
+    }
+
+    private async Task SearchAsync(int page)
+    {
+        Loading = true;
+        try
+        {
+            Filter.Page = page;
+            Result = await QuestionService.SearchAsync(Filter);
+        }
+        catch (Exception)
+        {
+            Show("The questions could not be loaded.", true);
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+
+    private async Task OnSearchKey(KeyboardEventArgs args)
+    {
+        if (args.Key == "Enter") await SearchAsync(1);
+    }
+
+    private async Task OnCategoryChanged(ChangeEventArgs args)
+    {
+        Filter.CategoryId = ParseId(args);
+        Filter.TopicId = null;
+        Topics = Filter.CategoryId is { } id ? await TopicService.GetTopicsForCategoryAsync(id) : Array.Empty<Topic>();
+        await SearchAsync(1);
+    }
+
+    private async Task SetAndSearch(Action apply)
+    {
+        apply();
+        await SearchAsync(1);
+    }
+
+    private static int? ParseId(ChangeEventArgs args) => int.TryParse(args.Value?.ToString(), out var id) ? id : null;
+
+    private async Task ToggleAsync(QuestionListItem item)
+    {
+        try
+        {
+            await QuestionService.SetActiveAsync(item.Id, !item.IsActive);
+            Show(item.IsActive ? "Question deactivated: it will no longer appear in new games." : "Question activated.", false);
+            await SearchAsync(Filter.Page);
+        }
+        catch (Exception)
+        {
+            Show("The question could not be updated.", true);
+        }
+    }
+
+    private async Task DeleteAsync()
+    {
+        if (PendingDelete is null) return;
+        Busy = true;
+        try
+        {
+            var result = await QuestionService.DeleteOrDeactivateAsync(PendingDelete.Id);
+            Show(result.Message, result.Outcome == DeleteOutcome.NotFound);
+            await SearchAsync(Filter.Page);
+        }
+        catch (Exception)
+        {
+            Show("The question could not be deleted.", true);
+        }
+        finally
+        {
+            Busy = false;
+            PendingDelete = null;
+        }
+    }
+
+    private void Show(string message, bool isError)
+    {
+        Message = message;
+        MessageIsError = isError;
+    }
+}

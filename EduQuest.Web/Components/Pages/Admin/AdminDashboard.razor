@@ -1,0 +1,130 @@
+@page "/admin/dashboard"
+@layout Layout.AdminLayout
+@attribute [Authorize(Roles = Roles.Admin)]
+@inject IAnalyticsService AnalyticsService
+
+<PageTitle>Administration — EduQuest</PageTitle>
+
+<div class="page-header">
+    <div>
+        <span class="eyebrow">Administration</span>
+        <h1>Platform statistics 📊</h1>
+        <p>Live figures from the EduQuest database.</p>
+    </div>
+    <div class="btn-row">
+        <a class="btn-eq" href="/admin/questions/new">＋ New question</a>
+        <a class="btn-eq secondary" href="/admin/import">Import questions</a>
+    </div>
+</div>
+
+@if (Loading)
+{
+    <div class="eq-loading">Loading platform metrics…</div>
+}
+else if (Metrics is null)
+{
+    <div class="eq-alert error">The statistics could not be loaded.</div>
+}
+else
+{
+    <section class="eq-grid">
+        <StatTile Icon="👩‍🎓" Label="Registered students" Value="@Metrics.RegisteredStudents.ToString()" Hint="@($"{Metrics.ActiveStudentsLast7Days} active in the last 7 days")" />
+        <StatTile Icon="📚" Tone="orange" Label="Categories" Value="@Metrics.Categories.ToString()" Hint="@($"{Metrics.Topics} topics")" />
+        <StatTile Icon="❓" Tone="blue" Label="Questions" Value="@Metrics.Questions.ToString()" Hint="@($"{Metrics.ActiveQuestions} active")" />
+        <StatTile Icon="🎮" Tone="green" Label="Completed games" Value="@Metrics.CompletedGames.ToString()" />
+        <StatTile Icon="✍️" Tone="pink" Label="Answers submitted" Value="@Metrics.TotalAnswers.ToString()" Hint="@(Metrics.TotalAnswers == 0 ? "No answers yet" : $"{Metrics.OverallSuccessRate}% correct overall")" />
+        <StatTile Icon="🔁" Label="Reviews due" Value="@Metrics.DueReviews.ToString()" Hint="Across all students" />
+    </section>
+
+    <div class="section eq-grid two">
+        <section class="eq-card">
+            <div class="eq-card-header"><div><span class="eyebrow">Last 7 days</span><h2>Platform activity</h2></div></div>
+            @{
+                var max = Math.Max(1, Metrics.Last7Days.Max(day => day.GamesCompleted));
+            }
+            <div class="bar-chart" role="img" aria-label="Completed games per day over the last 7 days">
+                @foreach (var day in Metrics.Last7Days)
+                {
+                    <div class="bar" title="@day.Day.ToString("ddd MMM d"): @day.GamesCompleted games, @day.Answers answers">
+                        <b>@day.GamesCompleted</b>
+                        <span class="fill" style="height:@(day.GamesCompleted * 100 / max)%"></span>
+                        <small>@day.Day.ToString("ddd")</small>
+                    </div>
+                }
+            </div>
+            <p class="small muted" style="margin:.75rem 0 0">Completed games per day (UTC). Answers this week: @Metrics.Last7Days.Sum(day => day.Answers).</p>
+        </section>
+
+        <section class="eq-card flush">
+            <div class="eq-card-header" style="padding:1.25rem 1.25rem 0"><div><span class="eyebrow">Content</span><h2>Questions by category</h2></div></div>
+            <div class="table-wrap">
+                <table class="eq-table">
+                    <thead><tr><th>Category</th><th>Active</th><th>Inactive</th><th></th></tr></thead>
+                    <tbody>
+                        @foreach (var row in Metrics.QuestionsByCategory)
+                        {
+                            <tr>
+                                <td><strong>@row.CategoryName</strong></td>
+                                <td>@row.Active</td>
+                                <td>@row.Inactive</td>
+                                <td class="text-right"><a class="btn-eq ghost sm" href="/admin/questions?category=@row.CategoryId">View</a></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <section class="section eq-card flush">
+        <div class="eq-card-header" style="padding:1.25rem 1.25rem 0">
+            <div><span class="eyebrow">Content quality</span><h2>Most missed questions</h2></div>
+        </div>
+        @if (Metrics.MostMissedQuestions.Count == 0)
+        {
+            <div style="padding:0 1.25rem 1.25rem"><div class="eq-empty">Not enough answers yet (each question needs at least 3).</div></div>
+        }
+        else
+        {
+            <div class="table-wrap">
+                <table class="eq-table">
+                    <thead><tr><th>Question</th><th>Category</th><th>Answers</th><th>Wrong</th><th></th></tr></thead>
+                    <tbody>
+                        @foreach (var question in Metrics.MostMissedQuestions)
+                        {
+                            <tr>
+                                <td class="cell-text">@question.Text</td>
+                                <td>@question.CategoryName</td>
+                                <td>@question.Answered</td>
+                                <td><span class="chip danger">@question.WrongPercent%</span></td>
+                                <td class="text-right"><a class="btn-eq ghost sm" href="/admin/questions/@question.QuestionId">Review</a></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p class="small muted" style="padding:0 1.25rem 1rem;margin:0">A very high error rate can point to a confusing question, a wrong answer key or a difficulty mismatch.</p>
+        }
+    </section>
+}
+
+@code {
+    private AdminDashboardMetrics? Metrics;
+    private bool Loading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            Metrics = await AnalyticsService.GetAdminMetricsAsync();
+        }
+        catch (Exception)
+        {
+            Metrics = null;
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+}

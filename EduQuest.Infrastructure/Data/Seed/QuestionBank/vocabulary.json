@@ -1,0 +1,2057 @@
+{
+  "categories": [
+    {
+      "name": "Vocabulary",
+      "description": "Discover new words, master spelling and understand how words relate.",
+      "icon": "📚",
+      "topics": [
+        {
+          "name": "Synonyms",
+          "description": "Find words with the same or similar meaning.",
+          "questions": [
+            {
+              "level": 1,
+              "text": "Which word is a synonym of 'happy'?",
+              "options": [
+                "glad",
+                "yell",
+                "close",
+                "unhappy"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Glad' and 'happy' both mean feeling pleased."
+            },
+            {
+              "level": 1,
+              "text": "Which word is a synonym of 'big'?",
+              "options": [
+                "large",
+                "yell",
+                "simple",
+                "start"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Large' and 'big' both mean of great size."
+            },
+            {
+              "level": 1,
+              "text": "Which word is a synonym of 'small'?",
+              "options": [
+                "little",
+                "clever",
+                "large",
+                "close"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Little' and 'small' both mean not large."
+            },
+            {
+              "level": 1,
+              "text": "Which word is a synonym of 'fast'?",
+              "options": [
+                "quick",
+                "yell",
+                "gift",
+                "cross"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Quick' and 'fast' both mean moving with speed."
+            },
+            {
+              "level": 1,
+              "text": "Which word is a synonym of 'begin'?",
+              "options": [
+                "start",
+                "little",
+                "close",
+                "gift"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Start' and 'begin' both mean to set something going."
+            },
+            {
+              "level": 1,
+              "text": "Which word is a synonym of 'shut'?",
+              "options": [
+                "close",
+                "clever",
+                "start",
+                "glad"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Close' and 'shut' both mean to move something so it is not open."
+            },
+            {
+              "level": 1,
+              "text": "Which word is a synonym of 'angry'?",
+              "options": [
+                "cross",
+                "yell",
+                "gift",
+                "unhappy"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Cross' and 'angry' both mean annoyed or upset."
+            },
+            {
+              "level": 1,
+              "text": "Which word is a synonym of 'sad'?",
+              "options": [
+                "unhappy",
+                "yell",
+                "cross",
+                "quick"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Unhappy' and 'sad' both mean not feeling joy."
+            },
+            {
+              "level": 1,
+              "text": "Which word is a synonym of 'easy'?",
+              "options": [
+                "simple",
+                "close",
+                "little",
+                "quick"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Simple' and 'easy' both mean not difficult."
+            },
+            {
+              "level": 1,
+              "text": "Which word is a synonym of 'smart'?",
+              "options": [
+                "clever",
+                "cross",
+                "close",
+                "large"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Clever' and 'smart' both mean quick to learn and understand."
+            },
+            {
+              "level": 1,
+              "text": "Which word is a synonym of 'shout'?",
+              "options": [
+                "yell",
+                "start",
+                "gift",
+                "cross"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Yell' and 'shout' both mean to call out loudly."
+            },
+            {
+              "level": 1,
+              "text": "Which word is a synonym of 'present'?",
+              "options": [
+                "gift",
+                "unhappy",
+                "clever",
+                "start"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Gift' and 'present' both mean something given to someone."
+            },
+            {
+              "level": 2,
+              "text": "Which word is a synonym of 'brave'?",
+              "options": [
+                "courageous",
+                "well-known",
+                "error",
+                "weary"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Courageous' and 'brave' both mean ready to face danger."
+            },
+            {
+              "level": 2,
+              "text": "Which word is a synonym of 'ancient'?",
+              "options": [
+                "old",
+                "silent",
+                "courageous",
+                "complete"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Old' and 'ancient' both mean from a very long time ago."
+            },
+            {
+              "level": 2,
+              "text": "Which word is a synonym of 'difficult'?",
+              "options": [
+                "hard",
+                "huge",
+                "well-known",
+                "silent"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Hard' and 'difficult' both mean needing a lot of effort."
+            },
+            {
+              "level": 2,
+              "text": "Which word is a synonym of 'enormous'?",
+              "options": [
+                "huge",
+                "well-known",
+                "collect",
+                "weary"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Huge' and 'enormous' both mean extremely large."
+            },
+            {
+              "level": 2,
+              "text": "Which word is a synonym of 'quiet'?",
+              "options": [
+                "silent",
+                "collect",
+                "old",
+                "weary"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Silent' and 'quiet' both mean making little or no sound."
+            },
+            {
+              "level": 2,
+              "text": "Which word is a synonym of 'rich'?",
+              "options": [
+                "wealthy",
+                "huge",
+                "well-known",
+                "complete"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Wealthy' and 'rich' both mean having a lot of money."
+            },
+            {
+              "level": 2,
+              "text": "Which word is a synonym of 'scared'?",
+              "options": [
+                "afraid",
+                "hard",
+                "huge",
+                "old"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Afraid' and 'scared' both mean feeling fear."
+            },
+            {
+              "level": 2,
+              "text": "Which word is a synonym of 'tired'?",
+              "options": [
+                "weary",
+                "silent",
+                "huge",
+                "well-known"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Weary' and 'tired' both mean needing rest."
+            },
+            {
+              "level": 2,
+              "text": "Which word is a synonym of 'gather'?",
+              "options": [
+                "collect",
+                "wealthy",
+                "well-known",
+                "silent"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Collect' and 'gather' both mean to bring things together."
+            },
+            {
+              "level": 2,
+              "text": "Which word is a synonym of 'mistake'?",
+              "options": [
+                "error",
+                "courageous",
+                "afraid",
+                "well-known"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Error' and 'mistake' both mean something done wrongly."
+            },
+            {
+              "level": 2,
+              "text": "Which word is a synonym of 'famous'?",
+              "options": [
+                "well-known",
+                "old",
+                "complete",
+                "courageous"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Well-known' and 'famous' both mean known by many people."
+            },
+            {
+              "level": 2,
+              "text": "Which word is a synonym of 'finish'?",
+              "options": [
+                "complete",
+                "courageous",
+                "hard",
+                "old"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Complete' and 'finish' both mean to bring something to an end."
+            },
+            {
+              "level": 3,
+              "text": "Which word is a synonym of 'abundant'?",
+              "options": [
+                "plentiful",
+                "unwilling",
+                "weak",
+                "frank"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Plentiful' and 'abundant' both mean existing in large amounts."
+            },
+            {
+              "level": 3,
+              "text": "Which word is a synonym of 'candid'?",
+              "options": [
+                "frank",
+                "weak",
+                "hard-working",
+                "plentiful"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Frank' and 'candid' both mean honest and direct."
+            },
+            {
+              "level": 3,
+              "text": "Which word is a synonym of 'diligent'?",
+              "options": [
+                "hard-working",
+                "calm",
+                "kind",
+                "watchful"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Hard-working' and 'diligent' both mean showing steady effort."
+            },
+            {
+              "level": 3,
+              "text": "Which word is a synonym of 'fragile'?",
+              "options": [
+                "delicate",
+                "kind",
+                "outdated",
+                "unwilling"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Delicate' and 'fragile' both mean easily broken."
+            },
+            {
+              "level": 3,
+              "text": "Which word is a synonym of 'obsolete'?",
+              "options": [
+                "outdated",
+                "plentiful",
+                "kind",
+                "weak"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Outdated' and 'obsolete' both mean no longer used."
+            },
+            {
+              "level": 3,
+              "text": "Which word is a synonym of 'reluctant'?",
+              "options": [
+                "unwilling",
+                "frank",
+                "weak",
+                "kind"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Unwilling' and 'reluctant' both mean not wanting to do something."
+            },
+            {
+              "level": 3,
+              "text": "Which word is a synonym of 'serene'?",
+              "options": [
+                "calm",
+                "watchful",
+                "kind",
+                "unwilling"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Calm' and 'serene' both mean peaceful and untroubled."
+            },
+            {
+              "level": 3,
+              "text": "Which word is a synonym of 'meticulous'?",
+              "options": [
+                "thorough",
+                "delicate",
+                "frank",
+                "hard-working"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Thorough' and 'meticulous' both mean paying great attention to detail."
+            },
+            {
+              "level": 3,
+              "text": "Which word is a synonym of 'benevolent'?",
+              "options": [
+                "kind",
+                "watchful",
+                "calm",
+                "frank"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Kind' and 'benevolent' both mean well-meaning and generous."
+            },
+            {
+              "level": 3,
+              "text": "Which word is a synonym of 'ambiguous'?",
+              "options": [
+                "unclear",
+                "weak",
+                "outdated",
+                "unwilling"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Unclear' and 'ambiguous' both mean having more than one possible meaning."
+            },
+            {
+              "level": 3,
+              "text": "Which word is a synonym of 'vigilant'?",
+              "options": [
+                "watchful",
+                "calm",
+                "hard-working",
+                "frank"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Watchful' and 'vigilant' both mean carefully looking out for danger."
+            },
+            {
+              "level": 3,
+              "text": "Which word is a synonym of 'feeble'?",
+              "options": [
+                "weak",
+                "thorough",
+                "unwilling",
+                "delicate"
+              ],
+              "correctIndex": 0,
+              "explanation": "A synonym has the same or nearly the same meaning. 'Weak' and 'feeble' both mean lacking strength."
+            }
+          ]
+        },
+        {
+          "name": "Antonyms",
+          "description": "Find words with opposite meanings.",
+          "questions": [
+            {
+              "level": 1,
+              "text": "Which word is the opposite of 'hot'?",
+              "options": [
+                "cold",
+                "closed",
+                "quiet",
+                "night"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Hot' means having a high temperature, so its opposite is 'cold'."
+            },
+            {
+              "level": 1,
+              "text": "Which word is the opposite of 'up'?",
+              "options": [
+                "down",
+                "short",
+                "quiet",
+                "late"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Up' means towards a higher place, so its opposite is 'down'."
+            },
+            {
+              "level": 1,
+              "text": "Which word is the opposite of 'open'?",
+              "options": [
+                "closed",
+                "short",
+                "quiet",
+                "empty"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Open' means not shut, so its opposite is 'closed'."
+            },
+            {
+              "level": 1,
+              "text": "Which word is the opposite of 'happy'?",
+              "options": [
+                "sad",
+                "closed",
+                "short",
+                "late"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Happy' means feeling pleased, so its opposite is 'sad'."
+            },
+            {
+              "level": 1,
+              "text": "Which word is the opposite of 'full'?",
+              "options": [
+                "empty",
+                "dry",
+                "sad",
+                "slow"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Full' means holding as much as possible, so its opposite is 'empty'."
+            },
+            {
+              "level": 1,
+              "text": "Which word is the opposite of 'day'?",
+              "options": [
+                "night",
+                "slow",
+                "down",
+                "empty"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Day' means the time when it is light, so its opposite is 'night'."
+            },
+            {
+              "level": 1,
+              "text": "Which word is the opposite of 'early'?",
+              "options": [
+                "late",
+                "empty",
+                "dry",
+                "quiet"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Early' means before the usual time, so its opposite is 'late'."
+            },
+            {
+              "level": 1,
+              "text": "Which word is the opposite of 'wet'?",
+              "options": [
+                "dry",
+                "closed",
+                "late",
+                "slow"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Wet' means covered with water, so its opposite is 'dry'."
+            },
+            {
+              "level": 1,
+              "text": "Which word is the opposite of 'loud'?",
+              "options": [
+                "quiet",
+                "night",
+                "down",
+                "cold"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Loud' means making a lot of noise, so its opposite is 'quiet'."
+            },
+            {
+              "level": 1,
+              "text": "Which word is the opposite of 'tall'?",
+              "options": [
+                "short",
+                "lose",
+                "late",
+                "dry"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Tall' means of great height, so its opposite is 'short'."
+            },
+            {
+              "level": 1,
+              "text": "Which word is the opposite of 'fast'?",
+              "options": [
+                "slow",
+                "sad",
+                "dry",
+                "night"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Fast' means moving quickly, so its opposite is 'slow'."
+            },
+            {
+              "level": 1,
+              "text": "Which word is the opposite of 'win'?",
+              "options": [
+                "lose",
+                "slow",
+                "late",
+                "dry"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Win' means to come first in a game, so its opposite is 'lose'."
+            },
+            {
+              "level": 2,
+              "text": "Which word is the opposite of 'generous'?",
+              "options": [
+                "selfish",
+                "refuse",
+                "cowardly",
+                "decrease"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Generous' means happy to give and share, so its opposite is 'selfish'."
+            },
+            {
+              "level": 2,
+              "text": "Which word is the opposite of 'ancient'?",
+              "options": [
+                "modern",
+                "defeat",
+                "refuse",
+                "weak"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Ancient' means very old, so its opposite is 'modern'."
+            },
+            {
+              "level": 2,
+              "text": "Which word is the opposite of 'brave'?",
+              "options": [
+                "cowardly",
+                "decrease",
+                "selfish",
+                "sink"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Brave' means ready to face danger, so its opposite is 'cowardly'."
+            },
+            {
+              "level": 2,
+              "text": "Which word is the opposite of 'accept'?",
+              "options": [
+                "refuse",
+                "modern",
+                "sink",
+                "forget"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Accept' means to say yes to something, so its opposite is 'refuse'."
+            },
+            {
+              "level": 2,
+              "text": "Which word is the opposite of 'victory'?",
+              "options": [
+                "defeat",
+                "sink",
+                "forget",
+                "decrease"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Victory' means a win, so its opposite is 'defeat'."
+            },
+            {
+              "level": 2,
+              "text": "Which word is the opposite of 'increase'?",
+              "options": [
+                "decrease",
+                "selfish",
+                "modern",
+                "forget"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Increase' means to become larger, so its opposite is 'decrease'."
+            },
+            {
+              "level": 2,
+              "text": "Which word is the opposite of 'arrive'?",
+              "options": [
+                "depart",
+                "sink",
+                "selfish",
+                "modern"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Arrive' means to reach a place, so its opposite is 'depart'."
+            },
+            {
+              "level": 2,
+              "text": "Which word is the opposite of 'strong'?",
+              "options": [
+                "weak",
+                "cowardly",
+                "rude",
+                "defeat"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Strong' means having great power, so its opposite is 'weak'."
+            },
+            {
+              "level": 2,
+              "text": "Which word is the opposite of 'polite'?",
+              "options": [
+                "rude",
+                "selfish",
+                "refuse",
+                "decrease"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Polite' means having good manners, so its opposite is 'rude'."
+            },
+            {
+              "level": 2,
+              "text": "Which word is the opposite of 'expensive'?",
+              "options": [
+                "cheap",
+                "forget",
+                "sink",
+                "cowardly"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Expensive' means costing a lot of money, so its opposite is 'cheap'."
+            },
+            {
+              "level": 2,
+              "text": "Which word is the opposite of 'float'?",
+              "options": [
+                "sink",
+                "forget",
+                "cowardly",
+                "cheap"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Float' means to stay on the surface of water, so its opposite is 'sink'."
+            },
+            {
+              "level": 2,
+              "text": "Which word is the opposite of 'remember'?",
+              "options": [
+                "forget",
+                "defeat",
+                "refuse",
+                "rude"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Remember' means to keep in mind, so its opposite is 'forget'."
+            },
+            {
+              "level": 3,
+              "text": "Which word is the opposite of 'optimistic'?",
+              "options": [
+                "pessimistic",
+                "fake",
+                "permanent",
+                "criticise"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Optimistic' means expecting good things to happen, so its opposite is 'pessimistic'."
+            },
+            {
+              "level": 3,
+              "text": "Which word is the opposite of 'scarce'?",
+              "options": [
+                "abundant",
+                "contract",
+                "adversary",
+                "inferior"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Scarce' means in short supply, so its opposite is 'abundant'."
+            },
+            {
+              "level": 3,
+              "text": "Which word is the opposite of 'humble'?",
+              "options": [
+                "arrogant",
+                "adversary",
+                "rare",
+                "pessimistic"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Humble' means modest about yourself, so its opposite is 'arrogant'."
+            },
+            {
+              "level": 3,
+              "text": "Which word is the opposite of 'transparent'?",
+              "options": [
+                "opaque",
+                "abundant",
+                "compulsory",
+                "contract"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Transparent' means easy to see through, so its opposite is 'opaque'."
+            },
+            {
+              "level": 3,
+              "text": "Which word is the opposite of 'temporary'?",
+              "options": [
+                "permanent",
+                "rare",
+                "pessimistic",
+                "abundant"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Temporary' means lasting only a short time, so its opposite is 'permanent'."
+            },
+            {
+              "level": 3,
+              "text": "Which word is the opposite of 'voluntary'?",
+              "options": [
+                "compulsory",
+                "contract",
+                "adversary",
+                "rare"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Voluntary' means done by choice, so its opposite is 'compulsory'."
+            },
+            {
+              "level": 3,
+              "text": "Which word is the opposite of 'expand'?",
+              "options": [
+                "contract",
+                "abundant",
+                "compulsory",
+                "permanent"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Expand' means to become larger, so its opposite is 'contract'."
+            },
+            {
+              "level": 3,
+              "text": "Which word is the opposite of 'praise'?",
+              "options": [
+                "criticise",
+                "rare",
+                "inferior",
+                "abundant"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Praise' means to express approval, so its opposite is 'criticise'."
+            },
+            {
+              "level": 3,
+              "text": "Which word is the opposite of 'superior'?",
+              "options": [
+                "inferior",
+                "compulsory",
+                "permanent",
+                "criticise"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Superior' means higher in quality or rank, so its opposite is 'inferior'."
+            },
+            {
+              "level": 3,
+              "text": "Which word is the opposite of 'ally'?",
+              "options": [
+                "adversary",
+                "rare",
+                "abundant",
+                "fake"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Ally' means a friend or supporter, so its opposite is 'adversary'."
+            },
+            {
+              "level": 3,
+              "text": "Which word is the opposite of 'genuine'?",
+              "options": [
+                "fake",
+                "compulsory",
+                "abundant",
+                "opaque"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Genuine' means real and authentic, so its opposite is 'fake'."
+            },
+            {
+              "level": 3,
+              "text": "Which word is the opposite of 'frequent'?",
+              "options": [
+                "rare",
+                "fake",
+                "adversary",
+                "criticise"
+              ],
+              "correctIndex": 0,
+              "explanation": "An antonym has the opposite meaning. 'Frequent' means happening often, so its opposite is 'rare'."
+            }
+          ]
+        },
+        {
+          "name": "Spelling",
+          "description": "Choose the correctly spelled word.",
+          "questions": [
+            {
+              "level": 1,
+              "text": "Which is the correct spelling of the word that means: for the reason that?",
+              "options": [
+                "because",
+                "becuase",
+                "becos",
+                "beacuse"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'because'. Be-cause: the word ends with -cause."
+            },
+            {
+              "level": 1,
+              "text": "Which is the correct spelling of the word that means: a person you like and trust?",
+              "options": [
+                "friend",
+                "freind",
+                "frend",
+                "friendd"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'friend'. Remember 'fri-end': a friend is there until the end."
+            },
+            {
+              "level": 1,
+              "text": "Which is the correct spelling of the word that means: a place where children learn?",
+              "options": [
+                "school",
+                "skool",
+                "shcool",
+                "scool"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'school'. School begins with the letters 'sch'."
+            },
+            {
+              "level": 1,
+              "text": "Which is the correct spelling of the word that means: men, women and children?",
+              "options": [
+                "people",
+                "peeple",
+                "poeple",
+                "pepole"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'people'. 'People' has the letters 'eo' in the middle: p-e-o-p-l-e."
+            },
+            {
+              "level": 1,
+              "text": "Which is the correct spelling of the word that means: small in size?",
+              "options": [
+                "little",
+                "littel",
+                "litle",
+                "littl"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'little'. 'Little' has a double t and ends in -le."
+            },
+            {
+              "level": 1,
+              "text": "Which is the correct spelling of the word that means: the day after Tuesday?",
+              "options": [
+                "Wednesday",
+                "Wensday",
+                "Wednsday",
+                "Wedensday"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'Wednesday'. Say it slowly to spell it: Wed-nes-day."
+            },
+            {
+              "level": 1,
+              "text": "Which is the correct spelling of the word that means: the past tense of 'say'?",
+              "options": [
+                "said",
+                "sed",
+                "siad",
+                "sayd"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'said'. 'Said' is spelled s-a-i-d, even though it sounds like 'sed'."
+            },
+            {
+              "level": 1,
+              "text": "Which is the correct spelling of the word that means: the time when it is dark?",
+              "options": [
+                "night",
+                "nite",
+                "nigth",
+                "niht"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'night'. 'Night' uses the silent 'gh': n-i-g-h-t."
+            },
+            {
+              "level": 1,
+              "text": "Which is the correct spelling of the word that means: the clear liquid we drink?",
+              "options": [
+                "water",
+                "watter",
+                "woter",
+                "watr"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'water'. 'Water' has one t: w-a-t-e-r."
+            },
+            {
+              "level": 1,
+              "text": "Which is the correct spelling of the word that means: a building where people live?",
+              "options": [
+                "house",
+                "hous",
+                "howse",
+                "huose"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'house'. 'House' is spelled h-o-u-s-e, with 'ou' making the 'ow' sound."
+            },
+            {
+              "level": 1,
+              "text": "Which is the correct spelling of the word that means: a living creature such as a dog or a lion?",
+              "options": [
+                "animal",
+                "animle",
+                "anamal",
+                "aminal"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'animal'. Break it into syllables: an-i-mal."
+            },
+            {
+              "level": 1,
+              "text": "Which is the correct spelling of the word that means: feeling pleased?",
+              "options": [
+                "happy",
+                "hapy",
+                "happi",
+                "hapey"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'happy'. 'Happy' has a double p and ends with y."
+            },
+            {
+              "level": 2,
+              "text": "Which is the correct spelling of the word that means: needed; essential?",
+              "options": [
+                "necessary",
+                "neccessary",
+                "necesary",
+                "neccesary"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'necessary'. A shirt has one collar and two sleeves: one c, two s."
+            },
+            {
+              "level": 2,
+              "text": "Which is the correct spelling of the word that means: apart; not joined?",
+              "options": [
+                "separate",
+                "seperate",
+                "separete",
+                "seprate"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'separate'. There is 'a rat' in sep-a-rat-e."
+            },
+            {
+              "level": 2,
+              "text": "Which is the correct spelling of the word that means: very pretty or lovely?",
+              "options": [
+                "beautiful",
+                "beatiful",
+                "beautifull",
+                "beutiful"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'beautiful'. 'Beautiful' starts with 'beau' and ends with a single l."
+            },
+            {
+              "level": 2,
+              "text": "Which is the correct spelling of the word that means: the group of people who run a country?",
+              "options": [
+                "government",
+                "goverment",
+                "governmant",
+                "govenment"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'government'. Govern + ment: keep the n from 'govern'."
+            },
+            {
+              "level": 2,
+              "text": "Which is the correct spelling of the word that means: a place where you can borrow books?",
+              "options": [
+                "library",
+                "libary",
+                "libreary",
+                "liberry"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'library'. 'Library' has two r's: li-brar-y."
+            },
+            {
+              "level": 2,
+              "text": "Which is the correct spelling of the word that means: not the same?",
+              "options": [
+                "different",
+                "diffrent",
+                "diferent",
+                "differant"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'different'. Say all three syllables: dif-fer-ent."
+            },
+            {
+              "level": 2,
+              "text": "Which is the correct spelling of the word that means: to think something is true?",
+              "options": [
+                "believe",
+                "beleive",
+                "belive",
+                "beleve"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'believe'. 'i' before 'e' except after 'c': bel-ie-ve."
+            },
+            {
+              "level": 2,
+              "text": "Which is the correct spelling of the word that means: the second month of the year?",
+              "options": [
+                "February",
+                "Febuary",
+                "Februray",
+                "Febrary"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'February'. Don't forget the first r: Feb-ru-ar-y."
+            },
+            {
+              "level": 2,
+              "text": "Which is the correct spelling of the word that means: the day after today?",
+              "options": [
+                "tomorrow",
+                "tommorow",
+                "tomorow",
+                "tommorrow"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'tomorrow'. One m and two r's: to-mor-row."
+            },
+            {
+              "level": 2,
+              "text": "Which is the correct spelling of the word that means: a place where you buy and eat meals?",
+              "options": [
+                "restaurant",
+                "restaraunt",
+                "resturant",
+                "restaurent"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'restaurant'. Rest + au + rant: rest-au-rant."
+            },
+            {
+              "level": 2,
+              "text": "Which is the correct spelling of the word that means: something unexpected?",
+              "options": [
+                "surprise",
+                "suprise",
+                "surprize",
+                "serprise"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'surprise'. 'Surprise' has an r after the u: sur-prise."
+            },
+            {
+              "level": 2,
+              "text": "Which is the correct spelling of the word that means: a chart showing the days, weeks and months?",
+              "options": [
+                "calendar",
+                "calender",
+                "calandar",
+                "callendar"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'calendar'. 'Calendar' ends in -dar, not -der."
+            },
+            {
+              "level": 3,
+              "text": "Which is the correct spelling of the word that means: to provide room or space for?",
+              "options": [
+                "accommodate",
+                "accomodate",
+                "acommodate",
+                "accommadate"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'accommodate'. It accommodates two c's and two m's."
+            },
+            {
+              "level": 3,
+              "text": "Which is the correct spelling of the word that means: careful and wishing to do things well?",
+              "options": [
+                "conscientious",
+                "consciencious",
+                "conscientous",
+                "conshientious"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'conscientious'. Science is inside: con-sci-en-tious."
+            },
+            {
+              "level": 3,
+              "text": "Which is the correct spelling of the word that means: to make someone feel awkward?",
+              "options": [
+                "embarrass",
+                "embarass",
+                "embaras",
+                "embbarass"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'embarrass'. Double r and double s: em-bar-rass."
+            },
+            {
+              "level": 3,
+              "text": "Which is the correct spelling of the word that means: something that happens?",
+              "options": [
+                "occurrence",
+                "occurence",
+                "ocurrence",
+                "occurrance"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'occurrence'. Double c, double r, and it ends in -ence."
+            },
+            {
+              "level": 3,
+              "text": "Which is the correct spelling of the word that means: a period of a thousand years?",
+              "options": [
+                "millennium",
+                "millenium",
+                "milennium",
+                "millenniun"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'millennium'. Double l and double n: mil-len-ni-um."
+            },
+            {
+              "level": 3,
+              "text": "Which is the correct spelling of the word that means: a regular, repeated pattern of sound?",
+              "options": [
+                "rhythm",
+                "rythm",
+                "rhythym",
+                "rhytm"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'rhythm'. 'Rhythm' has no vowels except y: r-h-y-t-h-m."
+            },
+            {
+              "level": 3,
+              "text": "Which is the correct spelling of the word that means: a set of written questions?",
+              "options": [
+                "questionnaire",
+                "questionaire",
+                "questionnair",
+                "quetionnaire"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'questionnaire'. Question + naire, with a double n."
+            },
+            {
+              "level": 3,
+              "text": "Which is the correct spelling of the word that means: playfully causing trouble?",
+              "options": [
+                "mischievous",
+                "mischievious",
+                "mischevious",
+                "mischivous"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'mischievous'. Three syllables only: mis-chie-vous."
+            },
+            {
+              "level": 3,
+              "text": "Which is the correct spelling of the word that means: without any doubt?",
+              "options": [
+                "definitely",
+                "definately",
+                "definitly",
+                "defenitely"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'definitely'. Think of 'finite': de-finite-ly."
+            },
+            {
+              "level": 3,
+              "text": "Which is the correct spelling of the word that means: a special right or advantage?",
+              "options": [
+                "privilege",
+                "priviledge",
+                "privelege",
+                "privilige"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'privilege'. No d in privilege: priv-i-lege."
+            },
+            {
+              "level": 3,
+              "text": "Which is the correct spelling of the word that means: the inner sense of right and wrong?",
+              "options": [
+                "conscience",
+                "concience",
+                "consience",
+                "conscence"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'conscience'. 'Science' is inside: con-science."
+            },
+            {
+              "level": 3,
+              "text": "Which is the correct spelling of the word that means: the group of people who make a country's laws?",
+              "options": [
+                "parliament",
+                "parlament",
+                "parliment",
+                "parlaiment"
+              ],
+              "correctIndex": 0,
+              "explanation": "The correct spelling is 'parliament'. Parli + a + ment: the 'ia' is easy to forget."
+            }
+          ]
+        },
+        {
+          "name": "Definitions",
+          "description": "Match words to their meanings.",
+          "questions": [
+            {
+              "level": 1,
+              "text": "What does 'brave' mean?",
+              "options": [
+                "Showing no fear in danger",
+                "Very small",
+                "To take something you will give back later",
+                "Something given to someone without payment"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Brave' means showing no fear in danger."
+            },
+            {
+              "level": 1,
+              "text": "What does 'giggle' mean?",
+              "options": [
+                "To laugh in a light, silly way",
+                "Something given to someone without payment",
+                "Extremely big",
+                "To speak very softly"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Giggle' means to laugh in a light, silly way."
+            },
+            {
+              "level": 1,
+              "text": "What does 'tiny' mean?",
+              "options": [
+                "Very small",
+                "Extremely big",
+                "To speak very softly",
+                "A trip from one place to another"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Tiny' means very small."
+            },
+            {
+              "level": 1,
+              "text": "What does 'shiver' mean?",
+              "options": [
+                "To shake because you are cold or scared",
+                "Very small",
+                "Having good manners",
+                "To take something you will give back later"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Shiver' means to shake because you are cold or scared."
+            },
+            {
+              "level": 1,
+              "text": "What does 'hungry' mean?",
+              "options": [
+                "Wanting or needing food",
+                "Having good manners",
+                "To speak very softly",
+                "Something given to someone without payment"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Hungry' means wanting or needing food."
+            },
+            {
+              "level": 1,
+              "text": "What does 'gift' mean?",
+              "options": [
+                "Something given to someone without payment",
+                "To speak very softly",
+                "Having good manners",
+                "Showing no fear in danger"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Gift' means something given to someone without payment."
+            },
+            {
+              "level": 1,
+              "text": "What does 'journey' mean?",
+              "options": [
+                "A trip from one place to another",
+                "To speak very softly",
+                "A person who lives next to or near you",
+                "To laugh in a light, silly way"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Journey' means a trip from one place to another."
+            },
+            {
+              "level": 1,
+              "text": "What does 'whisper' mean?",
+              "options": [
+                "To speak very softly",
+                "A person who lives next to or near you",
+                "A trip from one place to another",
+                "To laugh in a light, silly way"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Whisper' means to speak very softly."
+            },
+            {
+              "level": 1,
+              "text": "What does 'polite' mean?",
+              "options": [
+                "Having good manners",
+                "Showing no fear in danger",
+                "To shake because you are cold or scared",
+                "To speak very softly"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Polite' means having good manners."
+            },
+            {
+              "level": 1,
+              "text": "What does 'neighbour' mean?",
+              "options": [
+                "A person who lives next to or near you",
+                "To laugh in a light, silly way",
+                "Extremely big",
+                "To shake because you are cold or scared"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Neighbour' means a person who lives next to or near you."
+            },
+            {
+              "level": 1,
+              "text": "What does 'borrow' mean?",
+              "options": [
+                "To take something you will give back later",
+                "A person who lives next to or near you",
+                "Showing no fear in danger",
+                "Having good manners"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Borrow' means to take something you will give back later."
+            },
+            {
+              "level": 1,
+              "text": "What does 'enormous' mean?",
+              "options": [
+                "Extremely big",
+                "A trip from one place to another",
+                "A person who lives next to or near you",
+                "To take something you will give back later"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Enormous' means extremely big."
+            },
+            {
+              "level": 2,
+              "text": "What does 'curious' mean?",
+              "options": [
+                "Eager to know or learn something",
+                "Extremely large in area",
+                "To watch something carefully",
+                "To look at how things are alike and different"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Curious' means eager to know or learn something."
+            },
+            {
+              "level": 2,
+              "text": "What does 'evidence' mean?",
+              "options": [
+                "Facts or signs that show something is true",
+                "To say what will happen in the future",
+                "To look at how things are alike and different",
+                "Not found or seen very often"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Evidence' means facts or signs that show something is true."
+            },
+            {
+              "level": 2,
+              "text": "What does 'predict' mean?",
+              "options": [
+                "To say what will happen in the future",
+                "Lucky",
+                "Eager to know or learn something",
+                "To watch something carefully"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Predict' means to say what will happen in the future."
+            },
+            {
+              "level": 2,
+              "text": "What does 'habitat' mean?",
+              "options": [
+                "The natural home of an animal or plant",
+                "A relative who lived long before you",
+                "To watch something carefully",
+                "Facts or signs that show something is true"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Habitat' means the natural home of an animal or plant."
+            },
+            {
+              "level": 2,
+              "text": "What does 'observe' mean?",
+              "options": [
+                "To watch something carefully",
+                "The natural home of an animal or plant",
+                "A relative who lived long before you",
+                "Facts or signs that show something is true"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Observe' means to watch something carefully."
+            },
+            {
+              "level": 2,
+              "text": "What does 'fortunate' mean?",
+              "options": [
+                "Lucky",
+                "Facts or signs that show something is true",
+                "A relative who lived long before you",
+                "The natural home of an animal or plant"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Fortunate' means lucky."
+            },
+            {
+              "level": 2,
+              "text": "What does 'hesitate' mean?",
+              "options": [
+                "To pause before doing something because you are unsure",
+                "Not found or seen very often",
+                "Extremely large in area",
+                "To watch something carefully"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Hesitate' means to pause before doing something because you are unsure."
+            },
+            {
+              "level": 2,
+              "text": "What does 'vast' mean?",
+              "options": [
+                "Extremely large in area",
+                "A relative who lived long before you",
+                "To say what will happen in the future",
+                "Eager to know or learn something"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Vast' means extremely large in area."
+            },
+            {
+              "level": 2,
+              "text": "What does 'persuade' mean?",
+              "options": [
+                "To convince someone to do or believe something",
+                "The natural home of an animal or plant",
+                "A relative who lived long before you",
+                "Not found or seen very often"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Persuade' means to convince someone to do or believe something."
+            },
+            {
+              "level": 2,
+              "text": "What does 'rare' mean?",
+              "options": [
+                "Not found or seen very often",
+                "The natural home of an animal or plant",
+                "To pause before doing something because you are unsure",
+                "Eager to know or learn something"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Rare' means not found or seen very often."
+            },
+            {
+              "level": 2,
+              "text": "What does 'ancestor' mean?",
+              "options": [
+                "A relative who lived long before you",
+                "The natural home of an animal or plant",
+                "To pause before doing something because you are unsure",
+                "Not found or seen very often"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Ancestor' means a relative who lived long before you."
+            },
+            {
+              "level": 2,
+              "text": "What does 'compare' mean?",
+              "options": [
+                "To look at how things are alike and different",
+                "Lucky",
+                "The natural home of an animal or plant",
+                "Not found or seen very often"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Compare' means to look at how things are alike and different."
+            },
+            {
+              "level": 3,
+              "text": "What does 'eloquent' mean?",
+              "options": [
+                "Fluent and persuasive in speaking or writing",
+                "Lasting for a very short time",
+                "Using more words than needed",
+                "Having mixed feelings about something"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Eloquent' means fluent and persuasive in speaking or writing."
+            },
+            {
+              "level": 3,
+              "text": "What does 'ephemeral' mean?",
+              "options": [
+                "Lasting for a very short time",
+                "Fluent and persuasive in speaking or writing",
+                "Certain to happen",
+                "Caring about others without thinking of yourself"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Ephemeral' means lasting for a very short time."
+            },
+            {
+              "level": 3,
+              "text": "What does 'ubiquitous' mean?",
+              "options": [
+                "Found everywhere",
+                "Having mixed feelings about something",
+                "Dealing with things in a practical way",
+                "Lasting for a very short time"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Ubiquitous' means found everywhere."
+            },
+            {
+              "level": 3,
+              "text": "What does 'pragmatic' mean?",
+              "options": [
+                "Dealing with things in a practical way",
+                "Fluent and persuasive in speaking or writing",
+                "Able to recover quickly from difficulties",
+                "Certain to happen"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Pragmatic' means dealing with things in a practical way."
+            },
+            {
+              "level": 3,
+              "text": "What does 'resilient' mean?",
+              "options": [
+                "Able to recover quickly from difficulties",
+                "Having mixed feelings about something",
+                "Certain to happen",
+                "To examine very closely"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Resilient' means able to recover quickly from difficulties."
+            },
+            {
+              "level": 3,
+              "text": "What does 'inevitable' mean?",
+              "options": [
+                "Certain to happen",
+                "Showing great attention to detail",
+                "Lacking energy; sluggish",
+                "Using more words than needed"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Inevitable' means certain to happen."
+            },
+            {
+              "level": 3,
+              "text": "What does 'scrutinise' mean?",
+              "options": [
+                "To examine very closely",
+                "Using more words than needed",
+                "Dealing with things in a practical way",
+                "Fluent and persuasive in speaking or writing"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Scrutinise' means to examine very closely."
+            },
+            {
+              "level": 3,
+              "text": "What does 'verbose' mean?",
+              "options": [
+                "Using more words than needed",
+                "To examine very closely",
+                "Lacking energy; sluggish",
+                "Having mixed feelings about something"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Verbose' means using more words than needed."
+            },
+            {
+              "level": 3,
+              "text": "What does 'altruistic' mean?",
+              "options": [
+                "Caring about others without thinking of yourself",
+                "Lacking energy; sluggish",
+                "Found everywhere",
+                "Lasting for a very short time"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Altruistic' means caring about others without thinking of yourself."
+            },
+            {
+              "level": 3,
+              "text": "What does 'lethargic' mean?",
+              "options": [
+                "Lacking energy; sluggish",
+                "Dealing with things in a practical way",
+                "Able to recover quickly from difficulties",
+                "Certain to happen"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Lethargic' means lacking energy; sluggish."
+            },
+            {
+              "level": 3,
+              "text": "What does 'meticulous' mean?",
+              "options": [
+                "Showing great attention to detail",
+                "Fluent and persuasive in speaking or writing",
+                "Having mixed feelings about something",
+                "Lacking energy; sluggish"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Meticulous' means showing great attention to detail."
+            },
+            {
+              "level": 3,
+              "text": "What does 'ambivalent' mean?",
+              "options": [
+                "Having mixed feelings about something",
+                "Showing great attention to detail",
+                "Lacking energy; sluggish",
+                "Certain to happen"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Ambivalent' means having mixed feelings about something."
+            }
+          ]
+        },
+        {
+          "name": "Word Associations",
+          "description": "Complete analogies by finding how words are related.",
+          "questions": [
+            {
+              "level": 1,
+              "text": "Puppy is to dog as kitten is to …",
+              "options": [
+                "cat",
+                "cow",
+                "horse",
+                "hen"
+              ],
+              "correctIndex": 0,
+              "explanation": "A puppy is a young dog, and a kitten is a young cat."
+            },
+            {
+              "level": 1,
+              "text": "Hot is to cold as up is to …",
+              "options": [
+                "down",
+                "over",
+                "high",
+                "top"
+              ],
+              "correctIndex": 0,
+              "explanation": "Hot and cold are opposites, just like up and down."
+            },
+            {
+              "level": 1,
+              "text": "Bird is to nest as bee is to …",
+              "options": [
+                "hive",
+                "den",
+                "stable",
+                "burrow"
+              ],
+              "correctIndex": 0,
+              "explanation": "A bird lives in a nest, and a bee lives in a hive."
+            },
+            {
+              "level": 1,
+              "text": "Hand is to glove as foot is to …",
+              "options": [
+                "sock",
+                "hat",
+                "scarf",
+                "ring"
+              ],
+              "correctIndex": 0,
+              "explanation": "A glove covers a hand, and a sock covers a foot."
+            },
+            {
+              "level": 1,
+              "text": "Day is to night as summer is to …",
+              "options": [
+                "winter",
+                "spring",
+                "sun",
+                "holiday"
+              ],
+              "correctIndex": 0,
+              "explanation": "Day and night are opposites, as are summer and winter."
+            },
+            {
+              "level": 1,
+              "text": "Fish is to swim as bird is to …",
+              "options": [
+                "fly",
+                "crawl",
+                "dig",
+                "hop"
+              ],
+              "correctIndex": 0,
+              "explanation": "Fish move by swimming, and birds move by flying."
+            },
+            {
+              "level": 1,
+              "text": "Cow is to milk as hen is to …",
+              "options": [
+                "eggs",
+                "wool",
+                "honey",
+                "butter"
+              ],
+              "correctIndex": 0,
+              "explanation": "We get milk from cows and eggs from hens."
+            },
+            {
+              "level": 1,
+              "text": "Eye is to see as ear is to …",
+              "options": [
+                "hear",
+                "smell",
+                "taste",
+                "touch"
+              ],
+              "correctIndex": 0,
+              "explanation": "We see with our eyes and hear with our ears."
+            },
+            {
+              "level": 2,
+              "text": "Author is to book as composer is to …",
+              "options": [
+                "music",
+                "painting",
+                "film",
+                "statue"
+              ],
+              "correctIndex": 0,
+              "explanation": "An author writes books, and a composer writes music."
+            },
+            {
+              "level": 2,
+              "text": "Doctor is to hospital as teacher is to …",
+              "options": [
+                "school",
+                "farm",
+                "factory",
+                "court"
+              ],
+              "correctIndex": 0,
+              "explanation": "A doctor works in a hospital, and a teacher works in a school."
+            },
+            {
+              "level": 2,
+              "text": "Hungry is to eat as tired is to …",
+              "options": [
+                "sleep",
+                "run",
+                "cook",
+                "shout"
+              ],
+              "correctIndex": 0,
+              "explanation": "When you are hungry you eat; when you are tired you sleep."
+            },
+            {
+              "level": 2,
+              "text": "Page is to book as brick is to …",
+              "options": [
+                "wall",
+                "window",
+                "garden",
+                "road"
+              ],
+              "correctIndex": 0,
+              "explanation": "Pages make up a book, and bricks make up a wall."
+            },
+            {
+              "level": 2,
+              "text": "Caterpillar is to butterfly as tadpole is to …",
+              "options": [
+                "frog",
+                "fish",
+                "snake",
+                "lizard"
+              ],
+              "correctIndex": 0,
+              "explanation": "A caterpillar grows into a butterfly, and a tadpole grows into a frog."
+            },
+            {
+              "level": 2,
+              "text": "Pilot is to plane as captain is to …",
+              "options": [
+                "ship",
+                "car",
+                "bicycle",
+                "bus"
+              ],
+              "correctIndex": 0,
+              "explanation": "A pilot is in charge of a plane, and a captain is in charge of a ship."
+            },
+            {
+              "level": 2,
+              "text": "Thermometer is to temperature as clock is to …",
+              "options": [
+                "time",
+                "weight",
+                "distance",
+                "speed"
+              ],
+              "correctIndex": 0,
+              "explanation": "A thermometer measures temperature, and a clock measures time."
+            },
+            {
+              "level": 2,
+              "text": "Painter is to brush as writer is to …",
+              "options": [
+                "pen",
+                "hammer",
+                "needle",
+                "spade"
+              ],
+              "correctIndex": 0,
+              "explanation": "A painter's tool is a brush, and a writer's tool is a pen."
+            },
+            {
+              "level": 3,
+              "text": "Ornithologist is to birds as entomologist is to …",
+              "options": [
+                "insects",
+                "fossils",
+                "stars",
+                "plants"
+              ],
+              "correctIndex": 0,
+              "explanation": "An ornithologist studies birds, and an entomologist studies insects."
+            },
+            {
+              "level": 3,
+              "text": "Telescope is to stars as microscope is to …",
+              "options": [
+                "cells",
+                "mountains",
+                "planets",
+                "oceans"
+              ],
+              "correctIndex": 0,
+              "explanation": "A telescope helps us see distant stars; a microscope helps us see tiny cells."
+            },
+            {
+              "level": 3,
+              "text": "Drought is to rain as famine is to …",
+              "options": [
+                "food",
+                "water",
+                "heat",
+                "money"
+              ],
+              "correctIndex": 0,
+              "explanation": "A drought is a serious lack of rain, and a famine is a serious lack of food."
+            },
+            {
+              "level": 3,
+              "text": "Chapter is to novel as act is to …",
+              "options": [
+                "play",
+                "poem",
+                "song",
+                "letter"
+              ],
+              "correctIndex": 0,
+              "explanation": "A novel is divided into chapters, and a play is divided into acts."
+            },
+            {
+              "level": 3,
+              "text": "Biography is to life as atlas is to …",
+              "options": [
+                "maps",
+                "words",
+                "recipes",
+                "stories"
+              ],
+              "correctIndex": 0,
+              "explanation": "A biography describes a life, and an atlas is a collection of maps."
+            },
+            {
+              "level": 3,
+              "text": "Carnivore is to meat as herbivore is to …",
+              "options": [
+                "plants",
+                "insects",
+                "fish",
+                "everything"
+              ],
+              "correctIndex": 0,
+              "explanation": "A carnivore eats meat, and a herbivore eats plants."
+            },
+            {
+              "level": 3,
+              "text": "Architect is to building as choreographer is to …",
+              "options": [
+                "dance",
+                "song",
+                "painting",
+                "garden"
+              ],
+              "correctIndex": 0,
+              "explanation": "An architect designs buildings, and a choreographer designs dances."
+            },
+            {
+              "level": 3,
+              "text": "Prologue is to beginning as epilogue is to …",
+              "options": [
+                "end",
+                "middle",
+                "title",
+                "cover"
+              ],
+              "correctIndex": 0,
+              "explanation": "A prologue comes at the beginning of a story, and an epilogue at the end."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

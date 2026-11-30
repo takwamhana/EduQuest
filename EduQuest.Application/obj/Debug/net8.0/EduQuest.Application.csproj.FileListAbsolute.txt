@@ -1,0 +1,15 @@
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Application\bin\Debug\net8.0\EduQuest.Application.deps.json
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Application\bin\Debug\net8.0\EduQuest.Application.dll
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Application\bin\Debug\net8.0\EduQuest.Application.pdb
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Application\bin\Debug\net8.0\EduQuest.Domain.dll
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Application\bin\Debug\net8.0\EduQuest.Domain.pdb
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Application\obj\Debug\net8.0\EduQuest.Application.csproj.AssemblyReference.cache
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Application\obj\Debug\net8.0\EduQuest.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Application\obj\Debug\net8.0\EduQuest.Application.AssemblyInfoInputs.cache
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Application\obj\Debug\net8.0\EduQuest.Application.AssemblyInfo.cs
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Application\obj\Debug\net8.0\EduQuest.Application.csproj.CoreCompileInputs.cache
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Application\obj\Debug\net8.0\EduQuest.4CA589DB.Up2Date
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Application\obj\Debug\net8.0\EduQuest.Application.dll
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Application\obj\Debug\net8.0\refint\EduQuest.Application.dll
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Application\obj\Debug\net8.0\EduQuest.Application.pdb
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Application\obj\Debug\net8.0\ref\EduQuest.Application.dll

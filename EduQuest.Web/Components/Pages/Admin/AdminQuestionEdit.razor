@@ -1,0 +1,240 @@
+@page "/admin/questions/new"
+@page "/admin/questions/{Id:int}"
+@layout Layout.AdminLayout
+@attribute [Authorize(Roles = Roles.Admin)]
+@inject IQuestionService QuestionService
+@inject ICategoryService CategoryService
+@inject ITopicService TopicService
+@inject ILevelService LevelService
+@inject NavigationManager Navigation
+
+<PageTitle>@(IsNew ? "New question" : "Edit question") — EduQuest admin</PageTitle>
+
+<a class="back-link" href="/admin/questions">← Question bank</a>
+
+<div class="page-header">
+    <div><span class="eyebrow">Content</span><h1>@(IsNew ? "New question" : $"Edit question #{Id}")</h1><p>Students only see which option is correct after they answer.</p></div>
+</div>
+
+@if (Loading)
+{
+    <div class="eq-loading">Loading…</div>
+}
+else if (Model is null)
+{
+    <div class="eq-empty"><span class="emoji">😕</span>This question doesn't exist.</div>
+}
+else
+{
+    @if (Message is not null)
+    {
+        <div class="eq-alert @(MessageIsError ? "error" : "success")" role="status">@Message</div>
+    }
+
+    <EditForm Model="Model" OnValidSubmit="SaveAsync" FormName="question-form">
+        <DataAnnotationsValidator />
+        <div class="eq-grid two" style="align-items:start">
+            <section class="eq-card eq-form">
+                <h2>Question</h2>
+                <div class="eq-field">
+                    <label for="q-text">Question text</label>
+                    <InputTextArea id="q-text" @bind-Value="Model.Text" maxlength="1000" />
+                    <ValidationMessage For="() => Model.Text" />
+                </div>
+                <div class="row-3">
+                    <div class="eq-field">
+                        <label for="q-cat">Category</label>
+                        <select id="q-cat" value="@Model.CategoryId" @onchange="OnCategoryChanged">
+                            <option value="0">Select…</option>
+                            @foreach (var category in Categories)
+                            {
+                                <option value="@category.Id">@category.Name</option>
+                            }
+                        </select>
+                        <ValidationMessage For="() => Model.CategoryId" />
+                    </div>
+                    <div class="eq-field">
+                        <label for="q-topic">Topic</label>
+                        <select id="q-topic" value="@(Model.TopicId?.ToString() ?? "")" @onchange="args => Model.TopicId = int.TryParse(args.Value?.ToString(), out var id) ? id : null">
+                            <option value="">No topic</option>
+                            @foreach (var topic in Topics)
+                            {
+                                <option value="@topic.Id">@topic.Name@(topic.IsActive ? "" : " (inactive)")</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="eq-field">
+                        <label for="q-level">Level</label>
+                        <InputSelect id="q-level" @bind-Value="Model.LevelId">
+                            <option value="0">Select…</option>
+                            @foreach (var level in Levels)
+                            {
+                                <option value="@level.Id">@level.Name</option>
+                            }
+                        </InputSelect>
+                        <ValidationMessage For="() => Model.LevelId" />
+                    </div>
+                </div>
+                <div class="row-2">
+                    <div class="eq-field">
+                        <label for="q-points">Points</label>
+                        <InputNumber id="q-points" @bind-Value="Model.Points" min="1" max="100" />
+                        <ValidationMessage For="() => Model.Points" />
+                    </div>
+                    <div class="eq-field">
+                        <label for="q-image">Image URL (optional)</label>
+                        <InputText id="q-image" @bind-Value="Model.ImageUrl" placeholder="/images/... or https://..." />
+                    </div>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl" alt="Image preview" style="max-height:160px;border-radius:12px;object-fit:contain" />
+                }
+                <div class="eq-field">
+                    <label for="q-explain">Explanation</label>
+                    <InputTextArea id="q-explain" @bind-Value="Model.Explanation" maxlength="2000" />
+                    <span class="hint">Shown after the student answers. Explain why the correct answer is correct.</span>
+                    <ValidationMessage For="() => Model.Explanation" />
+                </div>
+                <label class="eq-check"><InputCheckbox @bind-Value="Model.IsActive" /> Active (can appear in new games)</label>
+            </section>
+
+            <section class="eq-card">
+                <div class="eq-card-header">
+                    <div><h2>Answer options</h2><p class="small muted" style="margin:0">Between 2 and 6 options. Mark exactly one as correct.</p></div>
+                    <button type="button" class="btn-eq secondary sm" disabled="@(Model.Options.Count >= 6)" @onclick="AddOption">＋ Option</button>
+                </div>
+                <div class="option-editor">
+                    @for (var i = 0; i < Model.Options.Count; i++)
+                    {
+                        var index = i;
+                        var option = Model.Options[index];
+                        <div class="option-row @(Model.CorrectOptionIndex == index ? "correct" : "")">
+                            <span class="chip neutral">@((char)('A' + index))</span>
+                            <input type="text" value="@option.Text" @onchange="args => option.Text = args.Value?.ToString() ?? string.Empty" maxlength="300" placeholder="Option text" aria-label="@($"Option {(char)('A' + index)}")" />
+                            <span style="display:flex;gap:.4rem;align-items:center">
+                                <label><input type="radio" name="correct-option" checked="@(Model.CorrectOptionIndex == index)" @onchange="() => Model.CorrectOptionIndex = index" /> Correct</label>
+                                <button type="button" class="btn-eq ghost sm" disabled="@(Model.Options.Count <= 2)" @onclick="() => RemoveOption(index)" aria-label="Remove option">✕</button>
+                            </span>
+                        </div>
+                    }
+                </div>
+            </section>
+        </div>
+
+        <div class="start-bar">
+            <span class="small muted">@(IsNew ? "The question is saved to the database and becomes playable immediately when active." : "Changes apply to new games; past results are preserved.")</span>
+            <div class="btn-row">
+                <a class="btn-eq secondary" href="/admin/questions">Cancel</a>
+                <button type="submit" class="btn-eq" disabled="@Busy">@(Busy ? "Saving…" : "Save question")</button>
+            </div>
+        </div>
+    </EditForm>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private QuestionEditModel? Model;
+    private IReadOnlyList<Category> Categories = Array.Empty<Category>();
+    private IReadOnlyList<Topic> Topics = Array.Empty<Topic>();
+    private IReadOnlyList<Level> Levels = Array.Empty<Level>();
+    private bool Loading = true;
+    private bool Busy;
+    private string? Message;
+    private bool MessageIsError;
+
+    private bool IsNew => Id == 0;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        Loading = true;
+        try
+        {
+            Categories = (await CategoryService.GetAllCategoriesAsync()).OrderBy(c => c.Name).ToList();
+            Levels = (await LevelService.GetAllLevelsAsync()).ToList();
+
+            Model = IsNew
+                ? new QuestionEditModel
+                {
+                    LevelId = Levels.FirstOrDefault()?.Id ?? 0,
+                    Points = 10,
+                    Options = Enumerable.Range(0, 4).Select(_ => new OptionEditModel()).ToList()
+                }
+                : await QuestionService.GetForEditAsync(Id);
+
+            if (Model is not null && Model.CategoryId > 0)
+            {
+                Topics = await TopicService.GetTopicsForCategoryAsync(Model.CategoryId);
+            }
+        }
+        catch (Exception)
+        {
+            Model = null;
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+
+    private async Task OnCategoryChanged(ChangeEventArgs args)
+    {
+        if (Model is null) return;
+        Model.CategoryId = int.TryParse(args.Value?.ToString(), out var id) ? id : 0;
+        Model.TopicId = null;
+        Topics = Model.CategoryId > 0 ? await TopicService.GetTopicsForCategoryAsync(Model.CategoryId) : Array.Empty<Topic>();
+    }
+
+    private void AddOption() => Model?.Options.Add(new OptionEditModel());
+
+    private void RemoveOption(int index)
+    {
+        if (Model is null || Model.Options.Count <= 2) return;
+        Model.Options.RemoveAt(index);
+        if (Model.CorrectOptionIndex == index) Model.CorrectOptionIndex = 0;
+        else if (Model.CorrectOptionIndex > index) Model.CorrectOptionIndex--;
+    }
+
+    private async Task SaveAsync()
+    {
+        if (Model is null) return;
+        Busy = true;
+        Message = null;
+        try
+        {
+            var id = await QuestionService.SaveAsync(Model);
+            if (IsNew)
+            {
+                Navigation.NavigateTo($"/admin/questions/{id}?saved=1");
+                return;
+            }
+
+            Model = await QuestionService.GetForEditAsync(id);
+            Message = "Question saved.";
+            MessageIsError = false;
+        }
+        catch (System.ComponentModel.DataAnnotations.ValidationException exception)
+        {
+            Message = exception.Message;
+            MessageIsError = true;
+        }
+        catch (Exception)
+        {
+            Message = "The question could not be saved.";
+            MessageIsError = true;
+        }
+        finally
+        {
+            Busy = false;
+        }
+    }
+
+    protected override void OnInitialized()
+    {
+        if (Navigation.Uri.Contains("saved=1", StringComparison.Ordinal))
+        {
+            Message = "Question created.";
+        }
+    }
+}

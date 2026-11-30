@@ -1,0 +1,73 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject NavigationManager Navigation
+
+<div class="shell admin">
+    <header class="shell-topbar">
+        <a class="brand" href="/admin/dashboard">
+            <span class="brand-mark" aria-hidden="true">🦊</span>
+            <span class="brand-text"><strong>EduQuest</strong><small>Administration</small></span>
+        </a>
+        <button type="button" aria-label="Toggle menu" aria-expanded="@MenuOpen" @onclick="() => MenuOpen = !MenuOpen">☰</button>
+    </header>
+
+    <aside class="shell-sidebar @(MenuOpen ? "open" : "")">
+        <a class="brand" href="/admin/dashboard">
+            <span class="brand-mark" aria-hidden="true">🦊</span>
+            <span class="brand-text"><strong>EduQuest</strong><small>Administration</small></span>
+        </a>
+
+        <div class="nav-label">Overview</div>
+        <nav class="nav-list" aria-label="Administration overview">
+            <NavLink class="nav-item" href="/admin/dashboard" Match="NavLinkMatch.All"><span class="ico">📊</span>Statistics</NavLink>
+        </nav>
+
+        <div class="nav-label">Content</div>
+        <nav class="nav-list" aria-label="Content administration">
+            <NavLink class="nav-item" href="/admin/categories"><span class="ico">📚</span>Categories</NavLink>
+            <NavLink class="nav-item" href="/admin/topics"><span class="ico">🧩</span>Topics</NavLink>
+            <NavLink class="nav-item" href="/admin/levels"><span class="ico">🎚️</span>Levels</NavLink>
+            <NavLink class="nav-item" href="/admin/questions"><span class="ico">❓</span>Questions</NavLink>
+            <NavLink class="nav-item" href="/admin/import"><span class="ico">📥</span>Import</NavLink>
+        </nav>
+
+        <div class="nav-label">People</div>
+        <nav class="nav-list" aria-label="User administration">
+            <NavLink class="nav-item" href="/admin/users"><span class="ico">👥</span>Users</NavLink>
+        </nav>
+
+        <div class="sidebar-user">
+            <AuthorizeView>
+                <div class="who">
+                    <span class="avatar" aria-hidden="true">🛠️</span>
+                    <span><strong>@context.User.Identity?.Name</strong><small>Administrator</small></span>
+                </div>
+            </AuthorizeView>
+            <form method="post" action="/auth/logout">
+                <AntiforgeryToken />
+                <button type="submit" class="nav-item"><span class="ico">🚪</span>Log out</button>
+            </form>
+        </div>
+    </aside>
+
+    <div class="shell-main">
+        <main class="shell-content">@Body</main>
+    </div>
+</div>
+
+@code {
+    private bool MenuOpen;
+
+    protected override void OnInitialized() => Navigation.LocationChanged += CloseMenu;
+
+    private void CloseMenu(object? sender, LocationChangedEventArgs args)
+    {
+        if (MenuOpen)
+        {
+            MenuOpen = false;
+            InvokeAsync(StateHasChanged);
+        }
+    }
+
+    public void Dispose() => Navigation.LocationChanged -= CloseMenu;
+}

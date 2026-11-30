@@ -1,0 +1,156 @@
+@page "/profile"
+@layout Layout.StudentLayout
+@attribute [Authorize]
+@inject IProfileService ProfileService
+
+<PageTitle>My profile — EduQuest</PageTitle>
+
+<div class="page-header">
+    <div>
+        <span class="eyebrow">My account</span>
+        <h1>My profile 👤</h1>
+        <p>Manage your name and password.</p>
+    </div>
+</div>
+
+@if (Loading)
+{
+    <div class="eq-loading">Loading your profile…</div>
+}
+else if (Account is null)
+{
+    <div class="eq-alert error">Your profile could not be loaded.</div>
+}
+else
+{
+    <div class="eq-grid two">
+        <section class="eq-card">
+            <div class="eq-card-header">
+                <div style="display:flex;gap:1rem;align-items:center">
+                    <span class="stat-icon" style="width:64px;height:64px;font-size:2rem;border-radius:50%">🦊</span>
+                    <div>
+                        <h2 style="margin:0">@Account.DisplayName</h2>
+                        <span class="muted">@@@Account.UserName</span>
+                    </div>
+                </div>
+            </div>
+            <div class="review-item" style="border:0;padding:0">
+                <dl>
+                    <dt>Email</dt><dd>@Account.Email</dd>
+                    <dt>Role</dt><dd>@string.Join(", ", Account.Roles)</dd>
+                    <dt>Member since</dt><dd>@Account.CreatedAt.ToLocalTime().ToString("MMMM d, yyyy")</dd>
+                </dl>
+            </div>
+
+            <EditForm Model="NameModel" OnValidSubmit="SaveNameAsync" class="eq-form" style="margin-top:1.25rem" FormName="profile-name">
+                <DataAnnotationsValidator />
+                @if (NameMessage is not null)
+                {
+                    <div class="eq-alert @(NameSaved ? "success" : "error")">@NameMessage</div>
+                }
+                <div class="eq-field">
+                    <label for="displayName">Full name</label>
+                    <InputText id="displayName" @bind-Value="NameModel.DisplayName" maxlength="100" />
+                    <ValidationMessage For="() => NameModel.DisplayName" />
+                </div>
+                <div><button type="submit" class="btn-eq" disabled="@Saving">Save name</button></div>
+            </EditForm>
+        </section>
+
+        <section class="eq-card">
+            <h2>Change password</h2>
+            @if (PasswordMessage is not null)
+            {
+                <div class="eq-alert @(Password == "changed" ? "success" : "error")">@PasswordMessage</div>
+            }
+            <form method="post" action="/auth/change-password" class="eq-form" style="margin-top:1rem">
+                <AntiforgeryToken />
+                <div class="eq-field">
+                    <label for="currentPassword">Current password</label>
+                    <input id="currentPassword" name="currentPassword" type="password" required autocomplete="current-password" />
+                </div>
+                <div class="eq-field">
+                    <label for="newPassword">New password</label>
+                    <input id="newPassword" name="newPassword" type="password" required minlength="8" autocomplete="new-password" />
+                    <span class="hint">At least 8 characters, including a lowercase letter and a number.</span>
+                </div>
+                <div class="eq-field">
+                    <label for="confirmPassword">Confirm new password</label>
+                    <input id="confirmPassword" name="confirmPassword" type="password" required minlength="8" autocomplete="new-password" />
+                </div>
+                <div><button type="submit" class="btn-eq">Update password</button></div>
+            </form>
+        </section>
+    </div>
+}
+
+@code {
+    [SupplyParameterFromQuery(Name = "password")] public string? Password { get; set; }
+
+    private ProfileView? Account;
+    private readonly NameForm NameModel = new();
+    private bool Loading = true;
+    private bool Saving;
+    private bool NameSaved;
+    private string? NameMessage;
+
+    private string? PasswordMessage => Password switch
+    {
+        "changed" => "Your password has been updated.",
+        "expired" => "The page had expired. Please try again.",
+        "wrong" => "Your current password is incorrect.",
+        "mismatch" => "The new passwords do not match.",
+        "weak" => "The new password must be at least 8 characters long and include a lowercase letter and a number.",
+        _ => null
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            Account = await ProfileService.GetProfileAsync();
+            NameModel.DisplayName = Account?.DisplayName ?? string.Empty;
+        }
+        catch (Exception)
+        {
+            Account = null;
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+
+    private async Task SaveNameAsync()
+    {
+        Saving = true;
+        try
+        {
+            await ProfileService.UpdateDisplayNameAsync(NameModel.DisplayName);
+            Account = await ProfileService.GetProfileAsync();
+            NameSaved = true;
+            NameMessage = "Your name has been updated.";
+        }
+        catch (ArgumentException exception)
+        {
+            NameSaved = false;
+            NameMessage = exception.Message;
+        }
+        catch (Exception)
+        {
+            NameSaved = false;
+            NameMessage = "Your name could not be saved.";
+        }
+        finally
+        {
+            Saving = false;
+        }
+    }
+
+    private sealed class NameForm
+    {
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessage = "Enter your full name.")]
+        [System.ComponentModel.DataAnnotations.StringLength(100, MinimumLength = 2, ErrorMessage = "Your name must be between 2 and 100 characters.")]
+        public string DisplayName { get; set; } = string.Empty;
+    }
+}

@@ -1,0 +1,2639 @@
+{
+  "categories": [
+    {
+      "name": "Math",
+      "description": "Build number sense and problem-solving skills, from first sums to fractions and geometry.",
+      "icon": "🔢",
+      "topics": [
+        {
+          "name": "Addition",
+          "description": "Adding whole numbers, from single digits to word problems.",
+          "questions": [
+            {
+              "level": 1,
+              "text": "What is 3 + 7?",
+              "options": [
+                "10",
+                "11",
+                "9",
+                "12"
+              ],
+              "correctIndex": 0,
+              "explanation": "3 + 7 = 10. Start at 3 and count on 7 more."
+            },
+            {
+              "level": 1,
+              "text": "What is 10 + 10?",
+              "options": [
+                "20",
+                "21",
+                "19",
+                "22"
+              ],
+              "correctIndex": 0,
+              "explanation": "10 + 10 = 20. Start at 10 and count on 10 more."
+            },
+            {
+              "level": 1,
+              "text": "What is 12 + 3?",
+              "options": [
+                "15",
+                "16",
+                "14",
+                "17"
+              ],
+              "correctIndex": 0,
+              "explanation": "12 + 3 = 15. Start at 12 and count on 3 more."
+            },
+            {
+              "level": 1,
+              "text": "What is 5 + 11?",
+              "options": [
+                "16",
+                "17",
+                "15",
+                "18"
+              ],
+              "correctIndex": 0,
+              "explanation": "5 + 11 = 16. Start at 5 and count on 11 more."
+            },
+            {
+              "level": 1,
+              "text": "What is 11 + 10?",
+              "options": [
+                "21",
+                "22",
+                "20",
+                "23"
+              ],
+              "correctIndex": 0,
+              "explanation": "11 + 10 = 21. Start at 11 and count on 10 more."
+            },
+            {
+              "level": 1,
+              "text": "What is 8 + 11?",
+              "options": [
+                "19",
+                "20",
+                "18",
+                "21"
+              ],
+              "correctIndex": 0,
+              "explanation": "8 + 11 = 19. Start at 8 and count on 11 more."
+            },
+            {
+              "level": 1,
+              "text": "What is 10 + 9?",
+              "options": [
+                "19",
+                "20",
+                "18",
+                "21"
+              ],
+              "correctIndex": 0,
+              "explanation": "10 + 9 = 19. Start at 10 and count on 9 more."
+            },
+            {
+              "level": 1,
+              "text": "What is 11 + 9?",
+              "options": [
+                "20",
+                "21",
+                "19",
+                "22"
+              ],
+              "correctIndex": 0,
+              "explanation": "11 + 9 = 20. Start at 11 and count on 9 more."
+            },
+            {
+              "level": 1,
+              "text": "What is 5 + 2?",
+              "options": [
+                "7",
+                "8",
+                "6",
+                "9"
+              ],
+              "correctIndex": 0,
+              "explanation": "5 + 2 = 7. Start at 5 and count on 2 more."
+            },
+            {
+              "level": 1,
+              "text": "What is 11 + 3?",
+              "options": [
+                "14",
+                "15",
+                "13",
+                "16"
+              ],
+              "correctIndex": 0,
+              "explanation": "11 + 3 = 14. Start at 11 and count on 3 more."
+            },
+            {
+              "level": 1,
+              "text": "What is 3 + 6?",
+              "options": [
+                "9",
+                "10",
+                "8",
+                "11"
+              ],
+              "correctIndex": 0,
+              "explanation": "3 + 6 = 9. Start at 3 and count on 6 more."
+            },
+            {
+              "level": 1,
+              "text": "What is 3 + 9?",
+              "options": [
+                "12",
+                "13",
+                "11",
+                "14"
+              ],
+              "correctIndex": 0,
+              "explanation": "3 + 9 = 12. Start at 3 and count on 9 more."
+            },
+            {
+              "level": 2,
+              "text": "What is 16 + 74?",
+              "options": [
+                "90",
+                "80",
+                "100",
+                "91"
+              ],
+              "correctIndex": 0,
+              "explanation": "Add the ones: 6 + 4 = 10; write 0 and carry 1 ten. Add the tens: 1 + 7 + 1 = 9. So 16 + 74 = 90."
+            },
+            {
+              "level": 2,
+              "text": "What is 55 + 38?",
+              "options": [
+                "93",
+                "83",
+                "103",
+                "94"
+              ],
+              "correctIndex": 0,
+              "explanation": "Add the ones: 5 + 8 = 13; write 3 and carry 1 ten. Add the tens: 5 + 3 + 1 = 9. So 55 + 38 = 93."
+            },
+            {
+              "level": 2,
+              "text": "What is 59 + 57?",
+              "options": [
+                "116",
+                "106",
+                "126",
+                "117"
+              ],
+              "correctIndex": 0,
+              "explanation": "Add the ones: 9 + 7 = 16; write 6 and carry 1 ten. Add the tens: 5 + 5 + 1 = 11. So 59 + 57 = 116."
+            },
+            {
+              "level": 2,
+              "text": "What is 63 + 77?",
+              "options": [
+                "140",
+                "130",
+                "150",
+                "141"
+              ],
+              "correctIndex": 0,
+              "explanation": "Add the ones: 3 + 7 = 10; write 0 and carry 1 ten. Add the tens: 6 + 7 + 1 = 14. So 63 + 77 = 140."
+            },
+            {
+              "level": 2,
+              "text": "What is 26 + 49?",
+              "options": [
+                "75",
+                "65",
+                "85",
+                "76"
+              ],
+              "correctIndex": 0,
+              "explanation": "Add the ones: 6 + 9 = 15; write 5 and carry 1 ten. Add the tens: 2 + 4 + 1 = 7. So 26 + 49 = 75."
+            },
+            {
+              "level": 2,
+              "text": "What is 18 + 59?",
+              "options": [
+                "77",
+                "67",
+                "87",
+                "78"
+              ],
+              "correctIndex": 0,
+              "explanation": "Add the ones: 8 + 9 = 17; write 7 and carry 1 ten. Add the tens: 1 + 5 + 1 = 7. So 18 + 59 = 77."
+            },
+            {
+              "level": 2,
+              "text": "What is 69 + 23?",
+              "options": [
+                "92",
+                "82",
+                "102",
+                "93"
+              ],
+              "correctIndex": 0,
+              "explanation": "Add the ones: 9 + 3 = 12; write 2 and carry 1 ten. Add the tens: 6 + 2 + 1 = 9. So 69 + 23 = 92."
+            },
+            {
+              "level": 2,
+              "text": "What is 66 + 75?",
+              "options": [
+                "141",
+                "131",
+                "151",
+                "142"
+              ],
+              "correctIndex": 0,
+              "explanation": "Add the ones: 6 + 5 = 11; write 1 and carry 1 ten. Add the tens: 6 + 7 + 1 = 14. So 66 + 75 = 141."
+            },
+            {
+              "level": 2,
+              "text": "What is 29 + 66?",
+              "options": [
+                "95",
+                "85",
+                "105",
+                "96"
+              ],
+              "correctIndex": 0,
+              "explanation": "Add the ones: 9 + 6 = 15; write 5 and carry 1 ten. Add the tens: 2 + 6 + 1 = 9. So 29 + 66 = 95."
+            },
+            {
+              "level": 2,
+              "text": "What is 79 + 74?",
+              "options": [
+                "153",
+                "143",
+                "163",
+                "154"
+              ],
+              "correctIndex": 0,
+              "explanation": "Add the ones: 9 + 4 = 13; write 3 and carry 1 ten. Add the tens: 7 + 7 + 1 = 15. So 79 + 74 = 153."
+            },
+            {
+              "level": 2,
+              "text": "What is 65 + 79?",
+              "options": [
+                "144",
+                "134",
+                "154",
+                "145"
+              ],
+              "correctIndex": 0,
+              "explanation": "Add the ones: 5 + 9 = 14; write 4 and carry 1 ten. Add the tens: 6 + 7 + 1 = 14. So 65 + 79 = 144."
+            },
+            {
+              "level": 2,
+              "text": "What is 48 + 65?",
+              "options": [
+                "113",
+                "103",
+                "123",
+                "114"
+              ],
+              "correctIndex": 0,
+              "explanation": "Add the ones: 8 + 5 = 13; write 3 and carry 1 ten. Add the tens: 4 + 6 + 1 = 11. So 48 + 65 = 113."
+            },
+            {
+              "level": 3,
+              "text": "A farmer picks 697 apples and then 595 pears. How many fruits did the farmer pick?",
+              "options": [
+                "1292",
+                "1392",
+                "1192",
+                "1302"
+              ],
+              "correctIndex": 0,
+              "explanation": "Add the two amounts: 697 + 595 = 1292. Line up hundreds, tens and ones, and carry when a column reaches 10."
+            },
+            {
+              "level": 3,
+              "text": "A farmer picks 650 apples and then 130 pears. How many fruits did the farmer pick?",
+              "options": [
+                "780",
+                "880",
+                "680",
+                "790"
+              ],
+              "correctIndex": 0,
+              "explanation": "Add the two amounts: 650 + 130 = 780. Line up hundreds, tens and ones, and carry when a column reaches 10."
+            },
+            {
+              "level": 3,
+              "text": "A stadium has 349 fans in the morning and 889 more arrive later. How many fans are there in total?",
+              "options": [
+                "1238",
+                "1338",
+                "1138",
+                "1248"
+              ],
+              "correctIndex": 0,
+              "explanation": "Add the two amounts: 349 + 889 = 1238. Line up hundreds, tens and ones, and carry when a column reaches 10."
+            },
+            {
+              "level": 3,
+              "text": "A farmer picks 170 apples and then 826 pears. How many fruits did the farmer pick?",
+              "options": [
+                "996",
+                "1096",
+                "896",
+                "1006"
+              ],
+              "correctIndex": 0,
+              "explanation": "Add the two amounts: 170 + 826 = 996. Line up hundreds, tens and ones, and carry when a column reaches 10."
+            },
+            {
+              "level": 3,
+              "text": "A town plants 806 trees in spring and 210 trees in autumn. How many trees were planted?",
+              "options": [
+                "1016",
+                "1116",
+                "916",
+                "1026"
+              ],
+              "correctIndex": 0,
+              "explanation": "Add the two amounts: 806 + 210 = 1016. Line up hundreds, tens and ones, and carry when a column reaches 10."
+            },
+            {
+              "level": 3,
+              "text": "A train travels 757 km on the first day and 544 km on the second day. How far does it travel in total?",
+              "options": [
+                "1301",
+                "1401",
+                "1201",
+                "1311"
+              ],
+              "correctIndex": 0,
+              "explanation": "Add the two amounts: 757 + 544 = 1301. Line up hundreds, tens and ones, and carry when a column reaches 10."
+            },
+            {
+              "level": 3,
+              "text": "A stadium has 265 fans in the morning and 598 more arrive later. How many fans are there in total?",
+              "options": [
+                "863",
+                "963",
+                "763",
+                "873"
+              ],
+              "correctIndex": 0,
+              "explanation": "Add the two amounts: 265 + 598 = 863. Line up hundreds, tens and ones, and carry when a column reaches 10."
+            },
+            {
+              "level": 3,
+              "text": "A town plants 244 trees in spring and 746 trees in autumn. How many trees were planted?",
+              "options": [
+                "990",
+                "1090",
+                "890",
+                "1000"
+              ],
+              "correctIndex": 0,
+              "explanation": "Add the two amounts: 244 + 746 = 990. Line up hundreds, tens and ones, and carry when a column reaches 10."
+            },
+            {
+              "level": 3,
+              "text": "A train travels 587 km on the first day and 795 km on the second day. How far does it travel in total?",
+              "options": [
+                "1382",
+                "1482",
+                "1282",
+                "1392"
+              ],
+              "correctIndex": 0,
+              "explanation": "Add the two amounts: 587 + 795 = 1382. Line up hundreds, tens and ones, and carry when a column reaches 10."
+            },
+            {
+              "level": 3,
+              "text": "A baker makes 851 cookies on Monday and 663 on Tuesday. How many cookies is that altogether?",
+              "options": [
+                "1514",
+                "1614",
+                "1414",
+                "1524"
+              ],
+              "correctIndex": 0,
+              "explanation": "Add the two amounts: 851 + 663 = 1514. Line up hundreds, tens and ones, and carry when a column reaches 10."
+            },
+            {
+              "level": 3,
+              "text": "A town plants 693 trees in spring and 516 trees in autumn. How many trees were planted?",
+              "options": [
+                "1209",
+                "1309",
+                "1109",
+                "1219"
+              ],
+              "correctIndex": 0,
+              "explanation": "Add the two amounts: 693 + 516 = 1209. Line up hundreds, tens and ones, and carry when a column reaches 10."
+            },
+            {
+              "level": 3,
+              "text": "A town plants 435 trees in spring and 666 trees in autumn. How many trees were planted?",
+              "options": [
+                "1101",
+                "1201",
+                "1001",
+                "1111"
+              ],
+              "correctIndex": 0,
+              "explanation": "Add the two amounts: 435 + 666 = 1101. Line up hundreds, tens and ones, and carry when a column reaches 10."
+            }
+          ]
+        },
+        {
+          "name": "Subtraction",
+          "description": "Taking away, finding differences and solving subtraction problems.",
+          "questions": [
+            {
+              "level": 1,
+              "text": "What is 14 − 12?",
+              "options": [
+                "2",
+                "3",
+                "1",
+                "4"
+              ],
+              "correctIndex": 0,
+              "explanation": "14 − 12 = 2. Start at 14 and count back 12."
+            },
+            {
+              "level": 1,
+              "text": "What is 13 − 7?",
+              "options": [
+                "6",
+                "7",
+                "5",
+                "8"
+              ],
+              "correctIndex": 0,
+              "explanation": "13 − 7 = 6. Start at 13 and count back 7."
+            },
+            {
+              "level": 1,
+              "text": "What is 12 − 4?",
+              "options": [
+                "8",
+                "9",
+                "7",
+                "10"
+              ],
+              "correctIndex": 0,
+              "explanation": "12 − 4 = 8. Start at 12 and count back 4."
+            },
+            {
+              "level": 1,
+              "text": "What is 10 − 5?",
+              "options": [
+                "5",
+                "6",
+                "4",
+                "7"
+              ],
+              "correctIndex": 0,
+              "explanation": "10 − 5 = 5. Start at 10 and count back 5."
+            },
+            {
+              "level": 1,
+              "text": "What is 6 − 1?",
+              "options": [
+                "5",
+                "6",
+                "4",
+                "7"
+              ],
+              "correctIndex": 0,
+              "explanation": "6 − 1 = 5. Start at 6 and count back 1."
+            },
+            {
+              "level": 1,
+              "text": "What is 8 − 6?",
+              "options": [
+                "2",
+                "3",
+                "1",
+                "4"
+              ],
+              "correctIndex": 0,
+              "explanation": "8 − 6 = 2. Start at 8 and count back 6."
+            },
+            {
+              "level": 1,
+              "text": "What is 20 − 15?",
+              "options": [
+                "5",
+                "6",
+                "4",
+                "7"
+              ],
+              "correctIndex": 0,
+              "explanation": "20 − 15 = 5. Start at 20 and count back 15."
+            },
+            {
+              "level": 1,
+              "text": "What is 18 − 17?",
+              "options": [
+                "1",
+                "2",
+                "3",
+                "35"
+              ],
+              "correctIndex": 0,
+              "explanation": "18 − 17 = 1. Start at 18 and count back 17."
+            },
+            {
+              "level": 1,
+              "text": "What is 20 − 16?",
+              "options": [
+                "4",
+                "5",
+                "3",
+                "6"
+              ],
+              "correctIndex": 0,
+              "explanation": "20 − 16 = 4. Start at 20 and count back 16."
+            },
+            {
+              "level": 1,
+              "text": "What is 11 − 4?",
+              "options": [
+                "7",
+                "8",
+                "6",
+                "9"
+              ],
+              "correctIndex": 0,
+              "explanation": "11 − 4 = 7. Start at 11 and count back 4."
+            },
+            {
+              "level": 1,
+              "text": "What is 10 − 8?",
+              "options": [
+                "2",
+                "3",
+                "1",
+                "4"
+              ],
+              "correctIndex": 0,
+              "explanation": "10 − 8 = 2. Start at 10 and count back 8."
+            },
+            {
+              "level": 1,
+              "text": "What is 13 − 9?",
+              "options": [
+                "4",
+                "5",
+                "3",
+                "6"
+              ],
+              "correctIndex": 0,
+              "explanation": "13 − 9 = 4. Start at 13 and count back 9."
+            },
+            {
+              "level": 2,
+              "text": "What is 94 − 39?",
+              "options": [
+                "55",
+                "65",
+                "45",
+                "56"
+              ],
+              "correctIndex": 0,
+              "explanation": "You cannot take 9 from 4, so exchange 1 ten for 10 ones: 14 − 9 = 5. Then the tens: 8 − 3 = 5. So 94 − 39 = 55."
+            },
+            {
+              "level": 2,
+              "text": "What is 96 − 28?",
+              "options": [
+                "68",
+                "78",
+                "58",
+                "69"
+              ],
+              "correctIndex": 0,
+              "explanation": "You cannot take 8 from 6, so exchange 1 ten for 10 ones: 16 − 8 = 8. Then the tens: 8 − 2 = 6. So 96 − 28 = 68."
+            },
+            {
+              "level": 2,
+              "text": "What is 85 − 58?",
+              "options": [
+                "27",
+                "37",
+                "17",
+                "28"
+              ],
+              "correctIndex": 0,
+              "explanation": "You cannot take 8 from 5, so exchange 1 ten for 10 ones: 15 − 8 = 7. Then the tens: 7 − 5 = 2. So 85 − 58 = 27."
+            },
+            {
+              "level": 2,
+              "text": "What is 92 − 16?",
+              "options": [
+                "76",
+                "86",
+                "66",
+                "77"
+              ],
+              "correctIndex": 0,
+              "explanation": "You cannot take 6 from 2, so exchange 1 ten for 10 ones: 12 − 6 = 6. Then the tens: 8 − 1 = 7. So 92 − 16 = 76."
+            },
+            {
+              "level": 2,
+              "text": "What is 88 − 49?",
+              "options": [
+                "39",
+                "49",
+                "29",
+                "40"
+              ],
+              "correctIndex": 0,
+              "explanation": "You cannot take 9 from 8, so exchange 1 ten for 10 ones: 18 − 9 = 9. Then the tens: 7 − 4 = 3. So 88 − 49 = 39."
+            },
+            {
+              "level": 2,
+              "text": "What is 56 − 27?",
+              "options": [
+                "29",
+                "39",
+                "19",
+                "30"
+              ],
+              "correctIndex": 0,
+              "explanation": "You cannot take 7 from 6, so exchange 1 ten for 10 ones: 16 − 7 = 9. Then the tens: 4 − 2 = 2. So 56 − 27 = 29."
+            },
+            {
+              "level": 2,
+              "text": "What is 93 − 56?",
+              "options": [
+                "37",
+                "47",
+                "27",
+                "38"
+              ],
+              "correctIndex": 0,
+              "explanation": "You cannot take 6 from 3, so exchange 1 ten for 10 ones: 13 − 6 = 7. Then the tens: 8 − 5 = 3. So 93 − 56 = 37."
+            },
+            {
+              "level": 2,
+              "text": "What is 41 − 38?",
+              "options": [
+                "3",
+                "13",
+                "4",
+                "2"
+              ],
+              "correctIndex": 0,
+              "explanation": "You cannot take 8 from 1, so exchange 1 ten for 10 ones: 11 − 8 = 3. Then the tens: 3 − 3 = 0. So 41 − 38 = 3."
+            },
+            {
+              "level": 2,
+              "text": "What is 70 − 44?",
+              "options": [
+                "26",
+                "36",
+                "16",
+                "27"
+              ],
+              "correctIndex": 0,
+              "explanation": "You cannot take 4 from 0, so exchange 1 ten for 10 ones: 10 − 4 = 6. Then the tens: 6 − 4 = 2. So 70 − 44 = 26."
+            },
+            {
+              "level": 2,
+              "text": "What is 83 − 36?",
+              "options": [
+                "47",
+                "57",
+                "37",
+                "48"
+              ],
+              "correctIndex": 0,
+              "explanation": "You cannot take 6 from 3, so exchange 1 ten for 10 ones: 13 − 6 = 7. Then the tens: 7 − 3 = 4. So 83 − 36 = 47."
+            },
+            {
+              "level": 2,
+              "text": "What is 50 − 45?",
+              "options": [
+                "5",
+                "15",
+                "6",
+                "4"
+              ],
+              "correctIndex": 0,
+              "explanation": "You cannot take 5 from 0, so exchange 1 ten for 10 ones: 10 − 5 = 5. Then the tens: 4 − 4 = 0. So 50 − 45 = 5."
+            },
+            {
+              "level": 2,
+              "text": "What is 32 − 18?",
+              "options": [
+                "14",
+                "24",
+                "4",
+                "15"
+              ],
+              "correctIndex": 0,
+              "explanation": "You cannot take 8 from 2, so exchange 1 ten for 10 ones: 12 − 8 = 4. Then the tens: 2 − 1 = 1. So 32 − 18 = 14."
+            },
+            {
+              "level": 3,
+              "text": "A cinema has 798 seats and 142 are already taken. How many seats are still free?",
+              "options": [
+                "656",
+                "756",
+                "556",
+                "666"
+              ],
+              "correctIndex": 0,
+              "explanation": "Subtract to find what is left: 798 − 142 = 656. Check by adding back: 656 + 142 = 798."
+            },
+            {
+              "level": 3,
+              "text": "A cinema has 755 seats and 285 are already taken. How many seats are still free?",
+              "options": [
+                "470",
+                "570",
+                "370",
+                "480"
+              ],
+              "correctIndex": 0,
+              "explanation": "Subtract to find what is left: 755 − 285 = 470. Check by adding back: 470 + 285 = 755."
+            },
+            {
+              "level": 3,
+              "text": "A plane can carry 426 passengers. 366 have boarded. How many more passengers can board?",
+              "options": [
+                "60",
+                "160",
+                "70",
+                "50"
+              ],
+              "correctIndex": 0,
+              "explanation": "Subtract to find what is left: 426 − 366 = 60. Check by adding back: 60 + 366 = 426."
+            },
+            {
+              "level": 3,
+              "text": "A plane can carry 735 passengers. 260 have boarded. How many more passengers can board?",
+              "options": [
+                "475",
+                "575",
+                "375",
+                "485"
+              ],
+              "correctIndex": 0,
+              "explanation": "Subtract to find what is left: 735 − 260 = 475. Check by adding back: 475 + 260 = 735."
+            },
+            {
+              "level": 3,
+              "text": "A plane can carry 733 passengers. 167 have boarded. How many more passengers can board?",
+              "options": [
+                "566",
+                "666",
+                "466",
+                "576"
+              ],
+              "correctIndex": 0,
+              "explanation": "Subtract to find what is left: 733 − 167 = 566. Check by adding back: 566 + 167 = 733."
+            },
+            {
+              "level": 3,
+              "text": "A school raised 877 dollars and spent 397 dollars on books. How much money is left?",
+              "options": [
+                "480",
+                "580",
+                "380",
+                "490"
+              ],
+              "correctIndex": 0,
+              "explanation": "Subtract to find what is left: 877 − 397 = 480. Check by adding back: 480 + 397 = 877."
+            },
+            {
+              "level": 3,
+              "text": "A school raised 574 dollars and spent 183 dollars on books. How much money is left?",
+              "options": [
+                "391",
+                "491",
+                "291",
+                "401"
+              ],
+              "correctIndex": 0,
+              "explanation": "Subtract to find what is left: 574 − 183 = 391. Check by adding back: 391 + 183 = 574."
+            },
+            {
+              "level": 3,
+              "text": "A plane can carry 932 passengers. 210 have boarded. How many more passengers can board?",
+              "options": [
+                "722",
+                "822",
+                "622",
+                "732"
+              ],
+              "correctIndex": 0,
+              "explanation": "Subtract to find what is left: 932 − 210 = 722. Check by adding back: 722 + 210 = 932."
+            },
+            {
+              "level": 3,
+              "text": "A school raised 744 dollars and spent 339 dollars on books. How much money is left?",
+              "options": [
+                "405",
+                "505",
+                "305",
+                "415"
+              ],
+              "correctIndex": 0,
+              "explanation": "Subtract to find what is left: 744 − 339 = 405. Check by adding back: 405 + 339 = 744."
+            },
+            {
+              "level": 3,
+              "text": "A school raised 638 dollars and spent 140 dollars on books. How much money is left?",
+              "options": [
+                "498",
+                "598",
+                "398",
+                "508"
+              ],
+              "correctIndex": 0,
+              "explanation": "Subtract to find what is left: 638 − 140 = 498. Check by adding back: 498 + 140 = 638."
+            },
+            {
+              "level": 3,
+              "text": "Mia had 808 stickers and gave away 122. How many stickers does she have left?",
+              "options": [
+                "686",
+                "786",
+                "586",
+                "696"
+              ],
+              "correctIndex": 0,
+              "explanation": "Subtract to find what is left: 808 − 122 = 686. Check by adding back: 686 + 122 = 808."
+            },
+            {
+              "level": 3,
+              "text": "A hiking trail is 577 metres long. You have walked 128 metres. How many metres are left?",
+              "options": [
+                "449",
+                "549",
+                "349",
+                "459"
+              ],
+              "correctIndex": 0,
+              "explanation": "Subtract to find what is left: 577 − 128 = 449. Check by adding back: 449 + 128 = 577."
+            }
+          ]
+        },
+        {
+          "name": "Multiplication",
+          "description": "Times tables, repeated addition and multi-digit multiplication.",
+          "questions": [
+            {
+              "level": 1,
+              "text": "What is 10 × 1?",
+              "options": [
+                "10",
+                "20",
+                "11",
+                "9"
+              ],
+              "correctIndex": 0,
+              "explanation": "10 × 1 means 1 groups of 10: 10 = 10."
+            },
+            {
+              "level": 1,
+              "text": "What is 5 × 4?",
+              "options": [
+                "20",
+                "25",
+                "15",
+                "9"
+              ],
+              "correctIndex": 0,
+              "explanation": "5 × 4 means 4 groups of 5: 5 + 5 + 5 + 5 = 20."
+            },
+            {
+              "level": 1,
+              "text": "What is 5 × 1?",
+              "options": [
+                "5",
+                "10",
+                "6",
+                "4"
+              ],
+              "correctIndex": 0,
+              "explanation": "5 × 1 means 1 groups of 5: 5 = 5."
+            },
+            {
+              "level": 1,
+              "text": "What is 3 × 9?",
+              "options": [
+                "27",
+                "30",
+                "24",
+                "12"
+              ],
+              "correctIndex": 0,
+              "explanation": "3 × 9 means 9 groups of 3: 3 added 9 times = 27."
+            },
+            {
+              "level": 1,
+              "text": "What is 3 × 3?",
+              "options": [
+                "9",
+                "12",
+                "6",
+                "10"
+              ],
+              "correctIndex": 0,
+              "explanation": "3 × 3 means 3 groups of 3: 3 + 3 + 3 = 9."
+            },
+            {
+              "level": 1,
+              "text": "What is 3 × 7?",
+              "options": [
+                "21",
+                "24",
+                "18",
+                "10"
+              ],
+              "correctIndex": 0,
+              "explanation": "3 × 7 means 7 groups of 3: 3 added 7 times = 21."
+            },
+            {
+              "level": 1,
+              "text": "What is 4 × 7?",
+              "options": [
+                "28",
+                "32",
+                "24",
+                "11"
+              ],
+              "correctIndex": 0,
+              "explanation": "4 × 7 means 7 groups of 4: 4 added 7 times = 28."
+            },
+            {
+              "level": 1,
+              "text": "What is 10 × 7?",
+              "options": [
+                "70",
+                "80",
+                "60",
+                "17"
+              ],
+              "correctIndex": 0,
+              "explanation": "10 × 7 means 7 groups of 10: 10 added 7 times = 70."
+            },
+            {
+              "level": 1,
+              "text": "What is 2 × 7?",
+              "options": [
+                "14",
+                "16",
+                "12",
+                "9"
+              ],
+              "correctIndex": 0,
+              "explanation": "2 × 7 means 7 groups of 2: 2 added 7 times = 14."
+            },
+            {
+              "level": 1,
+              "text": "What is 4 × 3?",
+              "options": [
+                "12",
+                "16",
+                "8",
+                "7"
+              ],
+              "correctIndex": 0,
+              "explanation": "4 × 3 means 3 groups of 4: 4 + 4 + 4 = 12."
+            },
+            {
+              "level": 1,
+              "text": "What is 4 × 8?",
+              "options": [
+                "32",
+                "36",
+                "28",
+                "12"
+              ],
+              "correctIndex": 0,
+              "explanation": "4 × 8 means 8 groups of 4: 4 added 8 times = 32."
+            },
+            {
+              "level": 1,
+              "text": "What is 5 × 7?",
+              "options": [
+                "35",
+                "40",
+                "30",
+                "12"
+              ],
+              "correctIndex": 0,
+              "explanation": "5 × 7 means 7 groups of 5: 5 added 7 times = 35."
+            },
+            {
+              "level": 2,
+              "text": "What is 8 × 10?",
+              "options": [
+                "80",
+                "88",
+                "72",
+                "90"
+              ],
+              "correctIndex": 0,
+              "explanation": "8 × 10 = 80. Tip: 8 × 10 = 8 × 9 + 8 = 72 + 8 = 80."
+            },
+            {
+              "level": 2,
+              "text": "What is 7 × 8?",
+              "options": [
+                "56",
+                "63",
+                "49",
+                "64"
+              ],
+              "correctIndex": 0,
+              "explanation": "7 × 8 = 56. Tip: 7 × 8 = 7 × 7 + 7 = 49 + 7 = 56."
+            },
+            {
+              "level": 2,
+              "text": "What is 11 × 10?",
+              "options": [
+                "110",
+                "121",
+                "99",
+                "120"
+              ],
+              "correctIndex": 0,
+              "explanation": "11 × 10 = 110. Tip: 11 × 10 = 11 × 9 + 11 = 99 + 11 = 110."
+            },
+            {
+              "level": 2,
+              "text": "What is 9 × 4?",
+              "options": [
+                "36",
+                "45",
+                "27",
+                "40"
+              ],
+              "correctIndex": 0,
+              "explanation": "9 × 4 = 36. Tip: 9 × 4 = 9 × 3 + 9 = 27 + 9 = 36."
+            },
+            {
+              "level": 2,
+              "text": "What is 11 × 11?",
+              "options": [
+                "121",
+                "132",
+                "110",
+                "122"
+              ],
+              "correctIndex": 0,
+              "explanation": "11 × 11 = 121. Tip: 11 × 11 = 11 × 10 + 11 = 110 + 11 = 121."
+            },
+            {
+              "level": 2,
+              "text": "What is 8 × 4?",
+              "options": [
+                "32",
+                "40",
+                "24",
+                "36"
+              ],
+              "correctIndex": 0,
+              "explanation": "8 × 4 = 32. Tip: 8 × 4 = 8 × 3 + 8 = 24 + 8 = 32."
+            },
+            {
+              "level": 2,
+              "text": "What is 7 × 6?",
+              "options": [
+                "42",
+                "49",
+                "35",
+                "48"
+              ],
+              "correctIndex": 0,
+              "explanation": "7 × 6 = 42. Tip: 7 × 6 = 7 × 5 + 7 = 35 + 7 = 42."
+            },
+            {
+              "level": 2,
+              "text": "What is 6 × 4?",
+              "options": [
+                "24",
+                "30",
+                "18",
+                "28"
+              ],
+              "correctIndex": 0,
+              "explanation": "6 × 4 = 24. Tip: 6 × 4 = 6 × 3 + 6 = 18 + 6 = 24."
+            },
+            {
+              "level": 2,
+              "text": "What is 9 × 8?",
+              "options": [
+                "72",
+                "81",
+                "63",
+                "80"
+              ],
+              "correctIndex": 0,
+              "explanation": "9 × 8 = 72. Tip: 9 × 8 = 9 × 7 + 9 = 63 + 9 = 72."
+            },
+            {
+              "level": 2,
+              "text": "What is 9 × 11?",
+              "options": [
+                "99",
+                "108",
+                "90",
+                "110"
+              ],
+              "correctIndex": 0,
+              "explanation": "9 × 11 = 99. Tip: 9 × 11 = 9 × 10 + 9 = 90 + 9 = 99."
+            },
+            {
+              "level": 2,
+              "text": "What is 12 × 5?",
+              "options": [
+                "60",
+                "72",
+                "48",
+                "65"
+              ],
+              "correctIndex": 0,
+              "explanation": "12 × 5 = 60. Tip: 12 × 5 = 12 × 4 + 12 = 48 + 12 = 60."
+            },
+            {
+              "level": 2,
+              "text": "What is 6 × 8?",
+              "options": [
+                "48",
+                "54",
+                "42",
+                "56"
+              ],
+              "correctIndex": 0,
+              "explanation": "6 × 8 = 48. Tip: 6 × 8 = 6 × 7 + 6 = 42 + 6 = 48."
+            },
+            {
+              "level": 3,
+              "text": "What is 17 × 16?",
+              "options": [
+                "272",
+                "289",
+                "255",
+                "282"
+              ],
+              "correctIndex": 0,
+              "explanation": "Split 16 into 10 and 6: 17 × 10 = 170, 17 × 6 = 102. Add them: 170 + 102 = 272."
+            },
+            {
+              "level": 3,
+              "text": "What is 29 × 19?",
+              "options": [
+                "551",
+                "580",
+                "522",
+                "561"
+              ],
+              "correctIndex": 0,
+              "explanation": "Split 19 into 10 and 9: 29 × 10 = 290, 29 × 9 = 261. Add them: 290 + 261 = 551."
+            },
+            {
+              "level": 3,
+              "text": "What is 18 × 12?",
+              "options": [
+                "216",
+                "234",
+                "198",
+                "226"
+              ],
+              "correctIndex": 0,
+              "explanation": "Split 12 into 10 and 2: 18 × 10 = 180, 18 × 2 = 36. Add them: 180 + 36 = 216."
+            },
+            {
+              "level": 3,
+              "text": "What is 20 × 19?",
+              "options": [
+                "380",
+                "400",
+                "360",
+                "390"
+              ],
+              "correctIndex": 0,
+              "explanation": "Split 19 into 10 and 9: 20 × 10 = 200, 20 × 9 = 180. Add them: 200 + 180 = 380."
+            },
+            {
+              "level": 3,
+              "text": "What is 18 × 15?",
+              "options": [
+                "270",
+                "288",
+                "252",
+                "280"
+              ],
+              "correctIndex": 0,
+              "explanation": "Split 15 into 10 and 5: 18 × 10 = 180, 18 × 5 = 90. Add them: 180 + 90 = 270."
+            },
+            {
+              "level": 3,
+              "text": "What is 16 × 12?",
+              "options": [
+                "192",
+                "208",
+                "176",
+                "202"
+              ],
+              "correctIndex": 0,
+              "explanation": "Split 12 into 10 and 2: 16 × 10 = 160, 16 × 2 = 32. Add them: 160 + 32 = 192."
+            },
+            {
+              "level": 3,
+              "text": "What is 20 × 12?",
+              "options": [
+                "240",
+                "260",
+                "220",
+                "250"
+              ],
+              "correctIndex": 0,
+              "explanation": "Split 12 into 10 and 2: 20 × 10 = 200, 20 × 2 = 40. Add them: 200 + 40 = 240."
+            },
+            {
+              "level": 3,
+              "text": "What is 25 × 13?",
+              "options": [
+                "325",
+                "350",
+                "300",
+                "335"
+              ],
+              "correctIndex": 0,
+              "explanation": "Split 13 into 10 and 3: 25 × 10 = 250, 25 × 3 = 75. Add them: 250 + 75 = 325."
+            },
+            {
+              "level": 3,
+              "text": "What is 15 × 11?",
+              "options": [
+                "165",
+                "180",
+                "150",
+                "175"
+              ],
+              "correctIndex": 0,
+              "explanation": "Split 11 into 10 and 1: 15 × 10 = 150, 15 × 1 = 15. Add them: 150 + 15 = 165."
+            },
+            {
+              "level": 3,
+              "text": "What is 23 × 13?",
+              "options": [
+                "299",
+                "322",
+                "276",
+                "309"
+              ],
+              "correctIndex": 0,
+              "explanation": "Split 13 into 10 and 3: 23 × 10 = 230, 23 × 3 = 69. Add them: 230 + 69 = 299."
+            },
+            {
+              "level": 3,
+              "text": "What is 15 × 19?",
+              "options": [
+                "285",
+                "300",
+                "270",
+                "295"
+              ],
+              "correctIndex": 0,
+              "explanation": "Split 19 into 10 and 9: 15 × 10 = 150, 15 × 9 = 135. Add them: 150 + 135 = 285."
+            },
+            {
+              "level": 3,
+              "text": "What is 22 × 15?",
+              "options": [
+                "330",
+                "352",
+                "308",
+                "340"
+              ],
+              "correctIndex": 0,
+              "explanation": "Split 15 into 10 and 5: 22 × 10 = 220, 22 × 5 = 110. Add them: 220 + 110 = 330."
+            }
+          ]
+        },
+        {
+          "name": "Division",
+          "description": "Sharing equally, division facts, long division and remainders.",
+          "questions": [
+            {
+              "level": 1,
+              "text": "What is 20 ÷ 10?",
+              "options": [
+                "2",
+                "3",
+                "1",
+                "4"
+              ],
+              "correctIndex": 0,
+              "explanation": "20 ÷ 10 = 2 because 10 × 2 = 20."
+            },
+            {
+              "level": 1,
+              "text": "What is 30 ÷ 5?",
+              "options": [
+                "6",
+                "7",
+                "5",
+                "8"
+              ],
+              "correctIndex": 0,
+              "explanation": "30 ÷ 5 = 6 because 5 × 6 = 30."
+            },
+            {
+              "level": 1,
+              "text": "What is 10 ÷ 2?",
+              "options": [
+                "5",
+                "6",
+                "4",
+                "7"
+              ],
+              "correctIndex": 0,
+              "explanation": "10 ÷ 2 = 5 because 2 × 5 = 10."
+            },
+            {
+              "level": 1,
+              "text": "What is 10 ÷ 5?",
+              "options": [
+                "2",
+                "3",
+                "1",
+                "4"
+              ],
+              "correctIndex": 0,
+              "explanation": "10 ÷ 5 = 2 because 5 × 2 = 10."
+            },
+            {
+              "level": 1,
+              "text": "What is 14 ÷ 2?",
+              "options": [
+                "7",
+                "8",
+                "6",
+                "9"
+              ],
+              "correctIndex": 0,
+              "explanation": "14 ÷ 2 = 7 because 2 × 7 = 14."
+            },
+            {
+              "level": 1,
+              "text": "What is 35 ÷ 5?",
+              "options": [
+                "7",
+                "8",
+                "6",
+                "9"
+              ],
+              "correctIndex": 0,
+              "explanation": "35 ÷ 5 = 7 because 5 × 7 = 35."
+            },
+            {
+              "level": 1,
+              "text": "What is 2 ÷ 2?",
+              "options": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "correctIndex": 0,
+              "explanation": "2 ÷ 2 = 1 because 2 × 1 = 2."
+            },
+            {
+              "level": 1,
+              "text": "What is 8 ÷ 2?",
+              "options": [
+                "4",
+                "5",
+                "3",
+                "6"
+              ],
+              "correctIndex": 0,
+              "explanation": "8 ÷ 2 = 4 because 2 × 4 = 8."
+            },
+            {
+              "level": 1,
+              "text": "What is 4 ÷ 2?",
+              "options": [
+                "2",
+                "3",
+                "1",
+                "4"
+              ],
+              "correctIndex": 0,
+              "explanation": "4 ÷ 2 = 2 because 2 × 2 = 4."
+            },
+            {
+              "level": 1,
+              "text": "What is 90 ÷ 10?",
+              "options": [
+                "9",
+                "10",
+                "8",
+                "11"
+              ],
+              "correctIndex": 0,
+              "explanation": "90 ÷ 10 = 9 because 10 × 9 = 90."
+            },
+            {
+              "level": 1,
+              "text": "What is 60 ÷ 10?",
+              "options": [
+                "6",
+                "7",
+                "5",
+                "8"
+              ],
+              "correctIndex": 0,
+              "explanation": "60 ÷ 10 = 6 because 10 × 6 = 60."
+            },
+            {
+              "level": 1,
+              "text": "What is 40 ÷ 5?",
+              "options": [
+                "8",
+                "9",
+                "7",
+                "10"
+              ],
+              "correctIndex": 0,
+              "explanation": "40 ÷ 5 = 8 because 5 × 8 = 40."
+            },
+            {
+              "level": 2,
+              "text": "What is 144 ÷ 12?",
+              "options": [
+                "12",
+                "13",
+                "11",
+                "14"
+              ],
+              "correctIndex": 0,
+              "explanation": "Use the times table of 12: 12 × 12 = 144, so 144 ÷ 12 = 12."
+            },
+            {
+              "level": 2,
+              "text": "What is 27 ÷ 3?",
+              "options": [
+                "9",
+                "10",
+                "8",
+                "11"
+              ],
+              "correctIndex": 0,
+              "explanation": "Use the times table of 3: 3 × 9 = 27, so 27 ÷ 3 = 9."
+            },
+            {
+              "level": 2,
+              "text": "What is 96 ÷ 8?",
+              "options": [
+                "12",
+                "13",
+                "11",
+                "14"
+              ],
+              "correctIndex": 0,
+              "explanation": "Use the times table of 8: 8 × 12 = 96, so 96 ÷ 8 = 12."
+            },
+            {
+              "level": 2,
+              "text": "What is 72 ÷ 6?",
+              "options": [
+                "12",
+                "13",
+                "11",
+                "14"
+              ],
+              "correctIndex": 0,
+              "explanation": "Use the times table of 6: 6 × 12 = 72, so 72 ÷ 6 = 12."
+            },
+            {
+              "level": 2,
+              "text": "What is 90 ÷ 10?",
+              "options": [
+                "9",
+                "10",
+                "8",
+                "11"
+              ],
+              "correctIndex": 0,
+              "explanation": "Use the times table of 10: 10 × 9 = 90, so 90 ÷ 10 = 9."
+            },
+            {
+              "level": 2,
+              "text": "What is 32 ÷ 4?",
+              "options": [
+                "8",
+                "9",
+                "7",
+                "10"
+              ],
+              "correctIndex": 0,
+              "explanation": "Use the times table of 4: 4 × 8 = 32, so 32 ÷ 4 = 8."
+            },
+            {
+              "level": 2,
+              "text": "What is 77 ÷ 11?",
+              "options": [
+                "7",
+                "8",
+                "6",
+                "9"
+              ],
+              "correctIndex": 0,
+              "explanation": "Use the times table of 11: 11 × 7 = 77, so 77 ÷ 11 = 7."
+            },
+            {
+              "level": 2,
+              "text": "What is 63 ÷ 9?",
+              "options": [
+                "7",
+                "8",
+                "6",
+                "9"
+              ],
+              "correctIndex": 0,
+              "explanation": "Use the times table of 9: 9 × 7 = 63, so 63 ÷ 9 = 7."
+            },
+            {
+              "level": 2,
+              "text": "What is 24 ÷ 8?",
+              "options": [
+                "3",
+                "4",
+                "2",
+                "5"
+              ],
+              "correctIndex": 0,
+              "explanation": "Use the times table of 8: 8 × 3 = 24, so 24 ÷ 8 = 3."
+            },
+            {
+              "level": 2,
+              "text": "What is 27 ÷ 9?",
+              "options": [
+                "3",
+                "4",
+                "2",
+                "5"
+              ],
+              "correctIndex": 0,
+              "explanation": "Use the times table of 9: 9 × 3 = 27, so 27 ÷ 9 = 3."
+            },
+            {
+              "level": 2,
+              "text": "What is 56 ÷ 7?",
+              "options": [
+                "8",
+                "9",
+                "7",
+                "10"
+              ],
+              "correctIndex": 0,
+              "explanation": "Use the times table of 7: 7 × 8 = 56, so 56 ÷ 7 = 8."
+            },
+            {
+              "level": 2,
+              "text": "What is 28 ÷ 7?",
+              "options": [
+                "4",
+                "5",
+                "3",
+                "6"
+              ],
+              "correctIndex": 0,
+              "explanation": "Use the times table of 7: 7 × 4 = 28, so 28 ÷ 7 = 4."
+            },
+            {
+              "level": 3,
+              "text": "What is 366 ÷ 6?",
+              "options": [
+                "61",
+                "62",
+                "60",
+                "71"
+              ],
+              "correctIndex": 0,
+              "explanation": "366 ÷ 6 = 61. Check: 6 × 61 = 366."
+            },
+            {
+              "level": 3,
+              "text": "What is 270 ÷ 3?",
+              "options": [
+                "90",
+                "91",
+                "89",
+                "100"
+              ],
+              "correctIndex": 0,
+              "explanation": "270 ÷ 3 = 90. Check: 3 × 90 = 270."
+            },
+            {
+              "level": 3,
+              "text": "What is the remainder when 91 is divided by 4?",
+              "options": [
+                "3",
+                "4",
+                "2",
+                "22"
+              ],
+              "correctIndex": 0,
+              "explanation": "4 × 22 = 88, which is the largest multiple of 4 not above 91. 91 − 88 = 3, so the remainder is 3."
+            },
+            {
+              "level": 3,
+              "text": "What is 123 ÷ 3?",
+              "options": [
+                "41",
+                "42",
+                "40",
+                "51"
+              ],
+              "correctIndex": 0,
+              "explanation": "123 ÷ 3 = 41. Check: 3 × 41 = 123."
+            },
+            {
+              "level": 3,
+              "text": "What is 485 ÷ 5?",
+              "options": [
+                "97",
+                "98",
+                "96",
+                "107"
+              ],
+              "correctIndex": 0,
+              "explanation": "485 ÷ 5 = 97. Check: 5 × 97 = 485."
+            },
+            {
+              "level": 3,
+              "text": "What is the remainder when 58 is divided by 8?",
+              "options": [
+                "2",
+                "3",
+                "1",
+                "7"
+              ],
+              "correctIndex": 0,
+              "explanation": "8 × 7 = 56, which is the largest multiple of 8 not above 58. 58 − 56 = 2, so the remainder is 2."
+            },
+            {
+              "level": 3,
+              "text": "What is 259 ÷ 7?",
+              "options": [
+                "37",
+                "38",
+                "36",
+                "47"
+              ],
+              "correctIndex": 0,
+              "explanation": "259 ÷ 7 = 37. Check: 7 × 37 = 259."
+            },
+            {
+              "level": 3,
+              "text": "What is 414 ÷ 6?",
+              "options": [
+                "69",
+                "70",
+                "68",
+                "79"
+              ],
+              "correctIndex": 0,
+              "explanation": "414 ÷ 6 = 69. Check: 6 × 69 = 414."
+            },
+            {
+              "level": 3,
+              "text": "What is 294 ÷ 6?",
+              "options": [
+                "49",
+                "50",
+                "48",
+                "59"
+              ],
+              "correctIndex": 0,
+              "explanation": "294 ÷ 6 = 49. Check: 6 × 49 = 294."
+            },
+            {
+              "level": 3,
+              "text": "What is the remainder when 89 is divided by 4?",
+              "options": [
+                "1",
+                "2",
+                "22",
+                "3"
+              ],
+              "correctIndex": 0,
+              "explanation": "4 × 22 = 88, which is the largest multiple of 4 not above 89. 89 − 88 = 1, so the remainder is 1."
+            },
+            {
+              "level": 3,
+              "text": "What is 720 ÷ 8?",
+              "options": [
+                "90",
+                "91",
+                "89",
+                "100"
+              ],
+              "correctIndex": 0,
+              "explanation": "720 ÷ 8 = 90. Check: 8 × 90 = 720."
+            },
+            {
+              "level": 3,
+              "text": "What is the remainder when 52 is divided by 6?",
+              "options": [
+                "4",
+                "5",
+                "3",
+                "8"
+              ],
+              "correctIndex": 0,
+              "explanation": "6 × 8 = 48, which is the largest multiple of 6 not above 52. 52 − 48 = 4, so the remainder is 4."
+            }
+          ]
+        },
+        {
+          "name": "Fractions",
+          "description": "Parts of a whole, equivalent fractions and fraction arithmetic.",
+          "questions": [
+            {
+              "level": 1,
+              "text": "Which fraction is equal to one half?",
+              "options": [
+                "3/6",
+                "3/7",
+                "4/6",
+                "3/4"
+              ],
+              "correctIndex": 0,
+              "explanation": "3/6 = 1/2 because the top number (3) is exactly half of the bottom number (6)."
+            },
+            {
+              "level": 1,
+              "text": "A chocolate bar is cut into 10 equal squares. You eat 7. What fraction of the chocolate bar did you eat?",
+              "options": [
+                "7/10",
+                "3/10",
+                "7/11",
+                "10/7"
+              ],
+              "correctIndex": 0,
+              "explanation": "The chocolate bar has 10 equal parts and you ate 7 of them, so you ate 7/10. The bottom number counts all the parts; the top number counts the parts you take."
+            },
+            {
+              "level": 1,
+              "text": "A chocolate bar is cut into 5 equal squares. You eat 1. What fraction of the chocolate bar did you eat?",
+              "options": [
+                "1/5",
+                "4/5",
+                "1/6",
+                "5/1"
+              ],
+              "correctIndex": 0,
+              "explanation": "The chocolate bar has 5 equal parts and you ate 1 of them, so you ate 1/5. The bottom number counts all the parts; the top number counts the parts you take."
+            },
+            {
+              "level": 1,
+              "text": "A pizza is cut into 8 equal slices. You eat 1. What fraction of the pizza did you eat?",
+              "options": [
+                "1/8",
+                "7/8",
+                "1/9",
+                "8/1"
+              ],
+              "correctIndex": 0,
+              "explanation": "The pizza has 8 equal parts and you ate 1 of them, so you ate 1/8. The bottom number counts all the parts; the top number counts the parts you take."
+            },
+            {
+              "level": 1,
+              "text": "A chocolate bar is cut into 6 equal squares. You eat 5. What fraction of the chocolate bar did you eat?",
+              "options": [
+                "5/6",
+                "1/6",
+                "5/7",
+                "6/5"
+              ],
+              "correctIndex": 0,
+              "explanation": "The chocolate bar has 6 equal parts and you ate 5 of them, so you ate 5/6. The bottom number counts all the parts; the top number counts the parts you take."
+            },
+            {
+              "level": 1,
+              "text": "A chocolate bar is cut into 6 equal squares. You eat 3. What fraction of the chocolate bar did you eat?",
+              "options": [
+                "3/6",
+                "3/7",
+                "6/3",
+                "4/6"
+              ],
+              "correctIndex": 0,
+              "explanation": "The chocolate bar has 6 equal parts and you ate 3 of them, so you ate 3/6. The bottom number counts all the parts; the top number counts the parts you take."
+            },
+            {
+              "level": 1,
+              "text": "A pie is cut into 10 equal slices. You eat 9. What fraction of the pie did you eat?",
+              "options": [
+                "9/10",
+                "1/10",
+                "9/11",
+                "10/9"
+              ],
+              "correctIndex": 0,
+              "explanation": "The pie has 10 equal parts and you ate 9 of them, so you ate 9/10. The bottom number counts all the parts; the top number counts the parts you take."
+            },
+            {
+              "level": 1,
+              "text": "A pie is cut into 9 equal slices. You eat 3. What fraction of the pie did you eat?",
+              "options": [
+                "3/9",
+                "6/9",
+                "3/10",
+                "9/3"
+              ],
+              "correctIndex": 0,
+              "explanation": "The pie has 9 equal parts and you ate 3 of them, so you ate 3/9. The bottom number counts all the parts; the top number counts the parts you take."
+            },
+            {
+              "level": 1,
+              "text": "A pizza is cut into 7 equal slices. You eat 2. What fraction of the pizza did you eat?",
+              "options": [
+                "2/7",
+                "5/7",
+                "2/8",
+                "7/2"
+              ],
+              "correctIndex": 0,
+              "explanation": "The pizza has 7 equal parts and you ate 2 of them, so you ate 2/7. The bottom number counts all the parts; the top number counts the parts you take."
+            },
+            {
+              "level": 1,
+              "text": "A cake is cut into 9 equal pieces. You eat 7. What fraction of the cake did you eat?",
+              "options": [
+                "7/9",
+                "2/9",
+                "7/10",
+                "9/7"
+              ],
+              "correctIndex": 0,
+              "explanation": "The cake has 9 equal parts and you ate 7 of them, so you ate 7/9. The bottom number counts all the parts; the top number counts the parts you take."
+            },
+            {
+              "level": 1,
+              "text": "A chocolate bar is cut into 6 equal squares. You eat 2. What fraction of the chocolate bar did you eat?",
+              "options": [
+                "2/6",
+                "4/6",
+                "2/7",
+                "6/2"
+              ],
+              "correctIndex": 0,
+              "explanation": "The chocolate bar has 6 equal parts and you ate 2 of them, so you ate 2/6. The bottom number counts all the parts; the top number counts the parts you take."
+            },
+            {
+              "level": 1,
+              "text": "A cake is cut into 7 equal pieces. You eat 3. What fraction of the cake did you eat?",
+              "options": [
+                "3/7",
+                "4/7",
+                "3/8",
+                "7/3"
+              ],
+              "correctIndex": 0,
+              "explanation": "The cake has 7 equal parts and you ate 3 of them, so you ate 3/7. The bottom number counts all the parts; the top number counts the parts you take."
+            },
+            {
+              "level": 2,
+              "text": "Simplify 20/25 to its lowest terms.",
+              "options": [
+                "4/5",
+                "1",
+                "2/3",
+                "19/24"
+              ],
+              "correctIndex": 0,
+              "explanation": "Divide the top and the bottom by their greatest common factor, 5: 20 ÷ 5 = 4 and 25 ÷ 5 = 5. So 20/25 = 4/5."
+            },
+            {
+              "level": 2,
+              "text": "Simplify 15/18 to its lowest terms.",
+              "options": [
+                "5/6",
+                "1",
+                "5/7",
+                "14/17"
+              ],
+              "correctIndex": 0,
+              "explanation": "Divide the top and the bottom by their greatest common factor, 3: 15 ÷ 3 = 5 and 18 ÷ 3 = 6. So 15/18 = 5/6."
+            },
+            {
+              "level": 2,
+              "text": "What is 1/5 + 2/5?",
+              "options": [
+                "3/5",
+                "3/10",
+                "2/5",
+                "4/5"
+              ],
+              "correctIndex": 0,
+              "explanation": "The denominators are the same, so keep 5 and add the numerators: 1 + 2 = 3. The answer is 3/5."
+            },
+            {
+              "level": 2,
+              "text": "What is 1/7 + 1/7?",
+              "options": [
+                "2/7",
+                "2/14",
+                "1/7",
+                "3/7"
+              ],
+              "correctIndex": 0,
+              "explanation": "The denominators are the same, so keep 7 and add the numerators: 1 + 1 = 2. The answer is 2/7."
+            },
+            {
+              "level": 2,
+              "text": "What is 2/5 + 1/5?",
+              "options": [
+                "3/5",
+                "3/10",
+                "2/5",
+                "4/5"
+              ],
+              "correctIndex": 0,
+              "explanation": "The denominators are the same, so keep 5 and add the numerators: 2 + 1 = 3. The answer is 3/5."
+            },
+            {
+              "level": 2,
+              "text": "Simplify 3/12 to its lowest terms.",
+              "options": [
+                "1/4",
+                "1/2",
+                "1/5",
+                "2/11"
+              ],
+              "correctIndex": 0,
+              "explanation": "Divide the top and the bottom by their greatest common factor, 3: 3 ÷ 3 = 1 and 12 ÷ 3 = 4. So 3/12 = 1/4."
+            },
+            {
+              "level": 2,
+              "text": "What is 2/8 + 1/8?",
+              "options": [
+                "3/8",
+                "3/16",
+                "2/8",
+                "4/8"
+              ],
+              "correctIndex": 0,
+              "explanation": "The denominators are the same, so keep 8 and add the numerators: 2 + 1 = 3. The answer is 3/8."
+            },
+            {
+              "level": 2,
+              "text": "Simplify 6/8 to its lowest terms.",
+              "options": [
+                "3/4",
+                "1",
+                "3/5",
+                "5/7"
+              ],
+              "correctIndex": 0,
+              "explanation": "Divide the top and the bottom by their greatest common factor, 2: 6 ÷ 2 = 3 and 8 ÷ 2 = 4. So 6/8 = 3/4."
+            },
+            {
+              "level": 2,
+              "text": "Simplify 8/10 to its lowest terms.",
+              "options": [
+                "4/5",
+                "1",
+                "2/3",
+                "7/9"
+              ],
+              "correctIndex": 0,
+              "explanation": "Divide the top and the bottom by their greatest common factor, 2: 8 ÷ 2 = 4 and 10 ÷ 2 = 5. So 8/10 = 4/5."
+            },
+            {
+              "level": 2,
+              "text": "Simplify 20/24 to its lowest terms.",
+              "options": [
+                "5/6",
+                "1",
+                "5/7",
+                "19/23"
+              ],
+              "correctIndex": 0,
+              "explanation": "Divide the top and the bottom by their greatest common factor, 4: 20 ÷ 4 = 5 and 24 ÷ 4 = 6. So 20/24 = 5/6."
+            },
+            {
+              "level": 2,
+              "text": "Simplify 5/20 to its lowest terms.",
+              "options": [
+                "1/4",
+                "1/2",
+                "1/5",
+                "4/19"
+              ],
+              "correctIndex": 0,
+              "explanation": "Divide the top and the bottom by their greatest common factor, 5: 5 ÷ 5 = 1 and 20 ÷ 5 = 4. So 5/20 = 1/4."
+            },
+            {
+              "level": 2,
+              "text": "Simplify 8/20 to its lowest terms.",
+              "options": [
+                "2/5",
+                "3/5",
+                "1/3",
+                "7/19"
+              ],
+              "correctIndex": 0,
+              "explanation": "Divide the top and the bottom by their greatest common factor, 4: 8 ÷ 4 = 2 and 20 ÷ 4 = 5. So 8/20 = 2/5."
+            },
+            {
+              "level": 3,
+              "text": "What is 2/5 + 1/3?",
+              "options": [
+                "11/15",
+                "3/8",
+                "2/15",
+                "4/5"
+              ],
+              "correctIndex": 0,
+              "explanation": "Use a common denominator of 15: 2/5 = 6/15 and 1/3 = 5/15. Add the numerators to get 11/15. Never add the denominators."
+            },
+            {
+              "level": 3,
+              "text": "What is 2/3 + 1/4?",
+              "options": [
+                "11/12",
+                "3/7",
+                "1/6",
+                "1"
+              ],
+              "correctIndex": 0,
+              "explanation": "Use a common denominator of 12: 2/3 = 8/12 and 1/4 = 3/12. Add the numerators to get 11/12. Never add the denominators."
+            },
+            {
+              "level": 3,
+              "text": "What is 1/3 + 2/3?",
+              "options": [
+                "1",
+                "1/2",
+                "2/9",
+                "10/9"
+              ],
+              "correctIndex": 0,
+              "explanation": "Use a common denominator of 3: 1/3 = 1/3 and 2/3 = 2/3. Add the numerators to get 3/3, which simplifies to 1. Never add the denominators."
+            },
+            {
+              "level": 3,
+              "text": "What is 1/6 + 2/3?",
+              "options": [
+                "5/6",
+                "1/3",
+                "1/9",
+                "8/9"
+              ],
+              "correctIndex": 0,
+              "explanation": "Use a common denominator of 6: 1/6 = 1/6 and 2/3 = 4/6. Add the numerators to get 5/6. Never add the denominators."
+            },
+            {
+              "level": 3,
+              "text": "What is 3/4 + 1/3?",
+              "options": [
+                "13/12",
+                "4/7",
+                "1/4",
+                "7/6"
+              ],
+              "correctIndex": 0,
+              "explanation": "Use a common denominator of 12: 3/4 = 9/12 and 1/3 = 4/12. Add the numerators to get 13/12. Never add the denominators."
+            },
+            {
+              "level": 3,
+              "text": "What is 2/3 + 3/4?",
+              "options": [
+                "17/12",
+                "5/7",
+                "1/2",
+                "3/2"
+              ],
+              "correctIndex": 0,
+              "explanation": "Use a common denominator of 12: 2/3 = 8/12 and 3/4 = 9/12. Add the numerators to get 17/12. Never add the denominators."
+            },
+            {
+              "level": 3,
+              "text": "What is 3/4 of 24?",
+              "options": [
+                "18",
+                "6",
+                "21",
+                "22"
+              ],
+              "correctIndex": 0,
+              "explanation": "Divide by the denominator, then multiply by the numerator: 24 ÷ 4 = 6, and 6 × 3 = 18."
+            },
+            {
+              "level": 3,
+              "text": "What is 3/5 of 40?",
+              "options": [
+                "24",
+                "8",
+                "27",
+                "16"
+              ],
+              "correctIndex": 0,
+              "explanation": "Divide by the denominator, then multiply by the numerator: 40 ÷ 5 = 8, and 8 × 3 = 24."
+            },
+            {
+              "level": 3,
+              "text": "What is 1/5 + 1/6?",
+              "options": [
+                "11/30",
+                "2/11",
+                "1/30",
+                "2/5"
+              ],
+              "correctIndex": 0,
+              "explanation": "Use a common denominator of 30: 1/5 = 6/30 and 1/6 = 5/30. Add the numerators to get 11/30. Never add the denominators."
+            },
+            {
+              "level": 3,
+              "text": "What is 1/3 + 1/5?",
+              "options": [
+                "8/15",
+                "1/4",
+                "1/15",
+                "3/5"
+              ],
+              "correctIndex": 0,
+              "explanation": "Use a common denominator of 15: 1/3 = 5/15 and 1/5 = 3/15. Add the numerators to get 8/15. Never add the denominators."
+            },
+            {
+              "level": 3,
+              "text": "What is 3/8 of 40?",
+              "options": [
+                "15",
+                "5",
+                "18",
+                "25"
+              ],
+              "correctIndex": 0,
+              "explanation": "Divide by the denominator, then multiply by the numerator: 40 ÷ 8 = 5, and 5 × 3 = 15."
+            },
+            {
+              "level": 3,
+              "text": "What is 1/5 + 1/2?",
+              "options": [
+                "7/10",
+                "2/7",
+                "1/10",
+                "4/5"
+              ],
+              "correctIndex": 0,
+              "explanation": "Use a common denominator of 10: 1/5 = 2/10 and 1/2 = 5/10. Add the numerators to get 7/10. Never add the denominators."
+            }
+          ]
+        },
+        {
+          "name": "Geometry",
+          "description": "Shapes, angles, perimeter, area and volume.",
+          "questions": [
+            {
+              "level": 1,
+              "text": "How many sides does a triangle have?",
+              "options": [
+                "3",
+                "4",
+                "2",
+                "5"
+              ],
+              "correctIndex": 0,
+              "explanation": "A triangle has 3 straight sides and 3 corners."
+            },
+            {
+              "level": 1,
+              "text": "How many sides does a square have?",
+              "options": [
+                "4",
+                "5",
+                "3",
+                "6"
+              ],
+              "correctIndex": 0,
+              "explanation": "A square has 4 straight sides and 4 corners."
+            },
+            {
+              "level": 1,
+              "text": "How many sides does a pentagon have?",
+              "options": [
+                "5",
+                "6",
+                "4",
+                "7"
+              ],
+              "correctIndex": 0,
+              "explanation": "A pentagon has 5 straight sides and 5 corners."
+            },
+            {
+              "level": 1,
+              "text": "How many sides does a hexagon have?",
+              "options": [
+                "6",
+                "7",
+                "5",
+                "8"
+              ],
+              "correctIndex": 0,
+              "explanation": "A hexagon has 6 straight sides and 6 corners."
+            },
+            {
+              "level": 1,
+              "text": "How many sides does a octagon have?",
+              "options": [
+                "8",
+                "9",
+                "7",
+                "10"
+              ],
+              "correctIndex": 0,
+              "explanation": "A octagon has 8 straight sides and 8 corners."
+            },
+            {
+              "level": 1,
+              "text": "Which shape has exactly 3 sides?",
+              "options": [
+                "Triangle",
+                "Pentagon",
+                "Square",
+                "Hexagon"
+              ],
+              "correctIndex": 0,
+              "explanation": "A triangle is the shape with 3 sides."
+            },
+            {
+              "level": 1,
+              "text": "Which shape has exactly 4 sides?",
+              "options": [
+                "Square",
+                "Octagon",
+                "Hexagon",
+                "Pentagon"
+              ],
+              "correctIndex": 0,
+              "explanation": "A square is the shape with 4 sides."
+            },
+            {
+              "level": 1,
+              "text": "Which shape has exactly 5 sides?",
+              "options": [
+                "Pentagon",
+                "Triangle",
+                "Hexagon",
+                "Octagon"
+              ],
+              "correctIndex": 0,
+              "explanation": "A pentagon is the shape with 5 sides."
+            },
+            {
+              "level": 1,
+              "text": "Which shape has exactly 6 sides?",
+              "options": [
+                "Hexagon",
+                "Triangle",
+                "Pentagon",
+                "Square"
+              ],
+              "correctIndex": 0,
+              "explanation": "A hexagon is the shape with 6 sides."
+            },
+            {
+              "level": 1,
+              "text": "Which shape has exactly 8 sides?",
+              "options": [
+                "Octagon",
+                "Square",
+                "Pentagon",
+                "Hexagon"
+              ],
+              "correctIndex": 0,
+              "explanation": "A octagon is the shape with 8 sides."
+            },
+            {
+              "level": 1,
+              "text": "How many corners (vertices) does a cube have?",
+              "options": [
+                "8",
+                "6",
+                "12",
+                "4"
+              ],
+              "correctIndex": 0,
+              "explanation": "A cube has 8 corners: 4 on the top face and 4 on the bottom face."
+            },
+            {
+              "level": 1,
+              "text": "How many faces does a cube have?",
+              "options": [
+                "6",
+                "4",
+                "8",
+                "12"
+              ],
+              "correctIndex": 0,
+              "explanation": "A cube has 6 square faces: top, bottom, front, back, left and right."
+            },
+            {
+              "level": 2,
+              "text": "What is the perimeter of a rectangle 13 cm long and 3 cm wide?",
+              "options": [
+                "32 cm",
+                "39 cm",
+                "16 cm",
+                "34 cm"
+              ],
+              "correctIndex": 0,
+              "explanation": "Perimeter is the distance around: 13 + 3 + 13 + 3 = 32 cm."
+            },
+            {
+              "level": 2,
+              "text": "What is the area of a rectangle 13 cm long and 6 cm wide?",
+              "options": [
+                "78 cm²",
+                "38 cm²",
+                "19 cm²",
+                "84 cm²"
+              ],
+              "correctIndex": 0,
+              "explanation": "Area = length × width = 13 × 6 = 78 cm²."
+            },
+            {
+              "level": 2,
+              "text": "What is the perimeter of a rectangle 8 cm long and 2 cm wide?",
+              "options": [
+                "20 cm",
+                "16 cm",
+                "10 cm",
+                "22 cm"
+              ],
+              "correctIndex": 0,
+              "explanation": "Perimeter is the distance around: 8 + 2 + 8 + 2 = 20 cm."
+            },
+            {
+              "level": 2,
+              "text": "What is the area of a rectangle 15 cm long and 5 cm wide?",
+              "options": [
+                "75 cm²",
+                "40 cm²",
+                "20 cm²",
+                "80 cm²"
+              ],
+              "correctIndex": 0,
+              "explanation": "Area = length × width = 15 × 5 = 75 cm²."
+            },
+            {
+              "level": 2,
+              "text": "What is the perimeter of a rectangle 15 cm long and 9 cm wide?",
+              "options": [
+                "48 cm",
+                "135 cm",
+                "24 cm",
+                "50 cm"
+              ],
+              "correctIndex": 0,
+              "explanation": "Perimeter is the distance around: 15 + 9 + 15 + 9 = 48 cm."
+            },
+            {
+              "level": 2,
+              "text": "What is the area of a rectangle 11 cm long and 6 cm wide?",
+              "options": [
+                "66 cm²",
+                "34 cm²",
+                "17 cm²",
+                "72 cm²"
+              ],
+              "correctIndex": 0,
+              "explanation": "Area = length × width = 11 × 6 = 66 cm²."
+            },
+            {
+              "level": 2,
+              "text": "What is the perimeter of a rectangle 12 cm long and 7 cm wide?",
+              "options": [
+                "38 cm",
+                "84 cm",
+                "19 cm",
+                "40 cm"
+              ],
+              "correctIndex": 0,
+              "explanation": "Perimeter is the distance around: 12 + 7 + 12 + 7 = 38 cm."
+            },
+            {
+              "level": 2,
+              "text": "What is the area of a rectangle 4 cm long and 5 cm wide?",
+              "options": [
+                "20 cm²",
+                "18 cm²",
+                "9 cm²",
+                "25 cm²"
+              ],
+              "correctIndex": 0,
+              "explanation": "Area = length × width = 4 × 5 = 20 cm²."
+            },
+            {
+              "level": 2,
+              "text": "What is the perimeter of a square with sides of 12 cm?",
+              "options": [
+                "48 cm",
+                "144 cm",
+                "24 cm",
+                "36 cm"
+              ],
+              "correctIndex": 0,
+              "explanation": "A square has 4 equal sides: 4 × 12 = 48 cm."
+            },
+            {
+              "level": 2,
+              "text": "How many degrees are in a right angle?",
+              "options": [
+                "90°",
+                "45°",
+                "180°",
+                "360°"
+              ],
+              "correctIndex": 0,
+              "explanation": "A right angle is a quarter turn, which measures exactly 90 degrees."
+            },
+            {
+              "level": 2,
+              "text": "How many degrees are in a full turn?",
+              "options": [
+                "360°",
+                "180°",
+                "90°",
+                "270°"
+              ],
+              "correctIndex": 0,
+              "explanation": "A full turn brings you back to where you started and measures 360 degrees."
+            },
+            {
+              "level": 2,
+              "text": "How many degrees are in a straight angle?",
+              "options": [
+                "180°",
+                "90°",
+                "360°",
+                "100°"
+              ],
+              "correctIndex": 0,
+              "explanation": "A straight line forms a half turn, which measures 180 degrees."
+            },
+            {
+              "level": 3,
+              "text": "Two angles of a triangle are 79° and 30°. What is the third angle?",
+              "options": [
+                "71°",
+                "81°",
+                "251°",
+                "54°"
+              ],
+              "correctIndex": 0,
+              "explanation": "The angles of a triangle add up to 180°: 180 − 79 − 30 = 71°."
+            },
+            {
+              "level": 3,
+              "text": "Two angles of a triangle are 36° and 39°. What is the third angle?",
+              "options": [
+                "105°",
+                "115°",
+                "285°",
+                "8°"
+              ],
+              "correctIndex": 0,
+              "explanation": "The angles of a triangle add up to 180°: 180 − 36 − 39 = 105°."
+            },
+            {
+              "level": 3,
+              "text": "Two angles of a triangle are 51° and 44°. What is the third angle?",
+              "options": [
+                "85°",
+                "95°",
+                "265°",
+                "12°"
+              ],
+              "correctIndex": 0,
+              "explanation": "The angles of a triangle add up to 180°: 180 − 51 − 44 = 85°."
+            },
+            {
+              "level": 3,
+              "text": "Two angles of a triangle are 59° and 43°. What is the third angle?",
+              "options": [
+                "78°",
+                "88°",
+                "258°",
+                "21°"
+              ],
+              "correctIndex": 0,
+              "explanation": "The angles of a triangle add up to 180°: 180 − 59 − 43 = 78°."
+            },
+            {
+              "level": 3,
+              "text": "What is the area of a triangle with a base of 5 cm and a height of 12 cm?",
+              "options": [
+                "30 cm²",
+                "60 cm²",
+                "17 cm²",
+                "35 cm²"
+              ],
+              "correctIndex": 0,
+              "explanation": "Area of a triangle = base × height ÷ 2 = 5 × 12 ÷ 2 = 30 cm²."
+            },
+            {
+              "level": 3,
+              "text": "What is the area of a triangle with a base of 10 cm and a height of 11 cm?",
+              "options": [
+                "55 cm²",
+                "110 cm²",
+                "21 cm²",
+                "65 cm²"
+              ],
+              "correctIndex": 0,
+              "explanation": "Area of a triangle = base × height ÷ 2 = 10 × 11 ÷ 2 = 55 cm²."
+            },
+            {
+              "level": 3,
+              "text": "What is the area of a triangle with a base of 14 cm and a height of 12 cm?",
+              "options": [
+                "84 cm²",
+                "168 cm²",
+                "26 cm²",
+                "98 cm²"
+              ],
+              "correctIndex": 0,
+              "explanation": "Area of a triangle = base × height ÷ 2 = 14 × 12 ÷ 2 = 84 cm²."
+            },
+            {
+              "level": 3,
+              "text": "What is the volume of a box 4 cm long, 3 cm wide and 2 cm high?",
+              "options": [
+                "24 cm³",
+                "9 cm³",
+                "12 cm³",
+                "52 cm³"
+              ],
+              "correctIndex": 0,
+              "explanation": "Volume = length × width × height = 4 × 3 × 2 = 24 cm³."
+            },
+            {
+              "level": 3,
+              "text": "What is the volume of a box 6 cm long, 8 cm wide and 2 cm high?",
+              "options": [
+                "96 cm³",
+                "16 cm³",
+                "48 cm³",
+                "152 cm³"
+              ],
+              "correctIndex": 0,
+              "explanation": "Volume = length × width × height = 6 × 8 × 2 = 96 cm³."
+            },
+            {
+              "level": 3,
+              "text": "What is the volume of a box 4 cm long, 5 cm wide and 5 cm high?",
+              "options": [
+                "100 cm³",
+                "14 cm³",
+                "20 cm³",
+                "130 cm³"
+              ],
+              "correctIndex": 0,
+              "explanation": "Volume = length × width × height = 4 × 5 × 5 = 100 cm³."
+            },
+            {
+              "level": 3,
+              "text": "What is the sum of the interior angles of a quadrilateral?",
+              "options": [
+                "360°",
+                "180°",
+                "540°",
+                "270°"
+              ],
+              "correctIndex": 0,
+              "explanation": "Any quadrilateral can be split into two triangles, and 2 × 180° = 360°."
+            },
+            {
+              "level": 3,
+              "text": "A square has an area of 121 cm². How long is one side?",
+              "options": [
+                "11 cm",
+                "22 cm",
+                "60 cm",
+                "44 cm"
+              ],
+              "correctIndex": 0,
+              "explanation": "The area of a square is side × side, and 11 × 11 = 121, so each side is 11 cm."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

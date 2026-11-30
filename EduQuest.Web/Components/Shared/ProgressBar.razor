@@ -1,0 +1,23 @@
+<div class="eq-progress @Tone @(Large ? "lg" : "")" role="progressbar" aria-valuemin="0" aria-valuemax="@Max" aria-valuenow="@Value" aria-label="@Label">
+    <span style="width:@Percent.ToString(System.Globalization.CultureInfo.InvariantCulture)%"></span>
+</div>
+
+@code {
+    [Parameter] public int Value { get; set; }
+    [Parameter] public int Max { get; set; } = 100;
+    [Parameter] public string Label { get; set; } = "Progress";
+    [Parameter] public bool Large { get; set; }
+
+    /// <summary>Empty for the brand colour, or success / warning / danger. "auto" derives it from the percentage.</summary>
+    [Parameter] public string Tone { get; set; } = string.Empty;
+
+    private double Percent => Max <= 0 ? 0 : Math.Clamp(Value * 100.0 / Max, 0, 100);
+
+    protected override void OnParametersSet()
+    {
+        if (Tone == "auto")
+        {
+            Tone = Percent >= 70 ? "success" : Percent >= 50 ? "warning" : "danger";
+        }
+    }
+}

@@ -1,0 +1,1547 @@
+{
+  "categories": [
+    {
+      "name": "Memory",
+      "description": "Sharpen attention, pattern recognition and logical thinking.",
+      "icon": "🧠",
+      "topics": [
+        {
+          "name": "Number Sequences",
+          "description": "Spot the rule behind a sequence and predict the next number.",
+          "questions": [
+            {
+              "level": 1,
+              "text": "What number comes next: 11, 14, 17, 20, ?",
+              "options": [
+                "23",
+                "24",
+                "22",
+                "26"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is 3 more than the one before: 20 + 3 = 23."
+            },
+            {
+              "level": 1,
+              "text": "What number comes next: 16, 26, 36, 46, ?",
+              "options": [
+                "56",
+                "57",
+                "55",
+                "66"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is 10 more than the one before: 46 + 10 = 56."
+            },
+            {
+              "level": 1,
+              "text": "What number comes next: 16, 19, 22, 25, ?",
+              "options": [
+                "28",
+                "29",
+                "27",
+                "31"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is 3 more than the one before: 25 + 3 = 28."
+            },
+            {
+              "level": 1,
+              "text": "What number comes next: 9, 12, 15, 18, ?",
+              "options": [
+                "21",
+                "22",
+                "20",
+                "24"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is 3 more than the one before: 18 + 3 = 21."
+            },
+            {
+              "level": 1,
+              "text": "What number comes next: 16, 17, 18, 19, ?",
+              "options": [
+                "20",
+                "21",
+                "19",
+                "22"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is 1 more than the one before: 19 + 1 = 20."
+            },
+            {
+              "level": 1,
+              "text": "What number comes next: 1, 3, 5, 7, ?",
+              "options": [
+                "9",
+                "10",
+                "8",
+                "11"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is 2 more than the one before: 7 + 2 = 9."
+            },
+            {
+              "level": 1,
+              "text": "What number comes next: 12, 17, 22, 27, ?",
+              "options": [
+                "32",
+                "33",
+                "31",
+                "37"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is 5 more than the one before: 27 + 5 = 32."
+            },
+            {
+              "level": 1,
+              "text": "What number comes next: 15, 18, 21, 24, ?",
+              "options": [
+                "27",
+                "28",
+                "26",
+                "30"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is 3 more than the one before: 24 + 3 = 27."
+            },
+            {
+              "level": 1,
+              "text": "What number comes next: 12, 14, 16, 18, ?",
+              "options": [
+                "20",
+                "21",
+                "19",
+                "22"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is 2 more than the one before: 18 + 2 = 20."
+            },
+            {
+              "level": 1,
+              "text": "What number comes next: 17, 20, 23, 26, ?",
+              "options": [
+                "29",
+                "30",
+                "28",
+                "32"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is 3 more than the one before: 26 + 3 = 29."
+            },
+            {
+              "level": 1,
+              "text": "What number comes next: 10, 15, 20, 25, ?",
+              "options": [
+                "30",
+                "31",
+                "29",
+                "35"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is 5 more than the one before: 25 + 5 = 30."
+            },
+            {
+              "level": 1,
+              "text": "What number comes next: 19, 21, 23, 25, ?",
+              "options": [
+                "27",
+                "28",
+                "26",
+                "29"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is 2 more than the one before: 25 + 2 = 27."
+            },
+            {
+              "level": 2,
+              "text": "What number comes next: 1, 3, 9, 27, ?",
+              "options": [
+                "81",
+                "83",
+                "79",
+                "45"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is multiplied by 3: 27 × 3 = 81."
+            },
+            {
+              "level": 2,
+              "text": "What number comes next: 9, 12, 16, 21, ?",
+              "options": [
+                "27",
+                "29",
+                "25",
+                "26"
+              ],
+              "correctIndex": 0,
+              "explanation": "The gap grows by 1 each time (3, 4, 5, 6): 21 + 6 = 27."
+            },
+            {
+              "level": 2,
+              "text": "What number comes next: 5, 7, 10, 14, ?",
+              "options": [
+                "19",
+                "21",
+                "17",
+                "18"
+              ],
+              "correctIndex": 0,
+              "explanation": "The gap grows by 1 each time (2, 3, 4, 5): 14 + 5 = 19."
+            },
+            {
+              "level": 2,
+              "text": "What number comes next: 2, 5, 9, 14, ?",
+              "options": [
+                "20",
+                "22",
+                "18",
+                "19"
+              ],
+              "correctIndex": 0,
+              "explanation": "The gap grows by 1 each time (3, 4, 5, 6): 14 + 6 = 20."
+            },
+            {
+              "level": 2,
+              "text": "What number comes next: 10, 12, 15, 19, ?",
+              "options": [
+                "24",
+                "26",
+                "22",
+                "23"
+              ],
+              "correctIndex": 0,
+              "explanation": "The gap grows by 1 each time (2, 3, 4, 5): 19 + 5 = 24."
+            },
+            {
+              "level": 2,
+              "text": "What number comes next: 82, 76, 70, 64, ?",
+              "options": [
+                "58",
+                "60",
+                "56",
+                "59"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is 6 less than the one before: 64 − 6 = 58."
+            },
+            {
+              "level": 2,
+              "text": "What number comes next: 51, 45, 39, 33, ?",
+              "options": [
+                "27",
+                "29",
+                "25",
+                "28"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is 6 less than the one before: 33 − 6 = 27."
+            },
+            {
+              "level": 2,
+              "text": "What number comes next: 3, 6, 12, 24, ?",
+              "options": [
+                "48",
+                "50",
+                "46",
+                "36"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is multiplied by 2: 24 × 2 = 48."
+            },
+            {
+              "level": 2,
+              "text": "What number comes next: 9, 11, 14, 18, ?",
+              "options": [
+                "23",
+                "25",
+                "21",
+                "22"
+              ],
+              "correctIndex": 0,
+              "explanation": "The gap grows by 1 each time (2, 3, 4, 5): 18 + 5 = 23."
+            },
+            {
+              "level": 2,
+              "text": "What number comes next: 4, 8, 16, 32, ?",
+              "options": [
+                "64",
+                "66",
+                "62",
+                "48"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is multiplied by 2: 32 × 2 = 64."
+            },
+            {
+              "level": 2,
+              "text": "What number comes next: 9, 10, 12, 15, ?",
+              "options": [
+                "19",
+                "21",
+                "17",
+                "18"
+              ],
+              "correctIndex": 0,
+              "explanation": "The gap grows by 1 each time (1, 2, 3, 4): 15 + 4 = 19."
+            },
+            {
+              "level": 2,
+              "text": "What number comes next: 4, 6, 9, 13, ?",
+              "options": [
+                "18",
+                "20",
+                "16",
+                "17"
+              ],
+              "correctIndex": 0,
+              "explanation": "The gap grows by 1 each time (2, 3, 4, 5): 13 + 5 = 18."
+            },
+            {
+              "level": 3,
+              "text": "What number comes next: 2, 5, 11, 23, ?",
+              "options": [
+                "47",
+                "48",
+                "45",
+                "46"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is doubled, then 1 is added: 23 × 2 + 1 = 47."
+            },
+            {
+              "level": 3,
+              "text": "What number comes next: 7, 13, 10, 16, 13, ?",
+              "options": [
+                "19",
+                "20",
+                "17",
+                "26"
+              ],
+              "correctIndex": 0,
+              "explanation": "The pattern alternates +6 and −3: 13 + 6 = 19."
+            },
+            {
+              "level": 3,
+              "text": "What number comes next: 2, 6, 8, 14, 22, ?",
+              "options": [
+                "36",
+                "37",
+                "34",
+                "44"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is the sum of the two before it: 14 + 22 = 36."
+            },
+            {
+              "level": 3,
+              "text": "What number comes next: 2, 3, 5, 8, 13, ?",
+              "options": [
+                "21",
+                "22",
+                "19",
+                "26"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is the sum of the two before it: 8 + 13 = 21."
+            },
+            {
+              "level": 3,
+              "text": "What number comes next: 36, 49, 64, 81, ?",
+              "options": [
+                "100",
+                "101",
+                "98",
+                "162"
+              ],
+              "correctIndex": 0,
+              "explanation": "These are square numbers: 10 × 10 = 100."
+            },
+            {
+              "level": 3,
+              "text": "What number comes next: 9, 16, 25, 36, ?",
+              "options": [
+                "49",
+                "50",
+                "47",
+                "72"
+              ],
+              "correctIndex": 0,
+              "explanation": "These are square numbers: 7 × 7 = 49."
+            },
+            {
+              "level": 3,
+              "text": "What number comes next: 5, 10, 9, 14, 13, ?",
+              "options": [
+                "18",
+                "19",
+                "16",
+                "26"
+              ],
+              "correctIndex": 0,
+              "explanation": "The pattern alternates +5 and −1: 13 + 5 = 18."
+            },
+            {
+              "level": 3,
+              "text": "What number comes next: 3, 8, 6, 11, 9, ?",
+              "options": [
+                "14",
+                "15",
+                "12",
+                "18"
+              ],
+              "correctIndex": 0,
+              "explanation": "The pattern alternates +5 and −2: 9 + 5 = 14."
+            },
+            {
+              "level": 3,
+              "text": "What number comes next: 1, 3, 4, 7, 11, ?",
+              "options": [
+                "18",
+                "19",
+                "16",
+                "22"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is the sum of the two before it: 7 + 11 = 18."
+            },
+            {
+              "level": 3,
+              "text": "What number comes next: 4, 6, 10, 16, 26, ?",
+              "options": [
+                "42",
+                "43",
+                "40",
+                "52"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is the sum of the two before it: 16 + 26 = 42."
+            },
+            {
+              "level": 3,
+              "text": "What number comes next: 1, 3, 7, 15, ?",
+              "options": [
+                "31",
+                "32",
+                "29",
+                "30"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is doubled, then 1 is added: 15 × 2 + 1 = 31."
+            },
+            {
+              "level": 3,
+              "text": "What number comes next: 6, 11, 8, 13, 10, ?",
+              "options": [
+                "15",
+                "16",
+                "13",
+                "20"
+              ],
+              "correctIndex": 0,
+              "explanation": "The pattern alternates +5 and −3: 10 + 5 = 15."
+            }
+          ]
+        },
+        {
+          "name": "Patterns",
+          "description": "Find the rule in letter patterns and complete the sequence.",
+          "questions": [
+            {
+              "level": 1,
+              "text": "What letter comes next: C, O, C, O, C, ?",
+              "options": [
+                "O",
+                "C",
+                "P",
+                "N"
+              ],
+              "correctIndex": 0,
+              "explanation": "The two letters C and O repeat in turn, so O follows C."
+            },
+            {
+              "level": 1,
+              "text": "What letter comes next: C, F, I, L, ?",
+              "options": [
+                "O",
+                "P",
+                "N",
+                "Q"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each letter is 3 places after the one before (the pattern skips 2 letters each time), so after L comes O."
+            },
+            {
+              "level": 1,
+              "text": "What letter comes next: E, W, E, W, E, ?",
+              "options": [
+                "W",
+                "E",
+                "X",
+                "V"
+              ],
+              "correctIndex": 0,
+              "explanation": "The two letters E and W repeat in turn, so W follows E."
+            },
+            {
+              "level": 1,
+              "text": "What letter comes next: A, D, G, J, ?",
+              "options": [
+                "M",
+                "N",
+                "L",
+                "O"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each letter is 3 places after the one before (the pattern skips 2 letters each time), so after J comes M."
+            },
+            {
+              "level": 1,
+              "text": "What letter comes next: J, M, P, S, ?",
+              "options": [
+                "V",
+                "W",
+                "U",
+                "X"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each letter is 3 places after the one before (the pattern skips 2 letters each time), so after S comes V."
+            },
+            {
+              "level": 1,
+              "text": "What letter comes next: W, I, W, I, W, ?",
+              "options": [
+                "I",
+                "W",
+                "J",
+                "H"
+              ],
+              "correctIndex": 0,
+              "explanation": "The two letters W and I repeat in turn, so I follows W."
+            },
+            {
+              "level": 1,
+              "text": "What letter comes next: C, E, G, I, ?",
+              "options": [
+                "K",
+                "L",
+                "J",
+                "M"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each letter is 2 places after the one before (the pattern skips one letter each time), so after I comes K."
+            },
+            {
+              "level": 1,
+              "text": "What letter comes next: G, I, K, M, ?",
+              "options": [
+                "O",
+                "P",
+                "N",
+                "Q"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each letter is 2 places after the one before (the pattern skips one letter each time), so after M comes O."
+            },
+            {
+              "level": 1,
+              "text": "What letter comes next: D, G, J, M, ?",
+              "options": [
+                "P",
+                "Q",
+                "O",
+                "R"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each letter is 3 places after the one before (the pattern skips 2 letters each time), so after M comes P."
+            },
+            {
+              "level": 1,
+              "text": "What letter comes next: L, O, R, U, ?",
+              "options": [
+                "X",
+                "Y",
+                "W",
+                "Z"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each letter is 3 places after the one before (the pattern skips 2 letters each time), so after U comes X."
+            },
+            {
+              "level": 1,
+              "text": "What letter comes next: K, N, Q, T, ?",
+              "options": [
+                "W",
+                "X",
+                "V",
+                "Y"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each letter is 3 places after the one before (the pattern skips 2 letters each time), so after T comes W."
+            },
+            {
+              "level": 1,
+              "text": "What letter comes next: R, T, R, T, R, ?",
+              "options": [
+                "T",
+                "R",
+                "U",
+                "S"
+              ],
+              "correctIndex": 0,
+              "explanation": "The two letters R and T repeat in turn, so T follows R."
+            },
+            {
+              "level": 2,
+              "text": "What comes next: CD, DE, EF, FG, ?",
+              "options": [
+                "GH",
+                "GG",
+                "HG",
+                "FH"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each pair moves one letter forward, and the second letter of a pair becomes the first letter of the next: FG → GH."
+            },
+            {
+              "level": 2,
+              "text": "What letter comes next: T, R, P, N, ?",
+              "options": [
+                "L",
+                "M",
+                "K",
+                "N"
+              ],
+              "correctIndex": 0,
+              "explanation": "The letters go backwards through the alphabet, 2 places at a time: 2 before N is L."
+            },
+            {
+              "level": 2,
+              "text": "What letter comes next: U, R, O, L, ?",
+              "options": [
+                "I",
+                "K",
+                "J",
+                "H"
+              ],
+              "correctIndex": 0,
+              "explanation": "The letters go backwards through the alphabet, 3 places at a time: 3 before L is I."
+            },
+            {
+              "level": 2,
+              "text": "What letter comes next: V, T, R, P, ?",
+              "options": [
+                "N",
+                "O",
+                "M",
+                "P"
+              ],
+              "correctIndex": 0,
+              "explanation": "The letters go backwards through the alphabet, 2 places at a time: 2 before P is N."
+            },
+            {
+              "level": 2,
+              "text": "What letter comes next: V, S, P, M, ?",
+              "options": [
+                "J",
+                "L",
+                "K",
+                "I"
+              ],
+              "correctIndex": 0,
+              "explanation": "The letters go backwards through the alphabet, 3 places at a time: 3 before M is J."
+            },
+            {
+              "level": 2,
+              "text": "What comes next: AB, BC, CD, DE, ?",
+              "options": [
+                "EF",
+                "EE",
+                "FE",
+                "DF"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each pair moves one letter forward, and the second letter of a pair becomes the first letter of the next: DE → EF."
+            },
+            {
+              "level": 2,
+              "text": "What letter comes next: W, U, S, Q, ?",
+              "options": [
+                "O",
+                "P",
+                "N",
+                "Q"
+              ],
+              "correctIndex": 0,
+              "explanation": "The letters go backwards through the alphabet, 2 places at a time: 2 before Q is O."
+            },
+            {
+              "level": 2,
+              "text": "What comes next: LM, MN, NO, OP, ?",
+              "options": [
+                "PQ",
+                "PP",
+                "QP",
+                "OQ"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each pair moves one letter forward, and the second letter of a pair becomes the first letter of the next: OP → PQ."
+            },
+            {
+              "level": 2,
+              "text": "What comes next: QR, RS, ST, TU, ?",
+              "options": [
+                "UV",
+                "UU",
+                "VU",
+                "TV"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each pair moves one letter forward, and the second letter of a pair becomes the first letter of the next: TU → UV."
+            },
+            {
+              "level": 2,
+              "text": "What comes next: IJ, JK, KL, LM, ?",
+              "options": [
+                "MN",
+                "MM",
+                "NM",
+                "LN"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each pair moves one letter forward, and the second letter of a pair becomes the first letter of the next: LM → MN."
+            },
+            {
+              "level": 2,
+              "text": "What comes next: PQ, QR, RS, ST, ?",
+              "options": [
+                "TU",
+                "TT",
+                "UT",
+                "SU"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each pair moves one letter forward, and the second letter of a pair becomes the first letter of the next: ST → TU."
+            },
+            {
+              "level": 2,
+              "text": "What letter comes next: U, S, Q, O, ?",
+              "options": [
+                "M",
+                "N",
+                "L",
+                "O"
+              ],
+              "correctIndex": 0,
+              "explanation": "The letters go backwards through the alphabet, 2 places at a time: 2 before O is M."
+            },
+            {
+              "level": 3,
+              "text": "What comes next: H8, J10, L12, N14, ?",
+              "options": [
+                "P16",
+                "P17",
+                "Q16",
+                "O16"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is the letter's position in the alphabet (P is letter 16), and the letters advance by 2. So the next item is P16."
+            },
+            {
+              "level": 3,
+              "text": "What letter comes next: E, F, H, K, O, ?",
+              "options": [
+                "T",
+                "U",
+                "S",
+                "V"
+              ],
+              "correctIndex": 0,
+              "explanation": "The gap grows by one each time (+1, +2, +3, +4, +5): O + 5 letters = T."
+            },
+            {
+              "level": 3,
+              "text": "What comes next: E5, G7, I9, K11, ?",
+              "options": [
+                "M13",
+                "M14",
+                "N13",
+                "L13"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is the letter's position in the alphabet (M is letter 13), and the letters advance by 2. So the next item is M13."
+            },
+            {
+              "level": 3,
+              "text": "What comes next: J10, K11, L12, M13, ?",
+              "options": [
+                "N14",
+                "N15",
+                "O14",
+                "M14"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is the letter's position in the alphabet (N is letter 14), and the letters advance by 1. So the next item is N14."
+            },
+            {
+              "level": 3,
+              "text": "What comes next: I9, J10, K11, L12, ?",
+              "options": [
+                "M13",
+                "M14",
+                "N13",
+                "L13"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is the letter's position in the alphabet (M is letter 13), and the letters advance by 1. So the next item is M13."
+            },
+            {
+              "level": 3,
+              "text": "What comes next: K11, M13, O15, Q17, ?",
+              "options": [
+                "S19",
+                "S20",
+                "T19",
+                "R19"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is the letter's position in the alphabet (S is letter 19), and the letters advance by 2. So the next item is S19."
+            },
+            {
+              "level": 3,
+              "text": "What comes next: F6, G7, H8, I9, ?",
+              "options": [
+                "J10",
+                "J11",
+                "K10",
+                "I10"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is the letter's position in the alphabet (J is letter 10), and the letters advance by 1. So the next item is J10."
+            },
+            {
+              "level": 3,
+              "text": "What comes next: B2, C3, D4, E5, ?",
+              "options": [
+                "F6",
+                "F7",
+                "G6",
+                "E6"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is the letter's position in the alphabet (F is letter 6), and the letters advance by 1. So the next item is F6."
+            },
+            {
+              "level": 3,
+              "text": "What letter comes next: A, B, D, G, K, ?",
+              "options": [
+                "P",
+                "Q",
+                "O",
+                "R"
+              ],
+              "correctIndex": 0,
+              "explanation": "The gap grows by one each time (+1, +2, +3, +4, +5): K + 5 letters = P."
+            },
+            {
+              "level": 3,
+              "text": "What comes next: A1, C3, E5, G7, ?",
+              "options": [
+                "I9",
+                "I10",
+                "J9",
+                "H9"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is the letter's position in the alphabet (I is letter 9), and the letters advance by 2. So the next item is I9."
+            },
+            {
+              "level": 3,
+              "text": "What comes next: C3, E5, G7, I9, ?",
+              "options": [
+                "K11",
+                "K12",
+                "L11",
+                "J11"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each number is the letter's position in the alphabet (K is letter 11), and the letters advance by 2. So the next item is K11."
+            },
+            {
+              "level": 3,
+              "text": "What letter comes next: D, E, G, J, N, ?",
+              "options": [
+                "S",
+                "T",
+                "R",
+                "U"
+              ],
+              "correctIndex": 0,
+              "explanation": "The gap grows by one each time (+1, +2, +3, +4, +5): N + 5 letters = S."
+            }
+          ]
+        },
+        {
+          "name": "Visual Patterns",
+          "description": "Recognise repeating and growing picture patterns.",
+          "questions": [
+            {
+              "level": 1,
+              "text": "Which picture comes next? 🍌 ⭐ 🍌 ⭐ 🍌 ❓",
+              "options": [
+                "⭐",
+                "🍌",
+                "🟣",
+                "🌸"
+              ],
+              "correctIndex": 0,
+              "explanation": "Two pictures take turns: 🍌 then ⭐. After 🍌 comes ⭐."
+            },
+            {
+              "level": 1,
+              "text": "Which picture comes next? 🌸 🟡 🌸 🟡 🌸 ❓",
+              "options": [
+                "🟡",
+                "🌸",
+                "🟢",
+                "🍎"
+              ],
+              "correctIndex": 0,
+              "explanation": "Two pictures take turns: 🌸 then 🟡. After 🌸 comes 🟡."
+            },
+            {
+              "level": 1,
+              "text": "Which picture comes next? 🌸 🔺 🌸 🔺 🌸 ❓",
+              "options": [
+                "🔺",
+                "🌸",
+                "🍀",
+                "☀️"
+              ],
+              "correctIndex": 0,
+              "explanation": "Two pictures take turns: 🌸 then 🔺. After 🌸 comes 🔺."
+            },
+            {
+              "level": 1,
+              "text": "Which picture comes next? 🟡 🐶 🟡 🐶 🟡 ❓",
+              "options": [
+                "🐶",
+                "🟡",
+                "🍀",
+                "🐱"
+              ],
+              "correctIndex": 0,
+              "explanation": "Two pictures take turns: 🟡 then 🐶. After 🟡 comes 🐶."
+            },
+            {
+              "level": 1,
+              "text": "Which picture comes next? 🔴 🟡 🔴 🟡 🔴 ❓",
+              "options": [
+                "🟡",
+                "🔴",
+                "☀️",
+                "🐶"
+              ],
+              "correctIndex": 0,
+              "explanation": "Two pictures take turns: 🔴 then 🟡. After 🔴 comes 🟡."
+            },
+            {
+              "level": 1,
+              "text": "Which picture comes next? 🌸 🐱 🌸 🐱 🌸 ❓",
+              "options": [
+                "🐱",
+                "🌸",
+                "🟢",
+                "🟣"
+              ],
+              "correctIndex": 0,
+              "explanation": "Two pictures take turns: 🌸 then 🐱. After 🌸 comes 🐱."
+            },
+            {
+              "level": 1,
+              "text": "Which picture comes next? ⭐ 🌙 ⭐ 🌙 ⭐ ❓",
+              "options": [
+                "🌙",
+                "⭐",
+                "⬛",
+                "🍎"
+              ],
+              "correctIndex": 0,
+              "explanation": "Two pictures take turns: ⭐ then 🌙. After ⭐ comes 🌙."
+            },
+            {
+              "level": 1,
+              "text": "Which picture comes next? 🍀 ⬛ 🍀 ⬛ 🍀 ❓",
+              "options": [
+                "⬛",
+                "🍀",
+                "🌙",
+                "🟢"
+              ],
+              "correctIndex": 0,
+              "explanation": "Two pictures take turns: 🍀 then ⬛. After 🍀 comes ⬛."
+            },
+            {
+              "level": 1,
+              "text": "Which picture comes next? 🟢 🍌 🟢 🍌 🟢 ❓",
+              "options": [
+                "🍌",
+                "🟢",
+                "🔵",
+                "🔴"
+              ],
+              "correctIndex": 0,
+              "explanation": "Two pictures take turns: 🟢 then 🍌. After 🟢 comes 🍌."
+            },
+            {
+              "level": 1,
+              "text": "Which picture comes next? 🌸 🔵 🌸 🔵 🌸 ❓",
+              "options": [
+                "🔵",
+                "🌸",
+                "⬛",
+                "⭐"
+              ],
+              "correctIndex": 0,
+              "explanation": "Two pictures take turns: 🌸 then 🔵. After 🌸 comes 🔵."
+            },
+            {
+              "level": 1,
+              "text": "Which picture comes next? 🟡 🟢 🟡 🟢 🟡 ❓",
+              "options": [
+                "🟢",
+                "🟡",
+                "⭐",
+                "⬛"
+              ],
+              "correctIndex": 0,
+              "explanation": "Two pictures take turns: 🟡 then 🟢. After 🟡 comes 🟢."
+            },
+            {
+              "level": 1,
+              "text": "Which picture comes next? 🍌 🔵 🍌 🔵 🍌 ❓",
+              "options": [
+                "🔵",
+                "🍌",
+                "🌙",
+                "🌸"
+              ],
+              "correctIndex": 0,
+              "explanation": "Two pictures take turns: 🍌 then 🔵. After 🍌 comes 🔵."
+            },
+            {
+              "level": 2,
+              "text": "Which picture comes next? 🟡 🟡 🍀 🟡 🟡 🍀 🟡 ❓",
+              "options": [
+                "🟡",
+                "🍀",
+                "🟣",
+                "🍎"
+              ],
+              "correctIndex": 0,
+              "explanation": "The group 🟡 🟡 🍀 repeats. The new group has started with one 🟡, so another 🟡 comes next."
+            },
+            {
+              "level": 2,
+              "text": "Which picture comes next? 🔴 🔴 🍌 🔴 🔴 🍌 🔴 ❓",
+              "options": [
+                "🔴",
+                "🍌",
+                "🌸",
+                "🍎"
+              ],
+              "correctIndex": 0,
+              "explanation": "The group 🔴 🔴 🍌 repeats. The new group has started with one 🔴, so another 🔴 comes next."
+            },
+            {
+              "level": 2,
+              "text": "Which picture comes next? 🌸 🌸 🔺 🌸 🌸 🔺 🌸 ❓",
+              "options": [
+                "🌸",
+                "🔺",
+                "🌙",
+                "🟡"
+              ],
+              "correctIndex": 0,
+              "explanation": "The group 🌸 🌸 🔺 repeats. The new group has started with one 🌸, so another 🌸 comes next."
+            },
+            {
+              "level": 2,
+              "text": "Which picture comes next? 🐶 ☀️ 🔺 🐶 ☀️ 🔺 🐶 ❓",
+              "options": [
+                "☀️",
+                "🔺",
+                "🐶",
+                "🔴"
+              ],
+              "correctIndex": 0,
+              "explanation": "The group 🐶 ☀️ 🔺 repeats. After 🐶 comes ☀️."
+            },
+            {
+              "level": 2,
+              "text": "Which picture comes next? 🐶 🌸 🐱 🐶 🌸 🐱 🐶 ❓",
+              "options": [
+                "🌸",
+                "🐱",
+                "🐶",
+                "⬛"
+              ],
+              "correctIndex": 0,
+              "explanation": "The group 🐶 🌸 🐱 repeats. After 🐶 comes 🌸."
+            },
+            {
+              "level": 2,
+              "text": "Which picture comes next? ⬛ 🌙 🐶 ⬛ 🌙 🐶 ⬛ ❓",
+              "options": [
+                "🌙",
+                "🐶",
+                "⬛",
+                "🔺"
+              ],
+              "correctIndex": 0,
+              "explanation": "The group ⬛ 🌙 🐶 repeats. After ⬛ comes 🌙."
+            },
+            {
+              "level": 2,
+              "text": "Which picture comes next? 🍌 🍌 ☀️ 🍌 🍌 ☀️ 🍌 ❓",
+              "options": [
+                "🍌",
+                "☀️",
+                "🐱",
+                "🍀"
+              ],
+              "correctIndex": 0,
+              "explanation": "The group 🍌 🍌 ☀️ repeats. The new group has started with one 🍌, so another 🍌 comes next."
+            },
+            {
+              "level": 2,
+              "text": "Which picture comes next? 🔺 🔺 🐶 🔺 🔺 🐶 🔺 ❓",
+              "options": [
+                "🔺",
+                "🐶",
+                "🔵",
+                "🟢"
+              ],
+              "correctIndex": 0,
+              "explanation": "The group 🔺 🔺 🐶 repeats. The new group has started with one 🔺, so another 🔺 comes next."
+            },
+            {
+              "level": 2,
+              "text": "Which picture comes next? 🔺 🍌 ⬛ 🔺 🍌 ⬛ 🔺 ❓",
+              "options": [
+                "🍌",
+                "⬛",
+                "🔺",
+                "🍀"
+              ],
+              "correctIndex": 0,
+              "explanation": "The group 🔺 🍌 ⬛ repeats. After 🔺 comes 🍌."
+            },
+            {
+              "level": 2,
+              "text": "Which picture comes next? ☀️ 🌙 🐱 ☀️ 🌙 🐱 ☀️ ❓",
+              "options": [
+                "🌙",
+                "🐱",
+                "☀️",
+                "🌸"
+              ],
+              "correctIndex": 0,
+              "explanation": "The group ☀️ 🌙 🐱 repeats. After ☀️ comes 🌙."
+            },
+            {
+              "level": 2,
+              "text": "Which picture comes next? ⬛ 🔵 🌙 ⬛ 🔵 🌙 ⬛ ❓",
+              "options": [
+                "🔵",
+                "🌙",
+                "⬛",
+                "⭐"
+              ],
+              "correctIndex": 0,
+              "explanation": "The group ⬛ 🔵 🌙 repeats. After ⬛ comes 🔵."
+            },
+            {
+              "level": 2,
+              "text": "Which picture comes next? 🟡 🌸 🐱 🟡 🌸 🐱 🟡 ❓",
+              "options": [
+                "🌸",
+                "🐱",
+                "🟡",
+                "🔺"
+              ],
+              "correctIndex": 0,
+              "explanation": "The group 🟡 🌸 🐱 repeats. After 🟡 comes 🌸."
+            },
+            {
+              "level": 3,
+              "text": "Look at the groups: 🟡🔴🔴  |  🟡🔴🔴🔴  |  🟡🔴🔴🔴🔴  |  ❓ How many 🔴 will the next group have?",
+              "options": [
+                "5",
+                "4",
+                "6",
+                "7"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each group starts with 🟡 and has one more 🔴 than the group before: 2, 3, 4, so the next has 5."
+            },
+            {
+              "level": 3,
+              "text": "Look at the groups: 🟢🟣  |  🟢🟣🟣  |  🟢🟣🟣🟣  |  ❓ How many 🟣 will the next group have?",
+              "options": [
+                "4",
+                "3",
+                "5",
+                "6"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each group starts with 🟢 and has one more 🟣 than the group before: 1, 2, 3, so the next has 4."
+            },
+            {
+              "level": 3,
+              "text": "Look at the groups: ☀️🟢  |  ☀️🟢🟢  |  ☀️🟢🟢🟢  |  ❓ How many 🟢 will the next group have?",
+              "options": [
+                "4",
+                "3",
+                "5",
+                "6"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each group starts with ☀️ and has one more 🟢 than the group before: 1, 2, 3, so the next has 4."
+            },
+            {
+              "level": 3,
+              "text": "Which picture comes next? 🐶 🟣 🔺 🟣 🐶 🟣 🔺 🟣 🐶 ❓",
+              "options": [
+                "🟣",
+                "🔺",
+                "🐶",
+                "⭐"
+              ],
+              "correctIndex": 0,
+              "explanation": "The block 🐶 🟣 🔺 🟣 repeats. The sequence has just restarted with 🐶, so 🟣 comes next."
+            },
+            {
+              "level": 3,
+              "text": "Which picture comes next? 🐶 🟡 ☀️ 🟡 🐶 🟡 ☀️ 🟡 🐶 ❓",
+              "options": [
+                "🟡",
+                "☀️",
+                "🐶",
+                "🍀"
+              ],
+              "correctIndex": 0,
+              "explanation": "The block 🐶 🟡 ☀️ 🟡 repeats. The sequence has just restarted with 🐶, so 🟡 comes next."
+            },
+            {
+              "level": 3,
+              "text": "Look at the groups: 🐱🟡🟡  |  🐱🟡🟡🟡  |  🐱🟡🟡🟡🟡  |  ❓ How many 🟡 will the next group have?",
+              "options": [
+                "5",
+                "4",
+                "6",
+                "7"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each group starts with 🐱 and has one more 🟡 than the group before: 2, 3, 4, so the next has 5."
+            },
+            {
+              "level": 3,
+              "text": "Look at the groups: 🐶🟣🟣  |  🐶🟣🟣🟣  |  🐶🟣🟣🟣🟣  |  ❓ How many 🟣 will the next group have?",
+              "options": [
+                "5",
+                "4",
+                "6",
+                "7"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each group starts with 🐶 and has one more 🟣 than the group before: 2, 3, 4, so the next has 5."
+            },
+            {
+              "level": 3,
+              "text": "Look at the groups: 🍌🔴  |  🍌🔴🔴  |  🍌🔴🔴🔴  |  ❓ How many 🔴 will the next group have?",
+              "options": [
+                "4",
+                "3",
+                "5",
+                "6"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each group starts with 🍌 and has one more 🔴 than the group before: 1, 2, 3, so the next has 4."
+            },
+            {
+              "level": 3,
+              "text": "Which picture comes next? 🌙 ☀️ ⭐ ☀️ 🌙 ☀️ ⭐ ☀️ 🌙 ❓",
+              "options": [
+                "☀️",
+                "⭐",
+                "🌙",
+                "🍀"
+              ],
+              "correctIndex": 0,
+              "explanation": "The block 🌙 ☀️ ⭐ ☀️ repeats. The sequence has just restarted with 🌙, so ☀️ comes next."
+            },
+            {
+              "level": 3,
+              "text": "Which picture comes next? ⬛ 🔺 🌙 🔺 ⬛ 🔺 🌙 🔺 ⬛ ❓",
+              "options": [
+                "🔺",
+                "🌙",
+                "⬛",
+                "🐱"
+              ],
+              "correctIndex": 0,
+              "explanation": "The block ⬛ 🔺 🌙 🔺 repeats. The sequence has just restarted with ⬛, so 🔺 comes next."
+            },
+            {
+              "level": 3,
+              "text": "Look at the groups: ⬛🍌  |  ⬛🍌🍌  |  ⬛🍌🍌🍌  |  ❓ How many 🍌 will the next group have?",
+              "options": [
+                "4",
+                "3",
+                "5",
+                "6"
+              ],
+              "correctIndex": 0,
+              "explanation": "Each group starts with ⬛ and has one more 🍌 than the group before: 1, 2, 3, so the next has 4."
+            },
+            {
+              "level": 3,
+              "text": "Which picture comes next? 🐶 🐱 🌸 🐱 🐶 🐱 🌸 🐱 🐶 ❓",
+              "options": [
+                "🐱",
+                "🌸",
+                "🐶",
+                "🔺"
+              ],
+              "correctIndex": 0,
+              "explanation": "The block 🐶 🐱 🌸 🐱 repeats. The sequence has just restarted with 🐶, so 🐱 comes next."
+            }
+          ]
+        },
+        {
+          "name": "Logical Reasoning",
+          "description": "Solve puzzles using deduction and careful thinking.",
+          "questions": [
+            {
+              "level": 1,
+              "text": "All cats have whiskers. Tom is a cat. What can you be sure of?",
+              "options": [
+                "Tom has whiskers",
+                "Tom is black",
+                "Tom is a dog",
+                "Tom has no whiskers"
+              ],
+              "correctIndex": 0,
+              "explanation": "If something is true for every cat, and Tom is a cat, then it must be true for Tom."
+            },
+            {
+              "level": 1,
+              "text": "Sam is taller than Mia. Mia is taller than Leo. Who is the shortest?",
+              "options": [
+                "Leo",
+                "Sam",
+                "Mia",
+                "They are all the same height"
+              ],
+              "correctIndex": 0,
+              "explanation": "Sam > Mia > Leo, so Leo is the shortest."
+            },
+            {
+              "level": 1,
+              "text": "Which one does not belong: apple, banana, carrot, grape?",
+              "options": [
+                "Carrot",
+                "Apple",
+                "Banana",
+                "Grape"
+              ],
+              "correctIndex": 0,
+              "explanation": "A carrot is a vegetable; apples, bananas and grapes are fruits."
+            },
+            {
+              "level": 1,
+              "text": "If today is Monday, what day will it be tomorrow?",
+              "options": [
+                "Tuesday",
+                "Sunday",
+                "Wednesday",
+                "Friday"
+              ],
+              "correctIndex": 0,
+              "explanation": "The days go Monday, Tuesday, Wednesday… so the day after Monday is Tuesday."
+            },
+            {
+              "level": 1,
+              "text": "Which one does not belong: dog, cat, eagle, rabbit?",
+              "options": [
+                "Eagle",
+                "Dog",
+                "Cat",
+                "Rabbit"
+              ],
+              "correctIndex": 0,
+              "explanation": "An eagle is a bird; dogs, cats and rabbits are mammals."
+            },
+            {
+              "level": 1,
+              "text": "A box holds only red balls. You take one ball without looking. What colour is it?",
+              "options": [
+                "Red",
+                "Blue",
+                "Green",
+                "It could be any colour"
+              ],
+              "correctIndex": 0,
+              "explanation": "If every ball in the box is red, any ball you pick must be red."
+            },
+            {
+              "level": 2,
+              "text": "If it is 3 days after Friday, what day is it?",
+              "options": [
+                "Monday",
+                "Sunday",
+                "Tuesday",
+                "Thursday"
+              ],
+              "correctIndex": 0,
+              "explanation": "Count on from Friday: Saturday (1), Sunday (2), Monday (3)."
+            },
+            {
+              "level": 2,
+              "text": "Anna is older than Ben. Ben is older than Chloe. Is Anna older than Chloe?",
+              "options": [
+                "Yes",
+                "No",
+                "They are the same age",
+                "It is impossible to know"
+              ],
+              "correctIndex": 0,
+              "explanation": "Anna > Ben and Ben > Chloe, so Anna > Chloe."
+            },
+            {
+              "level": 2,
+              "text": "Five friends stand in a line. Ella is exactly in the middle. How many people stand in front of her?",
+              "options": [
+                "2",
+                "1",
+                "3",
+                "4"
+              ],
+              "correctIndex": 0,
+              "explanation": "With 5 people, the middle position is 3rd, so 2 people stand in front and 2 behind."
+            },
+            {
+              "level": 2,
+              "text": "Which number does not belong: 2, 4, 7, 8?",
+              "options": [
+                "7",
+                "2",
+                "4",
+                "8"
+              ],
+              "correctIndex": 0,
+              "explanation": "7 is odd; 2, 4 and 8 are all even numbers."
+            },
+            {
+              "level": 2,
+              "text": "A clock shows 3:00. What time will it show 90 minutes later?",
+              "options": [
+                "4:30",
+                "4:00",
+                "5:30",
+                "3:90"
+              ],
+              "correctIndex": 0,
+              "explanation": "90 minutes is 1 hour and 30 minutes. 3:00 + 1 h 30 min = 4:30."
+            },
+            {
+              "level": 2,
+              "text": "All bloops are razzies and all razzies are lazzies. Are all bloops lazzies?",
+              "options": [
+                "Yes",
+                "No",
+                "Only some of them",
+                "It cannot be known"
+              ],
+              "correctIndex": 0,
+              "explanation": "Every bloop is a razzie, and every razzie is a lazzie, so every bloop must also be a lazzie."
+            },
+            {
+              "level": 3,
+              "text": "A father is 4 times as old as his son. In 20 years he will be twice as old as his son. How old is the son now?",
+              "options": [
+                "10",
+                "5",
+                "15",
+                "20"
+              ],
+              "correctIndex": 0,
+              "explanation": "Let the son be s and the father 4s. In 20 years: 4s + 20 = 2(s + 20), so 2s = 20 and s = 10."
+            },
+            {
+              "level": 3,
+              "text": "Rearrange the letters CIFAIPC to make a word. What is it the name of?",
+              "options": [
+                "An ocean",
+                "A country",
+                "A city",
+                "An animal"
+              ],
+              "correctIndex": 0,
+              "explanation": "The letters spell PACIFIC, the name of the largest ocean on Earth."
+            },
+            {
+              "level": 3,
+              "text": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?",
+              "options": [
+                "5 cents",
+                "10 cents",
+                "1 cent",
+                "15 cents"
+              ],
+              "correctIndex": 0,
+              "explanation": "If the ball costs x, the bat costs x + 1.00. Then 2x + 1.00 = 1.10, so x = 0.05 — 5 cents, not 10."
+            },
+            {
+              "level": 3,
+              "text": "Three boxes are labelled 'Apples', 'Oranges' and 'Mixed', but every label is wrong. You take an apple from the box labelled 'Mixed'. What does that box really contain?",
+              "options": [
+                "Only apples",
+                "Only oranges",
+                "Apples and oranges",
+                "It cannot be known"
+              ],
+              "correctIndex": 0,
+              "explanation": "The 'Mixed' label is wrong, so the box is not mixed. It gave you an apple, so it must contain only apples."
+            },
+            {
+              "level": 3,
+              "text": "If two days ago was Saturday, what day will it be the day after tomorrow?",
+              "options": [
+                "Wednesday",
+                "Tuesday",
+                "Thursday",
+                "Sunday"
+              ],
+              "correctIndex": 0,
+              "explanation": "Two days after Saturday is Monday, so today is Monday. The day after tomorrow is Wednesday."
+            },
+            {
+              "level": 3,
+              "text": "How many times does the digit 1 appear when you write all the numbers from 1 to 20?",
+              "options": [
+                "12",
+                "11",
+                "10",
+                "13"
+              ],
+              "correctIndex": 0,
+              "explanation": "1 and 10 have one each (2), 11 has two (2 more), and 12 to 19 have one each (8 more): 2 + 2 + 8 = 12."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

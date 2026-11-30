@@ -1,0 +1,78 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject NavigationManager Navigation
+
+<div class="shell">
+    <header class="shell-topbar">
+        <a class="brand" href="/student/dashboard">
+            <span class="brand-mark" aria-hidden="true">🦊</span>
+            <span class="brand-text"><strong>EduQuest</strong><small>Learn &amp; Play</small></span>
+        </a>
+        <button type="button" aria-label="Toggle menu" aria-expanded="@MenuOpen" @onclick="() => MenuOpen = !MenuOpen">☰</button>
+    </header>
+
+    <aside class="shell-sidebar @(MenuOpen ? "open" : "")">
+        <a class="brand" href="/student/dashboard">
+            <span class="brand-mark" aria-hidden="true">🦊</span>
+            <span class="brand-text"><strong>EduQuest</strong><small>Learn &amp; Play</small></span>
+        </a>
+
+        <div class="nav-label">Learn</div>
+        <nav class="nav-list" aria-label="Student navigation">
+            <NavLink class="nav-item" href="/student/dashboard" Match="NavLinkMatch.All"><span class="ico">🏠</span>Dashboard</NavLink>
+            <NavLink class="nav-item" href="/student/play"><span class="ico">🎮</span>Play</NavLink>
+            <NavLink class="nav-item" href="/revision"><span class="ico">🔁</span>Revision Room</NavLink>
+        </nav>
+
+        <div class="nav-label">My progress</div>
+        <nav class="nav-list" aria-label="Progress navigation">
+            <NavLink class="nav-item" href="/student/history"><span class="ico">📜</span>Game history</NavLink>
+            <NavLink class="nav-item" href="/student/achievements"><span class="ico">🏆</span>Achievements</NavLink>
+            <NavLink class="nav-item" href="/profile"><span class="ico">👤</span>My profile</NavLink>
+        </nav>
+
+        <AuthorizeView Roles="@Roles.Admin">
+            <div class="nav-label">Administration</div>
+            <nav class="nav-list"><NavLink class="nav-item" href="/admin/dashboard"><span class="ico">🛠️</span>Admin area</NavLink></nav>
+        </AuthorizeView>
+
+        <div class="sidebar-tip">
+            <div class="fox" aria-hidden="true">🦊</div>
+            <p>A little practice every day keeps your streak alive.</p>
+        </div>
+
+        <div class="sidebar-user">
+            <AuthorizeView>
+                <div class="who">
+                    <span class="avatar" aria-hidden="true">🦊</span>
+                    <span><strong>@context.User.Identity?.Name</strong><small>Student</small></span>
+                </div>
+            </AuthorizeView>
+            <form method="post" action="/auth/logout">
+                <AntiforgeryToken />
+                <button type="submit" class="nav-item"><span class="ico">🚪</span>Log out</button>
+            </form>
+        </div>
+    </aside>
+
+    <div class="shell-main">
+        <main class="shell-content">@Body</main>
+    </div>
+</div>
+
+@code {
+    private bool MenuOpen;
+
+    protected override void OnInitialized() => Navigation.LocationChanged += CloseMenu;
+
+    private void CloseMenu(object? sender, LocationChangedEventArgs args)
+    {
+        if (MenuOpen)
+        {
+            MenuOpen = false;
+            InvokeAsync(StateHasChanged);
+        }
+    }
+
+    public void Dispose() => Navigation.LocationChanged -= CloseMenu;
+}

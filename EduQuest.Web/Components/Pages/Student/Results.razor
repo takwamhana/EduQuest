@@ -1,0 +1,179 @@
+@page "/results/{SessionId:int}"
+@page "/results/{SessionId:int}/{LegacyCategoryId:int}/{LegacyLevelId:int}"
+@layout Layout.StudentLayout
+@attribute [Authorize(Roles = Roles.Student)]
+@inject ICurrentUserService CurrentUser
+@inject IGameService GameService
+@inject NavigationManager Navigation
+@inject EduQuest.Web.Services.RewardNotifications RewardNotifications
+
+<PageTitle>Results — EduQuest</PageTitle>
+
+@if (Loading)
+{
+    <div class="eq-loading">Calculating your results…</div>
+}
+else if (Result is null)
+{
+    <div class="eq-empty">
+        <span class="emoji">😕</span>
+        <h3>Results unavailable</h3>
+        <p>This game doesn't exist, isn't finished yet, or belongs to another student.</p>
+        <a class="btn-eq" href="/student/history">My game history</a>
+    </div>
+}
+else
+{
+    <section class="eq-card result-hero">
+        <div class="big" aria-hidden="true">@Icon</div>
+        <span class="eyebrow">@Result.CategoryIcon @Result.CategoryName · @Result.LevelName@(Result.TopicName is null ? "" : $" · {Result.TopicName}")</span>
+        <h1>@Headline</h1>
+        <p class="muted" style="max-width:560px;margin:0 auto">@Result.Advice</p>
+
+        <div class="result-score">
+            <div><strong>@Result.Score</strong><span>Points</span></div>
+            <div><strong>@Result.CorrectAnswers/@Result.TotalQuestions</strong><span>Correct answers</span></div>
+            <div><strong>@Result.SuccessPercent%</strong><span>Success rate</span></div>
+            <div><strong>+@Result.XpEarned</strong><span>XP from this game</span></div>
+        </div>
+
+        <div class="reward-strip">
+            @if (Result.PreviousBestPercent is { } best)
+            {
+                @if (Result.SuccessPercent > best)
+                {
+                    <span class="chip success">📈 New personal best (previous: @best%)</span>
+                }
+                else
+                {
+                    <span class="chip neutral">Personal best at this level: @best%</span>
+                }
+            }
+            @if (Result.Duration is { } duration)
+            {
+                <span class="chip neutral">⏱ @FormatDuration(duration)</span>
+            }
+            @if (Rewards is not null)
+            {
+                @if (Rewards.LeveledUp)
+                {
+                    <span class="chip accent">🎉 Level up! You reached level @Rewards.LevelAfter</span>
+                }
+                @foreach (var badge in Rewards.NewBadges)
+                {
+                    <span class="chip accent">@badge.Icon New badge: @badge.Name</span>
+                }
+                @foreach (var quest in Rewards.CompletedQuests)
+                {
+                    <span class="chip success">✅ Quest complete: @quest.Title (+@quest.XpReward XP)</span>
+                }
+            }
+        </div>
+
+        <div class="btn-row" style="justify-content:center;margin-top:1.5rem">
+            @if (Result.HarderLevelId is { } harder)
+            {
+                <a class="btn-eq" href="@GameUrl(harder, Result.TopicId)">🚀 Try @Result.HarderLevelName</a>
+            }
+            @if (Result.WeakestTopicId is { } weakTopic)
+            {
+                <a class="btn-eq" href="@GameUrl(Result.LevelId, weakTopic)">🎯 Practise @Result.WeakestTopicName</a>
+            }
+            <a class="btn-eq secondary" href="@(GameUrl(Result.LevelId, Result.TopicId) + (Result.TopicId is null ? "?" : "&") + "new=1")">🔄 Play again</a>
+            @if (Result.CorrectAnswers < Result.TotalQuestions)
+            {
+                <a class="btn-eq secondary" href="/revision">🔁 Revision Room</a>
+            }
+            <a class="btn-eq ghost" href="/student/dashboard">Dashboard</a>
+        </div>
+    </section>
+
+    <section class="section eq-card">
+        <div class="eq-card-header">
+            <div><span class="eyebrow">Learn from this game</span><h2>Answer review</h2></div>
+            <div class="tabs" role="tablist">
+                <button type="button" class="@(OnlyMistakes ? "" : "active")" @onclick="() => OnlyMistakes = false">All (@Result.Answers.Count)</button>
+                <button type="button" class="@(OnlyMistakes ? "active" : "")" @onclick="() => OnlyMistakes = true">Mistakes (@Result.Answers.Count(a => !a.IsCorrect))</button>
+            </div>
+        </div>
+
+        @{
+            var shown = Result.Answers.Where(a => !OnlyMistakes || !a.IsCorrect).ToList();
+        }
+        @if (shown.Count == 0)
+        {
+            <div class="eq-empty"><span class="emoji">🌟</span>No mistakes in this game. Brilliant!</div>
+        }
+        @foreach (var answer in shown)
+        {
+            <article class="review-item @(answer.IsCorrect ? "correct" : "wrong")">
+                <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+                    <span class="chip neutral">Question @answer.Order</span>
+                    @if (answer.TopicName is not null)
+                    {
+                        <span class="chip">@answer.TopicName</span>
+                    }
+                    <span class="chip @(answer.IsCorrect ? "success" : "danger")">@(answer.IsCorrect ? "Correct" : "Incorrect")</span>
+                </div>
+                <h3>@answer.QuestionText</h3>
+                <dl>
+                    <dt>Your answer</dt><dd>@(answer.SelectedOptionText ?? "—")</dd>
+                    @if (!answer.IsCorrect)
+                    {
+                        <dt>Correct answer</dt><dd style="color:var(--eq-success)">@answer.CorrectOptionText</dd>
+                    }
+                </dl>
+                @if (!string.IsNullOrWhiteSpace(answer.Explanation))
+                {
+                    <div class="explain">💡 @answer.Explanation</div>
+                }
+            </article>
+        }
+    </section>
+}
+
+@code {
+    [Parameter] public int SessionId { get; set; }
+    [Parameter] public int LegacyCategoryId { get; set; }
+    [Parameter] public int LegacyLevelId { get; set; }
+
+    private GameResultView? Result;
+    private RewardSummary? Rewards;
+    private bool Loading = true;
+    private bool OnlyMistakes;
+
+    private string Icon => Result?.SuccessPercent switch { >= 90 => "🏆", >= 70 => "🌟", >= 50 => "💪", _ => "📖" };
+    private string Headline => Result?.SuccessPercent switch
+    {
+        >= 90 => "Outstanding work!",
+        >= 70 => "Great job!",
+        >= 50 => "Good effort!",
+        _ => "Every mistake is a lesson."
+    };
+
+    protected override async Task OnParametersSetAsync()
+    {
+        Loading = true;
+        try
+        {
+            Result = await GameService.GetResultAsync(SessionId, await CurrentUser.RequireUserIdAsync());
+            Rewards ??= RewardNotifications.Take(SessionId);
+        }
+        catch (Exception)
+        {
+            Result = null;
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+
+    private string GameUrl(int levelId, int? topicId) =>
+        $"/game/{Result!.CategoryId}/{levelId}" + (topicId is { } topic ? $"?topic={topic}" : "");
+
+    private static string FormatDuration(TimeSpan duration) =>
+        duration.TotalHours >= 1 ? $"{(int)duration.TotalHours} h {duration.Minutes} min"
+        : duration.TotalMinutes >= 1 ? $"{(int)duration.TotalMinutes} min {duration.Seconds:D2} s"
+        : $"{duration.Seconds} s";
+}

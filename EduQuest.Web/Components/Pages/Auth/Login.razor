@@ -1,0 +1,73 @@
+@page "/login"
+@layout Layout.AuthLayout
+@inject ICurrentUserService CurrentUser
+@inject NavigationManager Navigation
+
+<PageTitle>Log in — EduQuest</PageTitle>
+
+<h1>Welcome back 👋</h1>
+<p>Log in to continue your learning adventure.</p>
+
+<div class="auth-card">
+    @if (!string.IsNullOrEmpty(ErrorMessage))
+    {
+        <div class="eq-alert error" role="alert">@ErrorMessage</div>
+    }
+    @if (Reset == 1)
+    {
+        <div class="eq-alert success" role="status">Your password has been reset. You can log in now.</div>
+    }
+
+    <form method="post" action="/auth/login" class="eq-form" style="margin-top:1rem">
+        <AntiforgeryToken />
+        <input type="hidden" name="returnUrl" value="@ReturnUrl" />
+
+        <div class="eq-field">
+            <label for="userName">Username or email</label>
+            <input id="userName" name="userName" required autocomplete="username" maxlength="256" />
+        </div>
+
+        <div class="eq-field">
+            <div class="auth-row">
+                <label for="password" class="eq-label">Password</label>
+                <a class="small" href="/forgot-password">Forgot password?</a>
+            </div>
+            <div class="password-wrap">
+                <input id="password" name="password" type="@(ShowPassword ? "text" : "password")" required autocomplete="current-password" />
+                <button type="button" @onclick="() => ShowPassword = !ShowPassword" aria-label="Show or hide password">@(ShowPassword ? "Hide" : "Show")</button>
+            </div>
+        </div>
+
+        <label class="eq-check"><input type="checkbox" name="rememberMe" value="true" /> Keep me signed in</label>
+
+        <button type="submit" class="btn-eq block lg">Log in</button>
+    </form>
+</div>
+
+<p class="auth-switch">New to EduQuest? <a href="/register">Create an account</a></p>
+
+@code {
+    [SupplyParameterFromQuery(Name = "error")] public string? Error { get; set; }
+    [SupplyParameterFromQuery(Name = "returnUrl")] public string? ReturnUrl { get; set; }
+    [SupplyParameterFromQuery(Name = "reset")] public int? Reset { get; set; }
+
+    private bool ShowPassword;
+
+    private string? ErrorMessage => Error switch
+    {
+        "invalid" => "The username/email or password is incorrect.",
+        "missing" => "Enter your username or email and your password.",
+        "expired" => "Your page had expired. Please try again.",
+        "locked" => "This account is temporarily locked after too many attempts, or has been disabled. Try again later or contact an administrator.",
+        null or "" => null,
+        _ => "We couldn't log you in. Please try again."
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (await CurrentUser.GetUserIdAsync() is not null)
+        {
+            Navigation.NavigateTo(await CurrentUser.IsInRoleAsync(Roles.Admin) ? "/admin/dashboard" : "/student/dashboard", replace: true);
+        }
+    }
+}

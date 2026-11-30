@@ -1,0 +1,58 @@
+@page "/student/play"
+@layout Layout.StudentLayout
+@attribute [Authorize(Roles = Roles.Student)]
+@inject ICurrentUserService CurrentUser
+@inject ICategoryService CategoryService
+@inject IAnalyticsService AnalyticsService
+
+<PageTitle>Play — EduQuest</PageTitle>
+
+<div class="page-header">
+    <div>
+        <span class="eyebrow">Choose your adventure</span>
+        <h1>What do you want to practise? 🎯</h1>
+        <p>Pick a subject, then choose a topic and a difficulty.</p>
+    </div>
+</div>
+
+@if (Loading)
+{
+    <div class="eq-loading">Loading subjects…</div>
+}
+else if (Categories.Count == 0)
+{
+    <div class="eq-empty"><span class="emoji">📚</span><h3>No subjects yet</h3>An administrator hasn't published any subject yet.</div>
+}
+else
+{
+    <div class="eq-grid">
+        @for (var i = 0; i < Categories.Count; i++)
+        {
+            var category = Categories[i];
+            <CategoryCard Category="category" Index="i" Progress="@Progress.FirstOrDefault(p => p.CategoryId == category.Id)" />
+        }
+    </div>
+}
+
+@code {
+    private IReadOnlyList<Category> Categories = Array.Empty<Category>();
+    private IReadOnlyList<CategoryProgress> Progress = Array.Empty<CategoryProgress>();
+    private bool Loading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            Categories = await CategoryService.GetActiveCategoriesAsync();
+            Progress = (await AnalyticsService.GetStudentMetricsAsync(await CurrentUser.RequireUserIdAsync())).Categories;
+        }
+        catch (Exception)
+        {
+            // The subject list still renders without progress data.
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+}

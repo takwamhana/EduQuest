@@ -1,0 +1,86 @@
+@page "/register"
+@layout Layout.AuthLayout
+@inject ICurrentUserService CurrentUser
+@inject NavigationManager Navigation
+
+<PageTitle>Create your account — EduQuest</PageTitle>
+
+<h1>Create your account ✨</h1>
+<p>Join EduQuest and start tracking your progress today.</p>
+
+<div class="auth-card">
+    @if (!string.IsNullOrEmpty(ErrorMessage))
+    {
+        <div class="eq-alert error" role="alert">@ErrorMessage</div>
+    }
+
+    <form method="post" action="/auth/register" class="eq-form" style="margin-top:1rem">
+        <AntiforgeryToken />
+
+        <div class="eq-field">
+            <label for="fullName">Full name</label>
+            <input id="fullName" name="fullName" required minlength="2" maxlength="100" autocomplete="name" value="@FullName" />
+        </div>
+
+        <div class="eq-field">
+            <label for="username">Username</label>
+            <input id="username" name="username" required minlength="3" maxlength="50" pattern="[A-Za-z0-9._\-]{3,50}" autocomplete="username" value="@UserName" />
+            <span class="hint">3–50 characters: letters, numbers, dots, dashes or underscores.</span>
+        </div>
+
+        <div class="eq-field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required maxlength="256" autocomplete="email" />
+        </div>
+
+        <div class="eq-form row-2" style="gap:1rem">
+            <div class="eq-field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="@(ShowPassword ? "text" : "password")" required minlength="8" autocomplete="new-password" />
+            </div>
+            <div class="eq-field">
+                <label for="confirmPassword">Confirm password</label>
+                <input id="confirmPassword" name="confirmPassword" type="@(ShowPassword ? "text" : "password")" required minlength="8" autocomplete="new-password" />
+            </div>
+        </div>
+        <div class="auth-row">
+            <span class="hint small muted">At least 8 characters, including a lowercase letter and a number.</span>
+            <button type="button" class="btn-eq ghost sm" @onclick="() => ShowPassword = !ShowPassword">@(ShowPassword ? "Hide" : "Show") passwords</button>
+        </div>
+
+        <button type="submit" class="btn-eq block lg">Create my account</button>
+        <p class="small muted" style="margin:0">Every new account is a student account.</p>
+    </form>
+</div>
+
+<p class="auth-switch">Already have an account? <a href="/login">Log in</a></p>
+
+@code {
+    [SupplyParameterFromQuery(Name = "error")] public string? Error { get; set; }
+    [SupplyParameterFromQuery(Name = "username")] public string? UserName { get; set; }
+    [SupplyParameterFromQuery(Name = "fullName")] public string? FullName { get; set; }
+
+    private bool ShowPassword;
+
+    private string? ErrorMessage => Error switch
+    {
+        "expired" => "Your page had expired. Please fill in the form again.",
+        "fullname" => "Enter your full name (2 to 100 characters).",
+        "username" => "Choose a username of 3 to 50 characters using letters, numbers, dots, dashes or underscores.",
+        "email" => "Enter a valid email address.",
+        "mismatch" => "The two passwords do not match.",
+        "taken-username" => "This username is already taken. Please choose another one.",
+        "taken-email" => "An account already exists with this email address. Try logging in instead.",
+        "weak-password" => "Your password must be at least 8 characters long and include a lowercase letter and a number.",
+        null or "" => null,
+        _ => "We couldn't create your account. Please check the form and try again."
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (await CurrentUser.GetUserIdAsync() is not null)
+        {
+            Navigation.NavigateTo("/student/dashboard", replace: true);
+        }
+    }
+}

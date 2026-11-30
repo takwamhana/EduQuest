@@ -1,0 +1,26 @@
+@page "/logout"
+@layout Layout.AuthLayout
+
+<PageTitle>Log out — EduQuest</PageTitle>
+
+<AuthorizeView>
+    <Authorized>
+        <h1>Log out of EduQuest?</h1>
+        <p>Your page was out of date, so please confirm once more.</p>
+        <div class="auth-card">
+            <form method="post" action="/auth/logout" class="eq-form">
+                <AntiforgeryToken />
+                <button type="submit" class="btn-eq block lg">Log out</button>
+            </form>
+        </div>
+        <p class="auth-switch"><a href="/">← Stay signed in</a></p>
+    </Authorized>
+    <NotAuthorized>
+        <h1>You are logged out</h1>
+        <p>See you soon!</p>
+        <div class="btn-row" style="margin-top:1rem">
+            <a class="btn-eq" href="/login">Log in again</a>
+            <a class="btn-eq secondary" href="/">Home</a>
+        </div>
+    </NotAuthorized>
+</AuthorizeView>

@@ -1,0 +1,90 @@
+@page "/student/history"
+@layout Layout.StudentLayout
+@attribute [Authorize(Roles = Roles.Student)]
+@inject ICurrentUserService CurrentUser
+@inject IGameService GameService
+
+<PageTitle>Game history — EduQuest</PageTitle>
+
+<div class="page-header">
+    <div>
+        <span class="eyebrow">My progress</span>
+        <h1>Game history 📜</h1>
+        <p>Your last @MaxItems games. Open one to review every answer and explanation.</p>
+    </div>
+    <a class="btn-eq" href="/student/play">Play a game</a>
+</div>
+
+@if (Loading)
+{
+    <div class="eq-loading">Loading your games…</div>
+}
+else if (Items.Count == 0)
+{
+    <div class="eq-empty"><span class="emoji">🎮</span><h3>No games yet</h3>Your finished and in-progress games will appear here.</div>
+}
+else
+{
+    <div class="eq-card flush">
+        <div class="table-wrap">
+            <table class="eq-table">
+                <thead>
+                    <tr><th>Date</th><th>Subject</th><th>Level</th><th>Result</th><th>Score</th><th class="text-right">Action</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Items)
+                    {
+                        <tr>
+                            <td class="nowrap">@item.StartedAt.ToLocalTime().ToString("MMM d, yyyy HH:mm")</td>
+                            <td>@item.CategoryIcon @item.CategoryName@(item.TopicName is null ? "" : $" · {item.TopicName}")</td>
+                            <td>@item.LevelName</td>
+                            <td>
+                                @if (item.CompletedAt is null)
+                                {
+                                    <span class="chip warning">In progress</span>
+                                }
+                                else
+                                {
+                                    <span class="chip @(item.SuccessPercent >= 70 ? "success" : item.SuccessPercent >= 50 ? "warning" : "danger")">@item.CorrectAnswers/@item.TotalQuestions · @item.SuccessPercent%</span>
+                                }
+                            </td>
+                            <td>⭐ @item.Score</td>
+                            <td class="text-right">
+                                @if (item.CompletedAt is null)
+                                {
+                                    <a class="btn-eq sm" href="/play/@item.SessionId">Resume</a>
+                                }
+                                else
+                                {
+                                    <a class="btn-eq secondary sm" href="/results/@item.SessionId">Review</a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@code {
+    private const int MaxItems = 50;
+    private IReadOnlyList<GameHistoryItem> Items = Array.Empty<GameHistoryItem>();
+    private bool Loading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            Items = await GameService.GetHistoryAsync(await CurrentUser.RequireUserIdAsync(), MaxItems);
+        }
+        catch (Exception)
+        {
+            Items = Array.Empty<GameHistoryItem>();
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+}

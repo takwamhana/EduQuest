@@ -1,0 +1,158 @@
+@page "/"
+@layout Layout.LandingLayout
+@inject ICategoryService CategoryService
+@inject ITopicService TopicService
+
+<PageTitle>EduQuest — Learning becomes an adventure</PageTitle>
+
+<section class="lp-container lp-hero" id="home">
+    <div class="reveal">
+        <span class="eyebrow">Gamified, personalized learning</span>
+        <h1>Learning becomes an <em>adventure!</em></h1>
+        <p class="lead">Discover a smarter and more exciting way to learn. Challenge yourself, improve your skills and unlock new achievements with EduQuest.</p>
+        <div class="btn-row">
+            <a class="btn-eq lg" href="/register">Get Started →</a>
+            <a class="btn-eq lg secondary" href="#features">Explore Features</a>
+        </div>
+        <ul class="lp-hero-points">
+            <li>✔ Free student account</li>
+            <li>✔ Questions picked for you every game</li>
+            <li>✔ Learn from every mistake</li>
+        </ul>
+    </div>
+
+    <div class="lp-hero-art reveal" role="img" aria-label="The EduQuest fox mascot surrounded by learning rewards">
+        <span class="orb one"></span>
+        <span class="orb two"></span>
+        <div class="lp-float a"><span>🎯</span> Daily quests</div>
+        <div class="lp-float b"><span>🏆</span> Badges</div>
+        <div class="lp-float c"><span>🔁</span> Smart revision</div>
+        <div class="lp-float d"><span>📈</span> Progress</div>
+        <div class="lp-fox">🦊</div>
+    </div>
+</section>
+
+<section class="lp-section" id="about">
+    <div class="lp-container">
+        <div class="lp-section-head">
+            <span class="eyebrow">About EduQuest</span>
+            <h2>Learn with purpose, progress with confidence</h2>
+            <p>EduQuest turns educational exercises into a personalized learning adventure. Every game adapts to what you know, and every mistake becomes a chance to learn.</p>
+        </div>
+        <div class="lp-about">
+            <article class="lp-feature"><div class="icon">🎓</div><h3>Educational purpose</h3><p>Questions across Math, Science, Vocabulary and Memory, each with a clear explanation of the right answer.</p></article>
+            <article class="lp-feature"><div class="icon">🎮</div><h3>Gamified learning</h3><p>Short, focused games with points, XP, badges and daily quests that make practice rewarding.</p></article>
+            <article class="lp-feature"><div class="icon">🧭</div><h3>Personalized path</h3><p>Your results by topic decide what EduQuest recommends next: a harder challenge or targeted practice.</p></article>
+            <article class="lp-feature"><div class="icon">🌱</div><h3>Continuous improvement</h3><p>Missed questions come back at the right time so knowledge sticks instead of fading.</p></article>
+        </div>
+    </div>
+</section>
+
+<section class="lp-section" id="features" style="background:#fff">
+    <div class="lp-container">
+        <div class="lp-section-head">
+            <span class="eyebrow">Platform features</span>
+            <h2>Everything you need to grow</h2>
+            <p>Built around how people actually learn: practice, feedback, spaced revision and motivation.</p>
+        </div>
+        <div class="lp-features">
+            <article class="lp-feature highlight"><div class="icon">🎮</div><h3>Interactive Games</h3><p>A fresh selection of questions every game, drawn from the topic and difficulty you choose, in a distraction-free game mode.</p></article>
+            <article class="lp-feature"><div class="icon">📈</div><h3>Adaptive Learning</h3><p>Transparent rules turn your success rate into advice: move up a level, keep consolidating, or practise a weaker topic.</p></article>
+            <article class="lp-feature"><div class="icon">🔁</div><h3>Smart Revision</h3><p>Questions you miss are scheduled for review after 1, 3 and 7 days until you master them.</p></article>
+            <article class="lp-feature"><div class="icon">📊</div><h3>Performance Tracking</h3><p>See your progress by subject and topic, your strongest areas and the ones that need attention.</p></article>
+            <article class="lp-feature"><div class="icon">🏅</div><h3>Rewards and Achievements</h3><p>Earn XP, level up, keep your learning streak alive and unlock badges along the way.</p></article>
+            <article class="lp-feature"><div class="icon">💡</div><h3>Learn from mistakes</h3><p>After every answer you see the correct solution and why it is right, never before you answer.</p></article>
+        </div>
+    </div>
+</section>
+
+<section class="lp-section">
+    <div class="lp-container">
+        <div class="lp-section-head">
+            <span class="eyebrow">How it works</span>
+            <h2>Your learning journey in five steps</h2>
+        </div>
+        <div class="lp-steps">
+            <article class="lp-step"><b>1</b><h3>Create an account</h3><p>Sign up in less than a minute.</p></article>
+            <article class="lp-step"><b>2</b><h3>Choose a subject</h3><p>Pick a category, a topic and a difficulty.</p></article>
+            <article class="lp-step"><b>3</b><h3>Play challenges</h3><p>Answer a fresh set of questions each game.</p></article>
+            <article class="lp-step"><b>4</b><h3>Learn from mistakes</h3><p>Read explanations and revise in the Revision Room.</p></article>
+            <article class="lp-step"><b>5</b><h3>Track progress</h3><p>Earn XP and badges as your skills grow.</p></article>
+        </div>
+    </div>
+</section>
+
+<section class="lp-section" id="categories" style="background:#fff">
+    <div class="lp-container">
+        <div class="lp-section-head">
+            <span class="eyebrow">Explore subjects</span>
+            <h2>Choose your next adventure</h2>
+        </div>
+
+        @if (Loading)
+        {
+            <div class="eq-loading" style="justify-content:center">Loading subjects…</div>
+        }
+        else if (Categories.Count == 0)
+        {
+            <div class="eq-empty"><span class="emoji">📚</span>Subjects will appear here as soon as they are published.</div>
+        }
+        else
+        {
+            <div class="lp-categories">
+                @foreach (var category in Categories)
+                {
+                    <article class="lp-category">
+                        <div class="art" aria-hidden="true">@category.Icon</div>
+                        <h3>@category.Name</h3>
+                        <p>@category.Description</p>
+                        @if (TopicsByCategory.TryGetValue(category.Id, out var topics) && topics.Count > 0)
+                        {
+                            <ul aria-label="@category.Name topics">
+                                @foreach (var topic in topics)
+                                {
+                                    <li class="chip neutral">@topic.Name</li>
+                                }
+                            </ul>
+                        }
+                    </article>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+<div class="lp-container">
+    <section class="lp-cta">
+        <div>
+            <span class="eyebrow" style="color:#ffd08a">Ready for your next challenge?</span>
+            <h2>Start learning through play today.</h2>
+            <p>Create your free student account and play your first game in minutes.</p>
+        </div>
+        <a class="btn-eq accent lg" href="/register">Create my account →</a>
+        <span class="fox-peek" aria-hidden="true">🦊</span>
+    </section>
+</div>
+
+@code {
+    private IReadOnlyList<Category> Categories = Array.Empty<Category>();
+    private IReadOnlyDictionary<int, IReadOnlyList<Topic>> TopicsByCategory = new Dictionary<int, IReadOnlyList<Topic>>();
+    private bool Loading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            Categories = await CategoryService.GetActiveCategoriesAsync();
+            TopicsByCategory = await TopicService.GetActiveTopicsByCategoryAsync();
+        }
+        catch (Exception)
+        {
+            Categories = Array.Empty<Category>();
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+}

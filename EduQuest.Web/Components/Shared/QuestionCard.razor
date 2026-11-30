@@ -1,0 +1,97 @@
+@*
+    Displays a question and its options. The correct answer is only highlighted once the server
+    has returned AnswerFeedback; before that the component has no way of knowing it.
+*@
+<section class="question-card" aria-live="polite">
+    <div class="q-meta">
+        @if (!string.IsNullOrEmpty(Question.TopicName))
+        {
+            <span class="chip">@Question.TopicName</span>
+        }
+        <span class="chip accent">⭐ @Question.Points pts</span>
+        @Meta
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Question.ImageUrl))
+    {
+        <img src="@Question.ImageUrl" alt="Illustration for the question" loading="lazy" />
+    }
+
+    <h2>@Question.Text</h2>
+
+    <div class="answer-grid" role="radiogroup" aria-label="Answer options">
+        @for (var i = 0; i < Question.Options.Count; i++)
+        {
+            var option = Question.Options[i];
+            var key = (char)('A' + i);
+            <button type="button"
+                    class="answer-option @OptionClass(option)"
+                    role="radio"
+                    aria-checked="@(option.Id == SelectedOptionId ? "true" : "false")"
+                    disabled="@(Feedback is not null || Busy)"
+                    @onclick="() => Select(option.Id)">
+                <span class="key">@key</span>
+                <span>@option.Text</span>
+            </button>
+        }
+    </div>
+
+    @if (Feedback is { } feedback)
+    {
+        <div class="feedback @(feedback.IsCorrect ? "correct" : "wrong")">
+            <h3>@(feedback.IsCorrect ? "✅ Correct! Well done." : "❌ Not quite.")</h3>
+            @if (!feedback.IsCorrect)
+            {
+                <p class="correct-answer">The correct answer is: @feedback.CorrectOptionText</p>
+            }
+            @if (!string.IsNullOrWhiteSpace(feedback.Explanation))
+            {
+                <p style="margin-top:.45rem"><strong>Why:</strong> @feedback.Explanation</p>
+            }
+            @if (!feedback.IsCorrect && ShowRevisionHint)
+            {
+                <p class="small muted" style="margin-top:.45rem">🔁 This question has been added to your Revision Room.</p>
+            }
+        </div>
+    }
+
+    <div class="question-actions">
+        @if (Feedback is null)
+        {
+            <button type="button" class="btn-eq" disabled="@(SelectedOptionId == 0 || Busy)" @onclick="OnValidate">
+                @(Busy ? "Checking…" : "Check my answer")
+            </button>
+        }
+        else
+        {
+            @Actions
+        }
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public GameQuestionView Question { get; set; } = null!;
+    [Parameter] public AnswerFeedback? Feedback { get; set; }
+    [Parameter] public int SelectedOptionId { get; set; }
+    [Parameter] public EventCallback<int> SelectedOptionIdChanged { get; set; }
+    [Parameter] public EventCallback OnValidate { get; set; }
+    [Parameter] public bool Busy { get; set; }
+    [Parameter] public bool ShowRevisionHint { get; set; } = true;
+    [Parameter] public RenderFragment? Actions { get; set; }
+    [Parameter] public RenderFragment? Meta { get; set; }
+
+    private Task Select(int optionId) =>
+        Feedback is null && !Busy ? SelectedOptionIdChanged.InvokeAsync(optionId) : Task.CompletedTask;
+
+    private string OptionClass(GameOptionView option)
+    {
+        if (Feedback is null)
+        {
+            return option.Id == SelectedOptionId ? "selected" : string.Empty;
+        }
+
+        if (option.Id == Feedback.CorrectOptionId) return "correct";
+        if (option.Id == Feedback.SelectedOptionId) return "wrong";
+        return "dim";
+    }
+}

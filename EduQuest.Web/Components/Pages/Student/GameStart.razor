@@ -1,0 +1,67 @@
+@page "/game/{CategoryId:int}/{LevelId:int}"
+@layout Layout.GameLayout
+@attribute [Authorize(Roles = Roles.Student)]
+@inject ICurrentUserService CurrentUser
+@inject IGameService GameService
+@inject NavigationManager Navigation
+
+<PageTitle>Preparing your game — EduQuest</PageTitle>
+
+@if (Error is null)
+{
+    <div class="eq-card" style="text-align:center;padding:2.5rem 1rem">
+        <div style="font-size:3.5rem" aria-hidden="true">🦊</div>
+        <h1 style="font-size:1.4rem">Preparing your adventure…</h1>
+        <div class="eq-loading" style="justify-content:center">Picking questions for you</div>
+    </div>
+}
+else
+{
+    <div class="eq-card" style="text-align:center;padding:2.5rem 1rem">
+        <div style="font-size:3.5rem" aria-hidden="true">😕</div>
+        <h1 style="font-size:1.4rem">This game can't start</h1>
+        <p class="muted">@Error</p>
+        <div class="btn-row" style="justify-content:center">
+            <a class="btn-eq" href="/category/@CategoryId">Choose another level or topic</a>
+            <a class="btn-eq secondary" href="/student/dashboard">Dashboard</a>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public int CategoryId { get; set; }
+    [Parameter] public int LevelId { get; set; }
+    [SupplyParameterFromQuery(Name = "topic")] public int? TopicId { get; set; }
+    [SupplyParameterFromQuery(Name = "new")] public int? ForceNew { get; set; }
+
+    private string? Error;
+
+    // Runs only once the interactive circuit is connected (never during prerendering),
+    // so a page load can never create two sessions.
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+
+        try
+        {
+            var playerId = await CurrentUser.RequireUserIdAsync();
+            var result = await GameService.StartOrResumeAsync(playerId, CategoryId, LevelId, TopicId, ForceNew == 1);
+            if (result.SessionId is { } sessionId)
+            {
+                Navigation.NavigateTo($"/play/{sessionId}", replace: true);
+                return;
+            }
+
+            Error = result.ErrorMessage ?? "The game could not be prepared.";
+        }
+        catch (Exception)
+        {
+            Error = "The game could not be prepared. Please try again.";
+        }
+
+        StateHasChanged();
+    }
+}

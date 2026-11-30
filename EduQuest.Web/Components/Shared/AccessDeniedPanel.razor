@@ -1,0 +1,25 @@
+@inject ICurrentUserService CurrentUser
+
+<div style="text-align:center">
+    <div style="font-size:4.5rem">🦊</div>
+    <span class="eyebrow">Access denied</span>
+    <h1>This area isn't available for your account</h1>
+    <p class="muted">You are signed in, but your role does not allow access to this page.</p>
+    <div class="btn-row" style="justify-content:center;margin-top:1.25rem">
+        <a class="btn-eq" href="@HomeUrl">Go to my dashboard</a>
+        <form method="post" action="/auth/logout">
+            <AntiforgeryToken />
+            <button type="submit" class="btn-eq secondary">Sign in with another account</button>
+        </form>
+    </div>
+</div>
+
+@code {
+    private string HomeUrl = "/";
+
+    protected override async Task OnInitializedAsync()
+    {
+        HomeUrl = await CurrentUser.IsInRoleAsync(Roles.Admin) ? "/admin/dashboard"
+            : await CurrentUser.IsInRoleAsync(Roles.Student) ? "/student/dashboard" : "/login";
+    }
+}

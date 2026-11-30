@@ -1,0 +1,168 @@
+@page "/revision"
+@layout Layout.StudentLayout
+@attribute [Authorize(Roles = Roles.Student)]
+@inject ICurrentUserService CurrentUser
+@inject IRevisionService RevisionService
+
+<PageTitle>Revision Room — EduQuest</PageTitle>
+
+<div class="page-header">
+    <div>
+        <span class="eyebrow">Learn from mistakes</span>
+        <h1>Revision Room 🔁</h1>
+        <p>Questions you missed come back after 1, 3, 7 and 14 days. Answer correctly each time to master them.</p>
+    </div>
+    @if (Room?.DueCount > 0)
+    {
+        <a class="btn-eq lg" href="/revision/practice">Start revising (@Room.DueCount due) →</a>
+    }
+</div>
+
+@if (Loading)
+{
+    <div class="eq-loading">Loading your Revision Room…</div>
+}
+else if (Room is null)
+{
+    <div class="eq-alert error">The Revision Room could not be loaded. Please refresh the page.</div>
+}
+else if (Room.Items.Count == 0)
+{
+    <div class="eq-empty">
+        <span class="emoji">🎉</span>
+        <h3>Nothing to revise yet</h3>
+        <p>When you miss a question in a game, it appears here with its explanation and a revision schedule.</p>
+        <a class="btn-eq" href="/student/play">Play a game</a>
+    </div>
+}
+else
+{
+    <section class="eq-grid" aria-label="Revision summary">
+        <StatTile Icon="⏰" Tone="orange" Label="Due now" Value="@Room.DueCount.ToString()" />
+        <StatTile Icon="📅" Tone="blue" Label="Scheduled" Value="@Room.ScheduledCount.ToString()" />
+        <StatTile Icon="✅" Tone="green" Label="Mastered" Value="@Room.MasteredCount.ToString()" />
+    </section>
+
+    @if (Room.TopicsNeedingAttention.Count > 0)
+    {
+        <section class="section eq-card">
+            <div class="eq-card-header"><div><span class="eyebrow">Repeated mistakes</span><h2>Topics that need attention</h2></div></div>
+            <div style="display:flex;flex-wrap:wrap;gap:.5rem">
+                @foreach (var topic in Room.TopicsNeedingAttention)
+                {
+                    <span class="chip danger">@topic.TopicName (@topic.CategoryName) · @topic.Mistakes mistake@(topic.Mistakes == 1 ? "" : "s") · @topic.OpenReviews open</span>
+                }
+            </div>
+        </section>
+    }
+
+    <section class="section">
+        <div class="tabs" role="tablist" aria-label="Filter revision questions">
+            @foreach (var tab in new[] { "Due", "Scheduled", "Mastered", "All" })
+            {
+                <button type="button" role="tab" aria-selected="@(Tab == tab)" class="@(Tab == tab ? "active" : "")" @onclick="() => Tab = tab">@tab (@Count(tab))</button>
+            }
+        </div>
+
+        <div class="stack" style="margin-top:1rem">
+            @foreach (var item in Filtered)
+            {
+                <article class="eq-card revision-item">
+                    <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.5rem">
+                        <span class="chip @(item.IsMastered ? "success" : item.IsDue ? "warning" : "info")">@item.Status</span>
+                        <span class="chip neutral">@item.CategoryName</span>
+                        @if (item.TopicName is not null)
+                        {
+                            <span class="chip">@item.TopicName</span>
+                        }
+                        <span class="chip neutral">@item.LevelName</span>
+                    </div>
+                    <h3>@item.QuestionText</h3>
+                    <p class="small muted" style="margin:0">
+                        @item.MistakeCount mistake@(item.MistakeCount == 1 ? "" : "s")
+                        · @item.ConsecutiveCorrect correct in a row
+                        · @(item.IsMastered ? "mastered" : item.IsDue ? "due now" : $"next review {item.NextReviewDate.ToLocalTime():MMM d}")
+                    </p>
+
+                    <details>
+                        <summary>Show the answer, explanation and previous attempts</summary>
+                        <div class="review-item" style="margin-top:.6rem;border-left:5px solid #49b985">
+                            <p style="margin:0"><strong>Correct answer:</strong> @item.CorrectOptionText</p>
+                            @if (!string.IsNullOrWhiteSpace(item.Explanation))
+                            {
+                                <div class="explain">💡 @item.Explanation</div>
+                            }
+                        </div>
+                        @if (item.Attempts.Count > 0)
+                        {
+                            <ul class="attempts">
+                                @foreach (var attempt in item.Attempts)
+                                {
+                                    <li>
+                                        <span class="chip @(attempt.IsCorrect ? "success" : "danger")">@(attempt.IsCorrect ? "✔" : "✘")</span>
+                                        <span>@attempt.When.ToLocalTime().ToString("MMM d, HH:mm") · @attempt.Source · answered “@(attempt.SelectedOptionText ?? "—")”</span>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                    </details>
+
+                    @if (!item.IsMastered)
+                    {
+                        <div class="btn-row" style="margin-top:.75rem">
+                            <a class="btn-eq sm @(item.IsDue ? "" : "secondary")" href="/revision/practice?review=@item.ReviewId">
+                                @(item.IsDue ? "Revise now" : "Practise early")
+                            </a>
+                        </div>
+                    }
+                </article>
+            }
+            @if (!Filtered.Any())
+            {
+                <div class="eq-empty">Nothing in this list.</div>
+            }
+        </div>
+    </section>
+}
+
+@code {
+    private RevisionRoomView? Room;
+    private bool Loading = true;
+    private string Tab = "Due";
+
+    private IEnumerable<RevisionItem> Filtered => Tab switch
+    {
+        "Due" => Room!.Items.Where(item => item.IsDue),
+        "Scheduled" => Room!.Items.Where(item => !item.IsDue && !item.IsMastered),
+        "Mastered" => Room!.Items.Where(item => item.IsMastered),
+        _ => Room!.Items
+    };
+
+    private int Count(string tab) => tab switch
+    {
+        "Due" => Room?.DueCount ?? 0,
+        "Scheduled" => Room?.ScheduledCount ?? 0,
+        "Mastered" => Room?.MasteredCount ?? 0,
+        _ => Room?.Items.Count ?? 0
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            Room = await RevisionService.GetRevisionRoomAsync(await CurrentUser.RequireUserIdAsync());
+            if (Room.DueCount == 0)
+            {
+                Tab = Room.ScheduledCount > 0 ? "Scheduled" : "All";
+            }
+        }
+        catch (Exception)
+        {
+            Room = null;
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+}

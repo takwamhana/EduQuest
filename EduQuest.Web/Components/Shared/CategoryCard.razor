@@ -1,0 +1,26 @@
+<a class="category-card tone-@(Index % 4)" href="/category/@Category.Id">
+    <div class="art" aria-hidden="true">@Category.Icon</div>
+    <h3>@Category.Name</h3>
+    <p>@Category.Description</p>
+    <div class="meta">
+        @if (Progress is { Answered: > 0 } progress)
+        {
+            <span>@progress.Percent% success · @progress.GamesCompleted game@(progress.GamesCompleted == 1 ? "" : "s")</span>
+        }
+        else
+        {
+            <span>Not started yet</span>
+        }
+        <span class="chip">Play →</span>
+    </div>
+    @if (Progress is { Answered: > 0 } p)
+    {
+        <div style="margin-top:.6rem"><ProgressBar Value="p.Percent" Label="@($"{Category.Name} success rate")" Tone="auto" /></div>
+    }
+</a>
+
+@code {
+    [Parameter, EditorRequired] public Category Category { get; set; } = null!;
+    [Parameter] public CategoryProgress? Progress { get; set; }
+    [Parameter] public int Index { get; set; }
+}

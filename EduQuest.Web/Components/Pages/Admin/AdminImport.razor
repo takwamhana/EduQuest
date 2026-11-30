@@ -1,0 +1,89 @@
+@page "/admin/import"
+@layout Layout.AdminLayout
+@attribute [Authorize(Roles = Roles.Admin)]
+@inject IQuestionImportService ImportService
+
+<PageTitle>Import questions — EduQuest admin</PageTitle>
+
+<div class="page-header">
+    <div><span class="eyebrow">Content</span><h1>Import questions 📥</h1><p>Upload a question bank in EduQuest's JSON format. Missing categories and topics are created; questions that already exist are skipped.</p></div>
+</div>
+
+<div class="eq-grid two" style="align-items:start">
+    <section class="eq-card">
+        <h2>Upload a file</h2>
+        <div class="eq-field" style="margin-top:1rem">
+            <label for="import-file">JSON file (max. 2 MB)</label>
+            <InputFile id="import-file" accept=".json,application/json" OnChange="OnFileSelected" disabled="@Busy" />
+        </div>
+
+        @if (Busy)
+        {
+            <div class="eq-loading">Importing…</div>
+        }
+        @if (Error is not null)
+        {
+            <div class="eq-alert error" style="margin-top:1rem">@Error</div>
+        }
+        @if (Report is not null)
+        {
+            <div class="eq-alert @(Report.QuestionsImported > 0 ? "success" : "warning")" style="margin-top:1rem">
+                @Report.QuestionsImported question@(Report.QuestionsImported == 1 ? "" : "s") imported, @Report.QuestionsSkipped skipped.
+                @Report.CategoriesCreated new categor@(Report.CategoriesCreated == 1 ? "y" : "ies"), @Report.TopicsCreated new topic@(Report.TopicsCreated == 1 ? "" : "s").
+            </div>
+            @if (Report.Errors.Count > 0)
+            {
+                <h3 style="margin-top:1rem">Problems found</h3>
+                <ul class="small">
+                    @foreach (var error in Report.Errors)
+                    {
+                        <li>@error</li>
+                    }
+                </ul>
+            }
+            <a class="btn-eq secondary" href="/admin/questions">Open the question bank</a>
+        }
+    </section>
+
+    <section class="eq-card">
+        <h2>File format</h2>
+        <p class="small muted">Levels are referenced by their level number. <code>correctIndex</code> is the zero-based position of the correct option. Points default to 10 × level number.</p>
+        <pre style="background:var(--eq-surface-alt);border:1px solid var(--eq-border);border-radius:12px;padding:1rem;overflow:auto;font-size:.8rem">@Sample</pre>
+    </section>
+</div>
+
+@code {
+    private const long MaxBytes = 2 * 1024 * 1024;
+    private ImportReport? Report;
+    private string? Error;
+    private bool Busy;
+
+    private async Task OnFileSelected(InputFileChangeEventArgs args)
+    {
+        Report = null;
+        Error = null;
+        if (args.File.Size > MaxBytes)
+        {
+            Error = "The file is larger than 2 MB.";
+            return;
+        }
+
+        Busy = true;
+        try
+        {
+            await using var upload = args.File.OpenReadStream(MaxBytes);
+            using var buffer = new MemoryStream();
+            await upload.CopyToAsync(buffer);
+            buffer.Position = 0;
+            Report = await ImportService.ImportAsync(buffer);
+        }
+        catch (Exception)
+        {
+            Error = "The file could not be imported.";
+        }
+        finally
+        {
+            Busy = false;
+        }
+    }
+}

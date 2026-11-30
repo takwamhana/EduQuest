@@ -1,0 +1,189 @@
+@page "/admin/levels"
+@layout Layout.AdminLayout
+@attribute [Authorize(Roles = Roles.Admin)]
+@inject ILevelService LevelService
+
+<PageTitle>Levels — EduQuest admin</PageTitle>
+
+<div class="page-header">
+    <div><span class="eyebrow">Content</span><h1>Difficulty levels 🎚️</h1><p>The level number orders difficulty and multiplies the XP of each correct answer.</p></div>
+    <button type="button" class="btn-eq" @onclick="() => Form = new LevelForm { LevelNumber = (Items.Count == 0 ? 1 : Items.Max(i => i.LevelNumber) + 1) }">＋ New level</button>
+</div>
+
+@if (Message is not null)
+{
+    <div class="eq-alert @(MessageIsError ? "error" : "success")" role="status">@Message</div>
+}
+
+@if (Form is not null)
+{
+    <section class="eq-card" style="margin-bottom:1rem">
+        <h2>@(Form.Id == 0 ? "New level" : "Edit level")</h2>
+        <EditForm Model="Form" OnValidSubmit="SaveAsync" class="eq-form" FormName="level-form">
+            <DataAnnotationsValidator />
+            <div class="row-3">
+                <div class="eq-field">
+                    <label for="level-name">Name</label>
+                    <InputText id="level-name" @bind-Value="Form.Name" maxlength="50" />
+                    <ValidationMessage For="() => Form.Name" />
+                </div>
+                <div class="eq-field">
+                    <label for="level-number">Level number</label>
+                    <InputNumber id="level-number" @bind-Value="Form.LevelNumber" min="1" />
+                    <ValidationMessage For="() => Form.LevelNumber" />
+                </div>
+                <div class="eq-field">
+                    <label for="level-score">Required score</label>
+                    <InputNumber id="level-score" @bind-Value="Form.RequiredScore" min="0" />
+                    <span class="hint">Informational; levels are never locked.</span>
+                </div>
+            </div>
+            <div class="btn-row">
+                <button type="submit" class="btn-eq" disabled="@Busy">Save</button>
+                <button type="button" class="btn-eq secondary" @onclick="() => Form = null">Cancel</button>
+            </div>
+        </EditForm>
+    </section>
+}
+
+@if (Loading)
+{
+    <div class="eq-loading">Loading levels…</div>
+}
+else
+{
+    <div class="eq-card flush">
+        <div class="table-wrap">
+            <table class="eq-table">
+                <thead><tr><th>#</th><th>Name</th><th>Required score</th><th>Questions</th><th class="text-right">Actions</th></tr></thead>
+                <tbody>
+                    @foreach (var item in Items)
+                    {
+                        <tr>
+                            <td>@item.LevelNumber</td>
+                            <td><strong>@item.Name</strong></td>
+                            <td>@item.RequiredScore</td>
+                            <td><a href="/admin/questions?level=@item.Id">@item.QuestionCount</a></td>
+                            <td>
+                                <div class="actions">
+                                    <button type="button" class="btn-eq secondary sm" @onclick="() => Form = new LevelForm { Id = item.Id, Name = item.Name, LevelNumber = item.LevelNumber, RequiredScore = item.RequiredScore }">Edit</button>
+                                    <button type="button" class="btn-eq danger soft sm" @onclick="() => PendingDelete = item">Delete</button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+<ConfirmDialog Visible="PendingDelete is not null"
+               Title="Delete this level?"
+               Message="@($"'{PendingDelete?.Name}' will be permanently deleted. Levels with questions or game history cannot be deleted.")"
+               ConfirmText="Delete"
+               Danger="true"
+               Busy="Busy"
+               OnConfirm="DeleteAsync"
+               OnCancel="() => PendingDelete = null" />
+
+@code {
+    private IReadOnlyList<LevelListItem> Items = Array.Empty<LevelListItem>();
+    private LevelForm? Form;
+    private LevelListItem? PendingDelete;
+    private bool Loading = true;
+    private bool Busy;
+    private string? Message;
+    private bool MessageIsError;
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        try
+        {
+            Items = await LevelService.GetLevelListAsync();
+        }
+        catch (Exception)
+        {
+            Show("The levels could not be loaded.", true);
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+
+    private async Task SaveAsync()
+    {
+        if (Form is null) return;
+        Busy = true;
+        try
+        {
+            var level = new Level { Id = Form.Id, Name = Form.Name, LevelNumber = Form.LevelNumber, RequiredScore = Form.RequiredScore };
+            if (Form.Id == 0)
+            {
+                await LevelService.AddLevelAsync(level);
+            }
+            else
+            {
+                await LevelService.UpdateLevelAsync(level);
+            }
+
+            Show($"Level '{Form.Name.Trim()}' saved.", false);
+            Form = null;
+            await LoadAsync();
+        }
+        catch (ArgumentException exception)
+        {
+            Show(exception.Message, true);
+        }
+        catch (Exception)
+        {
+            Show("The level could not be saved.", true);
+        }
+        finally
+        {
+            Busy = false;
+        }
+    }
+
+    private async Task DeleteAsync()
+    {
+        if (PendingDelete is null) return;
+        Busy = true;
+        try
+        {
+            var result = await LevelService.DeleteLevelAsync(PendingDelete.Id);
+            Show(result.Message, result.Outcome is DeleteOutcome.Blocked or DeleteOutcome.NotFound);
+            await LoadAsync();
+        }
+        catch (Exception)
+        {
+            Show("The level could not be deleted.", true);
+        }
+        finally
+        {
+            Busy = false;
+            PendingDelete = null;
+        }
+    }
+
+    private void Show(string message, bool isError)
+    {
+        Message = message;
+        MessageIsError = isError;
+    }
+
+    private sealed class LevelForm
+    {
+        public int Id { get; set; }
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessage = "A name is required.")]
+        [System.ComponentModel.DataAnnotations.StringLength(50)]
+        public string Name { get; set; } = string.Empty;
+        [System.ComponentModel.DataAnnotations.Range(1, 100, ErrorMessage = "Use a number between 1 and 100.")]
+        public int LevelNumber { get; set; } = 1;
+        [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
+        public int RequiredScore { get; set; }
+    }
+}

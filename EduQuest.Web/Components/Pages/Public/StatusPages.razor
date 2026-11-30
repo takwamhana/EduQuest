@@ -1,0 +1,27 @@
+@page "/access-denied"
+@page "/not-found"
+@layout Layout.AuthLayout
+@inject NavigationManager Navigation
+
+@if (IsAccessDenied)
+{
+    <PageTitle>Access denied — EduQuest</PageTitle>
+    <AccessDeniedPanel />
+}
+else
+{
+    <PageTitle>Page not found — EduQuest</PageTitle>
+    <div style="text-align:center">
+        <div style="font-size:4.5rem">🦊</div>
+        <span class="eyebrow">Error 404</span>
+        <h1>This path leads nowhere</h1>
+        <p class="muted">The page you are looking for doesn't exist or has moved.</p>
+        <div class="btn-row" style="justify-content:center;margin-top:1.25rem">
+            <a class="btn-eq" href="/">Back to home</a>
+        </div>
+    </div>
+}
+
+@code {
+    private bool IsAccessDenied => Navigation.ToBaseRelativePath(Navigation.Uri).StartsWith("access-denied", StringComparison.OrdinalIgnoreCase);
+}

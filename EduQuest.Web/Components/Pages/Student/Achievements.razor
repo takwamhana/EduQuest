@@ -1,0 +1,136 @@
+@page "/student/achievements"
+@layout Layout.StudentLayout
+@attribute [Authorize(Roles = Roles.Student)]
+@inject ICurrentUserService CurrentUser
+@inject IGamificationService GamificationService
+
+<PageTitle>Achievements — EduQuest</PageTitle>
+
+<div class="page-header">
+    <div>
+        <span class="eyebrow">Rewards</span>
+        <h1>Achievements 🏆</h1>
+        <p>XP, levels, streaks, daily quests and badges — all earned from real learning.</p>
+    </div>
+</div>
+
+@if (Loading)
+{
+    <div class="eq-loading">Loading your achievements…</div>
+}
+else if (Progress is null)
+{
+    <div class="eq-alert error">Your achievements could not be loaded. Please refresh the page.</div>
+}
+else
+{
+    <section class="eq-grid">
+        <StatTile Icon="⭐" Tone="orange" Label="Total XP" Value="@Progress.XpPoints.ToString()" />
+        <StatTile Icon="🎖️" Label="Level" Value="@($"{Progress.Level} · {Progress.LevelTitle}")" Hint="@($"{Progress.XpForNextLevel - Progress.XpIntoLevel} XP to level {Progress.Level + 1}")" />
+        <StatTile Icon="🔥" Tone="pink" Label="Current streak" Value="@($"{Progress.CurrentStreak} day{(Progress.CurrentStreak == 1 ? "" : "s")}")" Hint="@($"Longest: {Progress.LongestStreak} days")" />
+        <StatTile Icon="🏅" Tone="green" Label="Badges" Value="@($"{Badges.Count(b => b.Earned)}/{Badges.Count}")" />
+    </section>
+
+    <section class="section eq-card">
+        <div class="eq-card-header">
+            <div><span class="eyebrow">Level @Progress.Level</span><h2>Progress to level @(Progress.Level + 1)</h2></div>
+            <span class="chip accent">@Progress.XpIntoLevel / @Progress.XpForNextLevel XP</span>
+        </div>
+        <ProgressBar Value="Progress.XpIntoLevel" Max="Progress.XpForNextLevel" Label="Progress to the next level" Large="true" />
+    </section>
+
+    <div class="section eq-grid two">
+        <section class="eq-card">
+            <div class="eq-card-header"><div><span class="eyebrow">Today</span><h2>Daily quests</h2></div></div>
+            @foreach (var quest in Quests)
+            {
+                <div class="quest @(quest.Completed ? "done" : "")">
+                    <span class="ico" aria-hidden="true">@(quest.Completed ? "✅" : quest.Icon)</span>
+                    <div>
+                        <strong>@quest.Title</strong>
+                        <ProgressBar Value="quest.Progress" Max="quest.Target" Label="@quest.Title" Tone="@(quest.Completed ? "success" : "")" />
+                    </div>
+                    <span class="chip @(quest.Completed ? "success" : "neutral")">+@quest.XpReward XP</span>
+                </div>
+            }
+        </section>
+
+        <section class="eq-card">
+            <div class="eq-card-header"><div><span class="eyebrow">XP log</span><h2>Recent rewards</h2></div></div>
+            @if (Progress.RecentXp.Count == 0)
+            {
+                <div class="eq-empty">Complete a game to earn your first XP.</div>
+            }
+            else
+            {
+                @foreach (var entry in Progress.RecentXp)
+                {
+                    <div class="activity">
+                        <span class="ico" aria-hidden="true">⭐</span>
+                        <span style="flex:1">@entry.Reason<small>@entry.When.ToLocalTime().ToString("MMM d, HH:mm")</small></span>
+                        <span class="chip accent">+@entry.Amount</span>
+                    </div>
+                }
+            }
+        </section>
+    </div>
+
+    <section class="section">
+        <h2>Badges</h2>
+        <div class="eq-grid">
+            @foreach (var badge in Badges)
+            {
+                <article class="badge-card @(badge.Earned ? "" : "locked")">
+                    <div class="medal" aria-hidden="true">@badge.Icon</div>
+                    <h3>@badge.Name</h3>
+                    <p>@badge.Description</p>
+                    @if (badge.Earned)
+                    {
+                        <span class="chip success">Earned @badge.EarnedAt?.ToLocalTime().ToString("MMM d, yyyy")</span>
+                    }
+                    else
+                    {
+                        <ProgressBar Value="badge.Progress" Max="badge.Threshold" Label="@($"{badge.Name} progress")" />
+                        <p class="small muted" style="margin:.35rem 0 0">@badge.Progress / @badge.Threshold · +@badge.XpReward XP</p>
+                    }
+                </article>
+            }
+        </div>
+    </section>
+
+    <section class="section eq-card">
+        <h2>How XP works</h2>
+        <ul class="muted" style="margin:0;padding-left:1.2rem">
+            <li>Completing a game: +@XpRules.GameCompleted XP (first @XpRules.DailyCompletionBonusLimit games each day).</li>
+            <li>Each correct answer: +@XpRules.CorrectAnswerPerLevel XP × difficulty level (no XP for a question you already got right in the last 24 hours).</li>
+            <li>Perfect game: +@XpRules.PerfectScoreBonus XP · Beating your best score at a level: +@XpRules.ImprovementBonus XP.</li>
+            <li>Correctly revising a due question: +@XpRules.RevisionCorrect XP. Daily quests and badges add bonus XP.</li>
+        </ul>
+    </section>
+}
+
+@code {
+    private PlayerProgressView? Progress;
+    private IReadOnlyList<BadgeView> Badges = Array.Empty<BadgeView>();
+    private IReadOnlyList<DailyQuestView> Quests = Array.Empty<DailyQuestView>();
+    private bool Loading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var playerId = await CurrentUser.RequireUserIdAsync();
+            Progress = await GamificationService.GetProgressAsync(playerId);
+            Badges = await GamificationService.GetBadgesAsync(playerId);
+            Quests = await GamificationService.GetDailyQuestsAsync(playerId);
+        }
+        catch (Exception)
+        {
+            Progress = null;
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+}

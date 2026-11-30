@@ -1,0 +1,204 @@
+@page "/admin/users"
+@layout Layout.AdminLayout
+@attribute [Authorize(Roles = Roles.Admin)]
+@inject IUserAdminService UserAdminService
+@inject ICurrentUserService CurrentUser
+
+<PageTitle>Users — EduQuest admin</PageTitle>
+
+<div class="page-header">
+    <div><span class="eyebrow">People</span><h1>Users 👥</h1><p>@(Result?.TotalCount ?? 0) account@(Result?.TotalCount == 1 ? "" : "s"). Locked accounts are signed out within a minute.</p></div>
+</div>
+
+@if (Message is not null)
+{
+    <div class="eq-alert @(MessageIsError ? "error" : "success")" role="status">@Message</div>
+}
+
+<section class="eq-card" style="margin-bottom:1rem">
+    <div class="toolbar">
+        <div class="eq-field grow">
+            <label for="u-search">Search</label>
+            <input id="u-search" class="eq-input" placeholder="Name, username or email…" @bind="Search" @bind:event="oninput" @onkeydown="OnSearchKey" />
+        </div>
+        <div class="eq-field">
+            <label for="u-role">Role</label>
+            <select id="u-role" @bind="Role" @bind:after="() => LoadAsync(1)">
+                <option value="">All roles</option>
+                @foreach (var role in Roles.All)
+                {
+                    <option value="@role">@role</option>
+                }
+            </select>
+        </div>
+        <button type="button" class="btn-eq" @onclick="() => LoadAsync(1)">Search</button>
+    </div>
+</section>
+
+@if (Loading)
+{
+    <div class="eq-loading">Loading users…</div>
+}
+else if (Result is null || Result.Items.Count == 0)
+{
+    <div class="eq-empty">No users found.</div>
+}
+else
+{
+    <div class="eq-card flush">
+        <div class="table-wrap">
+            <table class="eq-table">
+                <thead><tr><th>User</th><th>Email</th><th>Roles</th><th>Joined</th><th>Games</th><th>XP</th><th>Status</th><th class="text-right">Actions</th></tr></thead>
+                <tbody>
+                    @foreach (var user in Result.Items)
+                    {
+                        var isSelf = user.Id == SelfId;
+                        var isAdmin = user.Roles.Contains(Roles.Admin);
+                        <tr>
+                            <td><strong>@user.DisplayName</strong><div class="small muted">@user.UserName@(isSelf ? " (you)" : "")</div></td>
+                            <td>@user.Email</td>
+                            <td>
+                                @foreach (var role in user.Roles.Where(r => Roles.All.Contains(r)))
+                                {
+                                    <span class="chip @(role == Roles.Admin ? "accent" : "")" style="margin-right:.25rem">@role</span>
+                                }
+                            </td>
+                            <td class="nowrap">@user.CreatedAt.ToLocalTime().ToString("MMM d, yyyy")</td>
+                            <td>@user.GamesCompleted</td>
+                            <td>@user.XpPoints</td>
+                            <td><span class="chip @(user.IsLocked ? "danger" : "success")">@(user.IsLocked ? "Locked" : "Active")</span></td>
+                            <td>
+                                <div class="actions">
+                                    @if (!isSelf)
+                                    {
+                                        <button type="button" class="btn-eq ghost sm" @onclick="() => Ask(user, user.IsLocked ? PendingAction.Unlock : PendingAction.Lock)">@(user.IsLocked ? "Unlock" : "Lock")</button>
+                                        <button type="button" class="btn-eq secondary sm" @onclick="() => Ask(user, isAdmin ? PendingAction.RemoveAdmin : PendingAction.MakeAdmin)">@(isAdmin ? "Remove admin" : "Make admin")</button>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="pager">
+            <span class="small muted">Page @Result.Page of @Result.TotalPages</span>
+            <div class="btn-row">
+                <button type="button" class="btn-eq secondary sm" disabled="@(Result.Page <= 1)" @onclick="() => LoadAsync(Result.Page - 1)">← Previous</button>
+                <button type="button" class="btn-eq secondary sm" disabled="@(Result.Page >= Result.TotalPages)" @onclick="() => LoadAsync(Result.Page + 1)">Next →</button>
+            </div>
+        </div>
+    </div>
+}
+
+<ConfirmDialog Visible="Target is not null"
+               Title="@ConfirmTitle"
+               Message="@ConfirmMessage"
+               ConfirmText="Confirm"
+               Danger="@(Action is PendingAction.Lock or PendingAction.RemoveAdmin)"
+               Busy="Busy"
+               OnConfirm="ApplyAsync"
+               OnCancel="() => Target = null" />
+
+@code {
+    private enum PendingAction { Lock, Unlock, MakeAdmin, RemoveAdmin }
+
+    private PagedResult<UserListItem>? Result;
+    private string? Search;
+    private string Role = string.Empty;
+    private string? SelfId;
+    private UserListItem? Target;
+    private PendingAction Action;
+    private bool Loading = true;
+    private bool Busy;
+    private string? Message;
+    private bool MessageIsError;
+
+    private string ConfirmTitle => Action switch
+    {
+        PendingAction.Lock => "Lock this account?",
+        PendingAction.Unlock => "Unlock this account?",
+        PendingAction.MakeAdmin => "Give administrator rights?",
+        _ => "Remove administrator rights?"
+    };
+
+    private string ConfirmMessage => Action switch
+    {
+        PendingAction.Lock => $"{Target?.DisplayName} will be signed out and won't be able to log in until the account is unlocked.",
+        PendingAction.Unlock => $"{Target?.DisplayName} will be able to log in again.",
+        PendingAction.MakeAdmin => $"{Target?.DisplayName} will be able to manage all content and users.",
+        _ => $"{Target?.DisplayName} will keep a student account but lose access to administration."
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        SelfId = await CurrentUser.GetUserIdAsync();
+        await LoadAsync(1);
+    }
+
+    private async Task LoadAsync(int page)
+    {
+        Loading = true;
+        try
+        {
+            Result = await UserAdminService.SearchAsync(Search, string.IsNullOrEmpty(Role) ? null : Role, page, 20);
+        }
+        catch (Exception)
+        {
+            Show("The users could not be loaded.", true);
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+
+    private async Task OnSearchKey(KeyboardEventArgs args)
+    {
+        if (args.Key == "Enter") await LoadAsync(1);
+    }
+
+    private void Ask(UserListItem user, PendingAction action)
+    {
+        Target = user;
+        Action = action;
+    }
+
+    private async Task ApplyAsync()
+    {
+        if (Target is null) return;
+        Busy = true;
+        try
+        {
+            switch (Action)
+            {
+                case PendingAction.Lock: await UserAdminService.SetLockedAsync(Target.Id, true); break;
+                case PendingAction.Unlock: await UserAdminService.SetLockedAsync(Target.Id, false); break;
+                case PendingAction.MakeAdmin: await UserAdminService.SetAdminAsync(Target.Id, true); break;
+                case PendingAction.RemoveAdmin: await UserAdminService.SetAdminAsync(Target.Id, false); break;
+            }
+
+            Show($"{Target.DisplayName} updated.", false);
+            await LoadAsync(Result?.Page ?? 1);
+        }
+        catch (InvalidOperationException exception)
+        {
+            Show(exception.Message, true);
+        }
+        catch (Exception)
+        {
+            Show("The account could not be updated.", true);
+        }
+        finally
+        {
+            Busy = false;
+            Target = null;
+        }
+    }
+
+    private void Show(string message, bool isError)
+    {
+        Message = message;
+        MessageIsError = isError;
+    }
+}

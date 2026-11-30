@@ -1,0 +1,1301 @@
+{
+  "categories": [
+    {
+      "name": "Science",
+      "description": "Explore the human body, living things, forces and the world around us.",
+      "icon": "🔬",
+      "topics": [
+        {
+          "name": "Human Body",
+          "description": "How our bodies work: organs, senses, bones and blood.",
+          "questions": [
+            {
+              "level": 1,
+              "text": "Which organ pumps blood around your body?",
+              "options": [
+                "Heart",
+                "Lungs",
+                "Stomach",
+                "Brain"
+              ],
+              "correctIndex": 0,
+              "explanation": "The heart is a muscle that pumps blood through blood vessels to every part of the body."
+            },
+            {
+              "level": 1,
+              "text": "Which organs do you use to breathe?",
+              "options": [
+                "Lungs",
+                "Heart",
+                "Liver",
+                "Kidneys"
+              ],
+              "correctIndex": 0,
+              "explanation": "Your lungs take in oxygen from the air and remove carbon dioxide when you breathe out."
+            },
+            {
+              "level": 1,
+              "text": "How many senses do humans traditionally have?",
+              "options": [
+                "5",
+                "3",
+                "4",
+                "7"
+              ],
+              "correctIndex": 0,
+              "explanation": "The five traditional senses are sight, hearing, smell, taste and touch."
+            },
+            {
+              "level": 1,
+              "text": "Which body part helps you see?",
+              "options": [
+                "Eyes",
+                "Ears",
+                "Nose",
+                "Tongue"
+              ],
+              "correctIndex": 0,
+              "explanation": "Eyes detect light and send signals to the brain, which forms the images we see."
+            },
+            {
+              "level": 1,
+              "text": "What protects your brain?",
+              "options": [
+                "The skull",
+                "The ribs",
+                "The spine",
+                "The pelvis"
+              ],
+              "correctIndex": 0,
+              "explanation": "The skull is a hard case of bone that surrounds and protects the brain."
+            },
+            {
+              "level": 1,
+              "text": "Which part of the body is covered in taste buds?",
+              "options": [
+                "Tongue",
+                "Nose",
+                "Teeth",
+                "Lips"
+              ],
+              "correctIndex": 0,
+              "explanation": "The tongue is covered with taste buds that detect sweet, salty, sour, bitter and savoury flavours."
+            },
+            {
+              "level": 1,
+              "text": "What do your teeth help you do?",
+              "options": [
+                "Chew food",
+                "Breathe",
+                "Hear sounds",
+                "Pump blood"
+              ],
+              "correctIndex": 0,
+              "explanation": "Teeth cut, tear and grind food into small pieces so it can be swallowed and digested."
+            },
+            {
+              "level": 2,
+              "text": "About how many bones does an adult human have?",
+              "options": [
+                "206",
+                "106",
+                "306",
+                "412"
+              ],
+              "correctIndex": 0,
+              "explanation": "An adult skeleton has 206 bones. Babies are born with more, and some fuse together as they grow."
+            },
+            {
+              "level": 2,
+              "text": "Which organ controls the body and lets you think?",
+              "options": [
+                "Brain",
+                "Heart",
+                "Liver",
+                "Stomach"
+              ],
+              "correctIndex": 0,
+              "explanation": "The brain receives information from the senses and sends signals through nerves to control the body."
+            },
+            {
+              "level": 2,
+              "text": "What is the largest organ of the human body?",
+              "options": [
+                "Skin",
+                "Liver",
+                "Brain",
+                "Lungs"
+              ],
+              "correctIndex": 0,
+              "explanation": "The skin covers the whole body, protecting it from germs, water loss and injury."
+            },
+            {
+              "level": 2,
+              "text": "Which blood cells help fight infections?",
+              "options": [
+                "White blood cells",
+                "Red blood cells",
+                "Platelets",
+                "Plasma"
+              ],
+              "correctIndex": 0,
+              "explanation": "White blood cells attack germs. Red blood cells carry oxygen, and platelets help blood clot."
+            },
+            {
+              "level": 2,
+              "text": "Where are most nutrients from food absorbed into the blood?",
+              "options": [
+                "Small intestine",
+                "Large intestine",
+                "Mouth",
+                "Oesophagus"
+              ],
+              "correctIndex": 0,
+              "explanation": "The small intestine finishes digesting food and absorbs most of its nutrients into the blood."
+            },
+            {
+              "level": 2,
+              "text": "Which muscle under the lungs helps you breathe?",
+              "options": [
+                "Diaphragm",
+                "Biceps",
+                "Heart",
+                "Quadriceps"
+              ],
+              "correctIndex": 0,
+              "explanation": "The diaphragm contracts and moves down, which pulls air into the lungs."
+            },
+            {
+              "level": 2,
+              "text": "What carries signals between the brain and the rest of the body?",
+              "options": [
+                "Nerves",
+                "Veins",
+                "Bones",
+                "Tendons"
+              ],
+              "correctIndex": 0,
+              "explanation": "Nerves carry electrical signals to and from the brain and spinal cord."
+            },
+            {
+              "level": 3,
+              "text": "What is the main job of red blood cells?",
+              "options": [
+                "Carrying oxygen",
+                "Fighting germs",
+                "Digesting fat",
+                "Making hormones"
+              ],
+              "correctIndex": 0,
+              "explanation": "Red blood cells contain haemoglobin, which picks up oxygen in the lungs and releases it to the body's tissues."
+            },
+            {
+              "level": 3,
+              "text": "Which organs filter waste from the blood to make urine?",
+              "options": [
+                "Kidneys",
+                "Liver",
+                "Lungs",
+                "Pancreas"
+              ],
+              "correctIndex": 0,
+              "explanation": "The kidneys filter the blood, removing waste and extra water, which leave the body as urine."
+            },
+            {
+              "level": 3,
+              "text": "In which part of the lungs are oxygen and carbon dioxide exchanged?",
+              "options": [
+                "Alveoli",
+                "Bronchi",
+                "Trachea",
+                "Larynx"
+              ],
+              "correctIndex": 0,
+              "explanation": "Alveoli are tiny air sacs wrapped in capillaries, where oxygen enters the blood and carbon dioxide leaves it."
+            },
+            {
+              "level": 3,
+              "text": "Which organ produces insulin?",
+              "options": [
+                "Pancreas",
+                "Liver",
+                "Stomach",
+                "Thyroid"
+              ],
+              "correctIndex": 0,
+              "explanation": "The pancreas releases insulin, a hormone that helps control the amount of sugar in the blood."
+            },
+            {
+              "level": 3,
+              "text": "Where is the smallest bone in the human body?",
+              "options": [
+                "In the ear",
+                "In the foot",
+                "In the hand",
+                "In the nose"
+              ],
+              "correctIndex": 0,
+              "explanation": "The stapes, a tiny bone in the middle ear, helps pass sound vibrations to the inner ear."
+            },
+            {
+              "level": 3,
+              "text": "Which blood vessels carry blood away from the heart?",
+              "options": [
+                "Arteries",
+                "Veins",
+                "Capillaries",
+                "Lymph vessels"
+              ],
+              "correctIndex": 0,
+              "explanation": "Arteries carry blood away from the heart; veins bring it back."
+            },
+            {
+              "level": 3,
+              "text": "What connects muscles to bones?",
+              "options": [
+                "Tendons",
+                "Ligaments",
+                "Cartilage",
+                "Nerves"
+              ],
+              "correctIndex": 0,
+              "explanation": "Tendons attach muscles to bones. Ligaments connect bones to other bones."
+            }
+          ]
+        },
+        {
+          "name": "Animals",
+          "description": "Animal groups, life cycles, habitats and adaptations.",
+          "questions": [
+            {
+              "level": 1,
+              "text": "Which of these animals is a mammal?",
+              "options": [
+                "Dolphin",
+                "Shark",
+                "Trout",
+                "Octopus"
+              ],
+              "correctIndex": 0,
+              "explanation": "Dolphins breathe air with lungs, are warm-blooded and feed their young milk, so they are mammals."
+            },
+            {
+              "level": 1,
+              "text": "What do caterpillars turn into?",
+              "options": [
+                "Butterflies or moths",
+                "Beetles",
+                "Spiders",
+                "Bees"
+              ],
+              "correctIndex": 0,
+              "explanation": "Caterpillars are the young of butterflies and moths; they change inside a chrysalis or cocoon."
+            },
+            {
+              "level": 1,
+              "text": "How many legs does a spider have?",
+              "options": [
+                "8",
+                "6",
+                "4",
+                "10"
+              ],
+              "correctIndex": 0,
+              "explanation": "Spiders are arachnids, which have eight legs. Insects have six."
+            },
+            {
+              "level": 1,
+              "text": "Which of these animals lays eggs?",
+              "options": [
+                "Chicken",
+                "Cow",
+                "Dog",
+                "Horse"
+              ],
+              "correctIndex": 0,
+              "explanation": "Birds such as chickens lay eggs; cows, dogs and horses give birth to live young."
+            },
+            {
+              "level": 1,
+              "text": "What do herbivores eat?",
+              "options": [
+                "Plants",
+                "Meat",
+                "Only insects",
+                "Only fish"
+              ],
+              "correctIndex": 0,
+              "explanation": "Herbivores, such as rabbits and cows, eat only plants."
+            },
+            {
+              "level": 1,
+              "text": "How do fish get oxygen?",
+              "options": [
+                "From water, using gills",
+                "From air, using lungs",
+                "From their food",
+                "From sunlight"
+              ],
+              "correctIndex": 0,
+              "explanation": "Gills take in oxygen that is dissolved in water."
+            },
+            {
+              "level": 1,
+              "text": "Which animal is famous for its very long neck?",
+              "options": [
+                "Giraffe",
+                "Elephant",
+                "Zebra",
+                "Lion"
+              ],
+              "correctIndex": 0,
+              "explanation": "Giraffes have very long necks that help them reach leaves high in trees."
+            },
+            {
+              "level": 2,
+              "text": "What do we call an animal with a backbone?",
+              "options": [
+                "A vertebrate",
+                "An invertebrate",
+                "A mollusc",
+                "An insect"
+              ],
+              "correctIndex": 0,
+              "explanation": "Vertebrates have a backbone. Invertebrates, such as insects and molluscs, do not."
+            },
+            {
+              "level": 2,
+              "text": "Which group do frogs belong to?",
+              "options": [
+                "Amphibians",
+                "Reptiles",
+                "Mammals",
+                "Fish"
+              ],
+              "correctIndex": 0,
+              "explanation": "Amphibians usually start life in water with gills and later live on land, breathing with lungs."
+            },
+            {
+              "level": 2,
+              "text": "Which of these animals is a reptile?",
+              "options": [
+                "Crocodile",
+                "Salamander",
+                "Whale",
+                "Penguin"
+              ],
+              "correctIndex": 0,
+              "explanation": "Reptiles have dry, scaly skin and most lay eggs on land. Salamanders are amphibians."
+            },
+            {
+              "level": 2,
+              "text": "How many main body parts does an insect have?",
+              "options": [
+                "3",
+                "2",
+                "4",
+                "6"
+              ],
+              "correctIndex": 0,
+              "explanation": "An insect's body has three parts: the head, the thorax and the abdomen."
+            },
+            {
+              "level": 2,
+              "text": "What is it called when an animal spends the winter in a deep sleep?",
+              "options": [
+                "Hibernation",
+                "Migration",
+                "Camouflage",
+                "Metamorphosis"
+              ],
+              "correctIndex": 0,
+              "explanation": "During hibernation, an animal's body temperature and heart rate drop so it can save energy."
+            },
+            {
+              "level": 2,
+              "text": "What is it called when birds travel long distances each year to find food or warmth?",
+              "options": [
+                "Migration",
+                "Hibernation",
+                "Pollination",
+                "Evaporation"
+              ],
+              "correctIndex": 0,
+              "explanation": "Migration is a seasonal journey, like swallows flying south for the winter."
+            },
+            {
+              "level": 2,
+              "text": "How does camouflage help an animal?",
+              "options": [
+                "It helps it blend in with its surroundings",
+                "It helps it run faster",
+                "It helps it breathe underwater",
+                "It helps it digest food"
+              ],
+              "correctIndex": 0,
+              "explanation": "Camouflage colours and patterns help animals hide from predators or sneak up on prey."
+            },
+            {
+              "level": 3,
+              "text": "What do we call an animal that eats both plants and meat?",
+              "options": [
+                "Omnivore",
+                "Herbivore",
+                "Carnivore",
+                "Decomposer"
+              ],
+              "correctIndex": 0,
+              "explanation": "Omnivores, such as bears and humans, eat both plants and animals."
+            },
+            {
+              "level": 3,
+              "text": "In a food chain, what is a producer?",
+              "options": [
+                "A plant that makes its own food",
+                "An animal that eats plants",
+                "An animal that eats other animals",
+                "A fungus that breaks down waste"
+              ],
+              "correctIndex": 0,
+              "explanation": "Producers such as plants use sunlight to make food through photosynthesis, so they start food chains."
+            },
+            {
+              "level": 3,
+              "text": "Which of these animals is a marsupial?",
+              "options": [
+                "Kangaroo",
+                "Elephant",
+                "Bat",
+                "Tiger"
+              ],
+              "correctIndex": 0,
+              "explanation": "Marsupials, such as kangaroos and koalas, carry and feed their young in a pouch."
+            },
+            {
+              "level": 3,
+              "text": "Which of these is NOT an insect?",
+              "options": [
+                "Spider",
+                "Ant",
+                "Bee",
+                "Beetle"
+              ],
+              "correctIndex": 0,
+              "explanation": "Spiders have eight legs and two body parts, so they are arachnids, not insects."
+            },
+            {
+              "level": 3,
+              "text": "What is the process called when a tadpole changes into a frog?",
+              "options": [
+                "Metamorphosis",
+                "Photosynthesis",
+                "Hibernation",
+                "Evaporation"
+              ],
+              "correctIndex": 0,
+              "explanation": "Metamorphosis is a big change in body form during an animal's life cycle."
+            },
+            {
+              "level": 3,
+              "text": "What is the largest animal known to have ever lived?",
+              "options": [
+                "Blue whale",
+                "African elephant",
+                "Tyrannosaurus rex",
+                "Giant squid"
+              ],
+              "correctIndex": 0,
+              "explanation": "Blue whales can grow to around 30 metres long, larger than any known dinosaur."
+            },
+            {
+              "level": 3,
+              "text": "Why are bats classified as mammals?",
+              "options": [
+                "They have fur and feed their young milk",
+                "They can fly",
+                "They sleep upside down",
+                "They hunt insects at night"
+              ],
+              "correctIndex": 0,
+              "explanation": "Mammals have hair or fur and feed their young milk. Flying is not what makes an animal a bird or a mammal."
+            }
+          ]
+        },
+        {
+          "name": "Plants",
+          "description": "How plants grow, make food and reproduce.",
+          "questions": [
+            {
+              "level": 1,
+              "text": "What do plants need from the Sun?",
+              "options": [
+                "Light",
+                "Rain",
+                "Soil",
+                "Wind"
+              ],
+              "correctIndex": 0,
+              "explanation": "Plants use sunlight as the energy to make their own food."
+            },
+            {
+              "level": 1,
+              "text": "Which part of a plant takes in water from the soil?",
+              "options": [
+                "Roots",
+                "Leaves",
+                "Flowers",
+                "Petals"
+              ],
+              "correctIndex": 0,
+              "explanation": "Roots grow into the soil, hold the plant in place and absorb water and minerals."
+            },
+            {
+              "level": 1,
+              "text": "What colour are most leaves?",
+              "options": [
+                "Green",
+                "Blue",
+                "Purple",
+                "Black"
+              ],
+              "correctIndex": 0,
+              "explanation": "Leaves are green because they contain chlorophyll, which absorbs light for the plant."
+            },
+            {
+              "level": 1,
+              "text": "What can grow into a new plant?",
+              "options": [
+                "A seed",
+                "A thorn",
+                "A petal",
+                "A leaf vein"
+              ],
+              "correctIndex": 0,
+              "explanation": "A seed contains a tiny young plant and a food store to help it start growing."
+            },
+            {
+              "level": 1,
+              "text": "Which part of a plant holds it up and carries water to the leaves?",
+              "options": [
+                "The stem",
+                "The petal",
+                "The pollen",
+                "The fruit"
+              ],
+              "correctIndex": 0,
+              "explanation": "The stem supports the plant and contains tubes that carry water and food."
+            },
+            {
+              "level": 1,
+              "text": "Which of these is a fruit that contains seeds?",
+              "options": [
+                "Apple",
+                "Carrot",
+                "Potato",
+                "Lettuce"
+              ],
+              "correctIndex": 0,
+              "explanation": "Fruits develop from flowers and contain seeds. Carrots are roots, potatoes are tubers and lettuce is leaves."
+            },
+            {
+              "level": 1,
+              "text": "What do plants need to grow well?",
+              "options": [
+                "Water, light and air",
+                "Only soil",
+                "Only darkness",
+                "Only sugar"
+              ],
+              "correctIndex": 0,
+              "explanation": "Plants need water, light, air and nutrients from the soil to grow healthily."
+            },
+            {
+              "level": 2,
+              "text": "What is photosynthesis?",
+              "options": [
+                "How plants make food using sunlight",
+                "How plants drink water",
+                "How seeds are spread",
+                "How flowers make their scent"
+              ],
+              "correctIndex": 0,
+              "explanation": "In photosynthesis, plants use light energy to turn carbon dioxide and water into sugar and oxygen."
+            },
+            {
+              "level": 2,
+              "text": "Which gas do plants take in from the air to make food?",
+              "options": [
+                "Carbon dioxide",
+                "Oxygen",
+                "Nitrogen",
+                "Helium"
+              ],
+              "correctIndex": 0,
+              "explanation": "Plants take in carbon dioxide through their leaves and use it in photosynthesis."
+            },
+            {
+              "level": 2,
+              "text": "Which gas do plants release during photosynthesis?",
+              "options": [
+                "Oxygen",
+                "Carbon dioxide",
+                "Hydrogen",
+                "Methane"
+              ],
+              "correctIndex": 0,
+              "explanation": "Photosynthesis releases oxygen, which humans and animals need to breathe."
+            },
+            {
+              "level": 2,
+              "text": "What is the main job of a flower?",
+              "options": [
+                "To make seeds",
+                "To absorb water",
+                "To store food for winter",
+                "To hold the plant up"
+              ],
+              "correctIndex": 0,
+              "explanation": "Flowers contain the plant's reproductive parts; after pollination they produce seeds."
+            },
+            {
+              "level": 2,
+              "text": "Which insects help plants by carrying pollen between flowers?",
+              "options": [
+                "Bees",
+                "Termites",
+                "Fleas",
+                "Mosquitoes"
+              ],
+              "correctIndex": 0,
+              "explanation": "Bees collect nectar and carry pollen from flower to flower, which pollinates them."
+            },
+            {
+              "level": 2,
+              "text": "What is it called when a seed starts to grow?",
+              "options": [
+                "Germination",
+                "Pollination",
+                "Evaporation",
+                "Photosynthesis"
+              ],
+              "correctIndex": 0,
+              "explanation": "During germination, a seed takes in water and the young root and shoot begin to grow."
+            },
+            {
+              "level": 2,
+              "text": "Which plant is best adapted to living in a desert?",
+              "options": [
+                "Cactus",
+                "Water lily",
+                "Fern",
+                "Moss"
+              ],
+              "correctIndex": 0,
+              "explanation": "Cacti store water in thick stems and have spines instead of leaves to reduce water loss."
+            },
+            {
+              "level": 3,
+              "text": "What is the green pigment in leaves that captures light energy?",
+              "options": [
+                "Chlorophyll",
+                "Haemoglobin",
+                "Melanin",
+                "Keratin"
+              ],
+              "correctIndex": 0,
+              "explanation": "Chlorophyll absorbs light, mainly red and blue, and reflects green, which is why leaves look green."
+            },
+            {
+              "level": 3,
+              "text": "In which part of a plant cell does photosynthesis take place?",
+              "options": [
+                "Chloroplast",
+                "Nucleus",
+                "Cell wall",
+                "Vacuole"
+              ],
+              "correctIndex": 0,
+              "explanation": "Chloroplasts contain chlorophyll and are where light energy is used to make sugar."
+            },
+            {
+              "level": 3,
+              "text": "What are the tiny openings on leaves that let gases in and out?",
+              "options": [
+                "Stomata",
+                "Xylem",
+                "Phloem",
+                "Root hairs"
+              ],
+              "correctIndex": 0,
+              "explanation": "Stomata open and close to let carbon dioxide in and oxygen and water vapour out."
+            },
+            {
+              "level": 3,
+              "text": "Which tubes carry water from the roots up to the leaves?",
+              "options": [
+                "Xylem",
+                "Phloem",
+                "Stomata",
+                "Sepals"
+              ],
+              "correctIndex": 0,
+              "explanation": "Xylem carries water and minerals upwards; phloem carries sugars around the plant."
+            },
+            {
+              "level": 3,
+              "text": "Which part of a flower produces pollen?",
+              "options": [
+                "Anther",
+                "Stigma",
+                "Ovary",
+                "Sepal"
+              ],
+              "correctIndex": 0,
+              "explanation": "The anther, at the top of the stamen, produces pollen. The stigma receives it."
+            },
+            {
+              "level": 3,
+              "text": "How do plants spread their seeds?",
+              "options": [
+                "By wind, animals or water",
+                "By burying themselves",
+                "By photosynthesis",
+                "By releasing oxygen"
+              ],
+              "correctIndex": 0,
+              "explanation": "Seeds can be blown by the wind, carried or eaten by animals, or floated away by water."
+            },
+            {
+              "level": 3,
+              "text": "Which word equation describes photosynthesis?",
+              "options": [
+                "Carbon dioxide + water → glucose + oxygen",
+                "Glucose + oxygen → carbon dioxide + water",
+                "Water + oxygen → carbon dioxide + glucose",
+                "Glucose + water → oxygen + nitrogen"
+              ],
+              "correctIndex": 0,
+              "explanation": "Plants use light energy to turn carbon dioxide and water into glucose and oxygen. The reverse equation describes respiration."
+            }
+          ]
+        },
+        {
+          "name": "Physics",
+          "description": "Forces, light, sound, electricity and energy.",
+          "questions": [
+            {
+              "level": 1,
+              "text": "Which force pulls objects towards the ground?",
+              "options": [
+                "Gravity",
+                "Magnetism",
+                "Friction",
+                "Wind"
+              ],
+              "correctIndex": 0,
+              "explanation": "Gravity pulls everything towards the Earth, which is why dropped objects fall."
+            },
+            {
+              "level": 1,
+              "text": "Which material is attracted to a magnet?",
+              "options": [
+                "Iron",
+                "Wood",
+                "Plastic",
+                "Glass"
+              ],
+              "correctIndex": 0,
+              "explanation": "Magnets attract iron and some other metals, such as nickel and cobalt."
+            },
+            {
+              "level": 1,
+              "text": "What do we need in order to see things?",
+              "options": [
+                "Light",
+                "Sound",
+                "Wind",
+                "Silence"
+              ],
+              "correctIndex": 0,
+              "explanation": "We see objects when light bounces off them and enters our eyes."
+            },
+            {
+              "level": 1,
+              "text": "What happens to water when it is cooled to 0 °C?",
+              "options": [
+                "It freezes into ice",
+                "It boils",
+                "It turns into gas",
+                "It disappears"
+              ],
+              "correctIndex": 0,
+              "explanation": "Pure water freezes at 0 °C and changes from a liquid into solid ice."
+            },
+            {
+              "level": 1,
+              "text": "Which of these gives out its own light?",
+              "options": [
+                "The Sun",
+                "The Moon",
+                "A mirror",
+                "A window"
+              ],
+              "correctIndex": 0,
+              "explanation": "The Sun makes its own light. The Moon and mirrors only reflect light."
+            },
+            {
+              "level": 1,
+              "text": "What is a push or a pull?",
+              "options": [
+                "A force",
+                "A colour",
+                "A sound",
+                "A temperature"
+              ],
+              "correctIndex": 0,
+              "explanation": "Forces are pushes or pulls that can make things move, stop or change shape."
+            },
+            {
+              "level": 1,
+              "text": "What makes a sound?",
+              "options": [
+                "Something vibrating",
+                "Something staying still",
+                "A shadow",
+                "A ray of light"
+              ],
+              "correctIndex": 0,
+              "explanation": "Sounds are made when objects vibrate, sending vibrations through the air to our ears."
+            },
+            {
+              "level": 2,
+              "text": "At what temperature does water boil at sea level?",
+              "options": [
+                "100 °C",
+                "50 °C",
+                "0 °C",
+                "150 °C"
+              ],
+              "correctIndex": 0,
+              "explanation": "At sea level, pure water boils at 100 °C and turns into steam."
+            },
+            {
+              "level": 2,
+              "text": "Which force slows down a sliding object?",
+              "options": [
+                "Friction",
+                "Gravity",
+                "Magnetism",
+                "Buoyancy"
+              ],
+              "correctIndex": 0,
+              "explanation": "Friction acts between surfaces that rub together and works against movement."
+            },
+            {
+              "level": 2,
+              "text": "Which material is a good conductor of electricity?",
+              "options": [
+                "Copper",
+                "Rubber",
+                "Wood",
+                "Plastic"
+              ],
+              "correctIndex": 0,
+              "explanation": "Metals like copper let electricity flow easily, which is why wires are made of copper."
+            },
+            {
+              "level": 2,
+              "text": "What forms when an object blocks light?",
+              "options": [
+                "A shadow",
+                "A rainbow",
+                "An echo",
+                "A reflection"
+              ],
+              "correctIndex": 0,
+              "explanation": "Light travels in straight lines, so an object that blocks it leaves a dark area behind: a shadow."
+            },
+            {
+              "level": 2,
+              "text": "What is an echo?",
+              "options": [
+                "A reflected sound",
+                "A very bright light",
+                "A type of magnet",
+                "A vibration of light"
+              ],
+              "correctIndex": 0,
+              "explanation": "An echo is sound that bounces off a surface and comes back to you."
+            },
+            {
+              "level": 2,
+              "text": "What do the opposite poles of two magnets do?",
+              "options": [
+                "Attract each other",
+                "Repel each other",
+                "Do nothing",
+                "Get very hot"
+              ],
+              "correctIndex": 0,
+              "explanation": "Opposite poles (north and south) attract; like poles (north and north) repel."
+            },
+            {
+              "level": 2,
+              "text": "What does an electric circuit need in order to work?",
+              "options": [
+                "A complete loop",
+                "A broken wire",
+                "Only a switch",
+                "Only a bulb"
+              ],
+              "correctIndex": 0,
+              "explanation": "Electricity only flows when there is a complete path from the battery and back."
+            },
+            {
+              "level": 3,
+              "text": "What is the unit of force?",
+              "options": [
+                "Newton",
+                "Joule",
+                "Watt",
+                "Volt"
+              ],
+              "correctIndex": 0,
+              "explanation": "Force is measured in newtons (N), named after Isaac Newton."
+            },
+            {
+              "level": 3,
+              "text": "Which travels faster: light or sound?",
+              "options": [
+                "Light",
+                "Sound",
+                "They travel at the same speed",
+                "It depends on the colour"
+              ],
+              "correctIndex": 0,
+              "explanation": "Light is far faster than sound, which is why you see lightning before you hear thunder."
+            },
+            {
+              "level": 3,
+              "text": "What is the approximate speed of light in a vacuum?",
+              "options": [
+                "300,000 km per second",
+                "300 km per second",
+                "3,000 km per hour",
+                "343 metres per second"
+              ],
+              "correctIndex": 0,
+              "explanation": "Light travels about 300,000 km every second. 343 m/s is roughly the speed of sound in air."
+            },
+            {
+              "level": 3,
+              "text": "What happens to light when it passes from air into water?",
+              "options": [
+                "It bends (refraction)",
+                "It stops completely",
+                "It turns into sound",
+                "It speeds up greatly"
+              ],
+              "correctIndex": 0,
+              "explanation": "Light slows down when it enters water and changes direction. This bending is called refraction."
+            },
+            {
+              "level": 3,
+              "text": "What kind of energy does a moving object have?",
+              "options": [
+                "Kinetic energy",
+                "Only potential energy",
+                "Chemical energy",
+                "Nuclear energy"
+              ],
+              "correctIndex": 0,
+              "explanation": "Kinetic energy is the energy of motion; the faster an object moves, the more it has."
+            },
+            {
+              "level": 3,
+              "text": "Which unit is used to measure electrical resistance?",
+              "options": [
+                "Ohm",
+                "Ampere",
+                "Volt",
+                "Watt"
+              ],
+              "correctIndex": 0,
+              "explanation": "Resistance is measured in ohms (Ω). Current is measured in amperes and voltage in volts."
+            },
+            {
+              "level": 3,
+              "text": "Why does a ball thrown upwards come back down?",
+              "options": [
+                "Gravity pulls it towards the Earth",
+                "The air pushes it down",
+                "It runs out of mass",
+                "Magnetism pulls it back"
+              ],
+              "correctIndex": 0,
+              "explanation": "Gravity keeps pulling the ball down, slowing it as it rises until it falls back."
+            }
+          ]
+        },
+        {
+          "name": "Nature",
+          "description": "Earth, weather, space and the natural world.",
+          "questions": [
+            {
+              "level": 1,
+              "text": "Which planet do we live on?",
+              "options": [
+                "Earth",
+                "Mars",
+                "Venus",
+                "Jupiter"
+              ],
+              "correctIndex": 0,
+              "explanation": "We live on Earth, the third planet from the Sun."
+            },
+            {
+              "level": 1,
+              "text": "What falls from clouds when water droplets become too heavy?",
+              "options": [
+                "Rain",
+                "Sand",
+                "Smoke",
+                "Leaves"
+              ],
+              "correctIndex": 0,
+              "explanation": "Clouds are made of tiny droplets; when they join and get heavy, they fall as rain."
+            },
+            {
+              "level": 1,
+              "text": "Which season is usually the coldest?",
+              "options": [
+                "Winter",
+                "Summer",
+                "Spring",
+                "Autumn"
+              ],
+              "correctIndex": 0,
+              "explanation": "Winter is the coldest season because days are shorter and sunlight is less direct."
+            },
+            {
+              "level": 1,
+              "text": "What is the closest star to Earth?",
+              "options": [
+                "The Sun",
+                "The Moon",
+                "Polaris",
+                "Sirius"
+              ],
+              "correctIndex": 0,
+              "explanation": "The Sun is a star. The Moon is not a star; it reflects the Sun's light."
+            },
+            {
+              "level": 1,
+              "text": "What do we call a very large area of salt water?",
+              "options": [
+                "An ocean",
+                "A pond",
+                "A river",
+                "A puddle"
+              ],
+              "correctIndex": 0,
+              "explanation": "Oceans are huge bodies of salt water that cover most of Earth's surface."
+            },
+            {
+              "level": 1,
+              "text": "Which planet is known as the Red Planet?",
+              "options": [
+                "Mars",
+                "Venus",
+                "Saturn",
+                "Mercury"
+              ],
+              "correctIndex": 0,
+              "explanation": "Mars looks red because its surface contains a lot of iron oxide, or rust."
+            },
+            {
+              "level": 1,
+              "text": "What causes day and night?",
+              "options": [
+                "The Earth spinning on its axis",
+                "The Sun moving around the Earth",
+                "The Moon blocking the Sun",
+                "Clouds covering the sky"
+              ],
+              "correctIndex": 0,
+              "explanation": "As the Earth spins, the side facing the Sun has day and the other side has night."
+            },
+            {
+              "level": 2,
+              "text": "What is the water cycle?",
+              "options": [
+                "The continuous movement of water between land, sea and sky",
+                "Water flowing only in rivers",
+                "The freezing of the oceans",
+                "Rain that falls only once"
+              ],
+              "correctIndex": 0,
+              "explanation": "Water evaporates, condenses into clouds, falls as precipitation and flows back to the sea, again and again."
+            },
+            {
+              "level": 2,
+              "text": "What happens during evaporation?",
+              "options": [
+                "Liquid water turns into water vapour",
+                "Water vapour turns into rain",
+                "Ice turns into water",
+                "Water turns into salt"
+              ],
+              "correctIndex": 0,
+              "explanation": "When water is heated, it evaporates and becomes an invisible gas called water vapour."
+            },
+            {
+              "level": 2,
+              "text": "What is the layer of gases surrounding the Earth called?",
+              "options": [
+                "The atmosphere",
+                "The crust",
+                "The core",
+                "The mantle"
+              ],
+              "correctIndex": 0,
+              "explanation": "The atmosphere is the blanket of air around the Earth that we breathe and that protects us."
+            },
+            {
+              "level": 2,
+              "text": "About how long does it take the Earth to travel around the Sun?",
+              "options": [
+                "365 days",
+                "24 hours",
+                "30 days",
+                "10 years"
+              ],
+              "correctIndex": 0,
+              "explanation": "One trip around the Sun takes about 365¼ days, which is one year."
+            },
+            {
+              "level": 2,
+              "text": "What type of rock forms when lava cools?",
+              "options": [
+                "Igneous rock",
+                "Sedimentary rock",
+                "Metamorphic rock",
+                "Chalk"
+              ],
+              "correctIndex": 0,
+              "explanation": "Igneous rocks, such as basalt and granite, form when melted rock cools and hardens."
+            },
+            {
+              "level": 2,
+              "text": "Which is the largest planet in our solar system?",
+              "options": [
+                "Jupiter",
+                "Saturn",
+                "Earth",
+                "Neptune"
+              ],
+              "correctIndex": 0,
+              "explanation": "Jupiter is a gas giant so large that more than 1,000 Earths could fit inside it."
+            },
+            {
+              "level": 2,
+              "text": "What is a volcano?",
+              "options": [
+                "An opening in Earth's crust where magma erupts",
+                "A deep ocean trench",
+                "A frozen mountain",
+                "A type of storm"
+              ],
+              "correctIndex": 0,
+              "explanation": "Volcanoes form where molten rock (magma) rises and escapes through the crust as lava."
+            },
+            {
+              "level": 3,
+              "text": "What was the name of the supercontinent that existed about 300 million years ago?",
+              "options": [
+                "Pangaea",
+                "Atlantis",
+                "Eurasia",
+                "Antarctica"
+              ],
+              "correctIndex": 0,
+              "explanation": "Pangaea contained almost all of Earth's land; it slowly broke apart into today's continents."
+            },
+            {
+              "level": 3,
+              "text": "Which gas makes up most of Earth's atmosphere?",
+              "options": [
+                "Nitrogen",
+                "Oxygen",
+                "Carbon dioxide",
+                "Argon"
+              ],
+              "correctIndex": 0,
+              "explanation": "The air is about 78% nitrogen and 21% oxygen, with small amounts of other gases."
+            },
+            {
+              "level": 3,
+              "text": "What causes the seasons on Earth?",
+              "options": [
+                "The tilt of Earth's axis",
+                "Earth's distance from the Moon",
+                "The Sun getting hotter and cooler",
+                "Ocean currents alone"
+              ],
+              "correctIndex": 0,
+              "explanation": "Because the Earth is tilted, each hemisphere receives more direct sunlight for part of the year."
+            },
+            {
+              "level": 3,
+              "text": "Which scale is used to measure the strength of earthquakes?",
+              "options": [
+                "The Richter (magnitude) scale",
+                "The Celsius scale",
+                "The Beaufort scale",
+                "The pH scale"
+              ],
+              "correctIndex": 0,
+              "explanation": "Earthquake magnitude is measured on the Richter or moment magnitude scale. The Beaufort scale measures wind."
+            },
+            {
+              "level": 3,
+              "text": "What is the greenhouse effect?",
+              "options": [
+                "Gases trapping heat in the atmosphere",
+                "Plants growing in glasshouses",
+                "Ozone blocking all sunlight",
+                "Clouds reflecting all heat into space"
+              ],
+              "correctIndex": 0,
+              "explanation": "Gases such as carbon dioxide trap heat near the Earth's surface, warming the planet."
+            },
+            {
+              "level": 3,
+              "text": "Which layer of the atmosphere contains the ozone layer?",
+              "options": [
+                "Stratosphere",
+                "Troposphere",
+                "Mesosphere",
+                "Exosphere"
+              ],
+              "correctIndex": 0,
+              "explanation": "The ozone layer sits in the stratosphere and absorbs much of the Sun's harmful ultraviolet light."
+            },
+            {
+              "level": 3,
+              "text": "What are fossils?",
+              "options": [
+                "Preserved remains or traces of ancient living things",
+                "Crystals made by volcanoes",
+                "Rocks from space",
+                "Metals found in mountains"
+              ],
+              "correctIndex": 0,
+              "explanation": "Fossils form when remains or traces, such as bones or footprints, are preserved in rock over millions of years."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

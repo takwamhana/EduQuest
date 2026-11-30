@@ -1,0 +1,12 @@
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Domain\bin\Debug\net8.0\EduQuest.Domain.deps.json
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Domain\bin\Debug\net8.0\EduQuest.Domain.dll
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Domain\bin\Debug\net8.0\EduQuest.Domain.pdb
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Domain\obj\Debug\net8.0\EduQuest.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Domain\obj\Debug\net8.0\EduQuest.Domain.AssemblyInfoInputs.cache
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Domain\obj\Debug\net8.0\EduQuest.Domain.AssemblyInfo.cs
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Domain\obj\Debug\net8.0\EduQuest.Domain.csproj.CoreCompileInputs.cache
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Domain\obj\Debug\net8.0\EduQuest.Domain.dll
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Domain\obj\Debug\net8.0\refint\EduQuest.Domain.dll
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Domain\obj\Debug\net8.0\EduQuest.Domain.pdb
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Domain\obj\Debug\net8.0\ref\EduQuest.Domain.dll
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Domain\obj\Debug\net8.0\EduQuest.Domain.csproj.AssemblyReference.cache

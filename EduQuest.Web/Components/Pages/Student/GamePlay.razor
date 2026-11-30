@@ -1,0 +1,205 @@
+@page "/play/{SessionId:int}"
+@layout Layout.GameLayout
+@attribute [Authorize(Roles = Roles.Student)]
+@inject ICurrentUserService CurrentUser
+@inject IGameService GameService
+@inject NavigationManager Navigation
+@inject EduQuest.Web.Services.RewardNotifications RewardNotifications
+
+<PageTitle>Game — EduQuest</PageTitle>
+
+@if (Loading)
+{
+    <div class="eq-loading">Loading your game…</div>
+}
+else if (State is null)
+{
+    <div class="eq-card" style="text-align:center;padding:2.5rem 1rem">
+        <div style="font-size:3.5rem" aria-hidden="true">😕</div>
+        <h1 style="font-size:1.4rem">Game not found</h1>
+        <p class="muted">This game doesn't exist or belongs to another student.</p>
+        <a class="btn-eq" href="/student/play">Choose a subject</a>
+    </div>
+}
+else if (State.Questions.Count == 0)
+{
+    <div class="eq-card" style="text-align:center;padding:2.5rem 1rem">
+        <h1 style="font-size:1.4rem">This game has no questions</h1>
+        <p class="muted">It was created by an older version of EduQuest. Start a new game instead.</p>
+        <a class="btn-eq" href="/category/@State.CategoryId">Start a new game</a>
+    </div>
+}
+else
+{
+    <div class="game-head">
+        <div>
+            <span class="eyebrow">@State.CategoryIcon @State.CategoryName · @State.LevelName@(State.TopicName is null ? "" : $" · {State.TopicName}")</span>
+            <h1>@(Finished ? "All questions answered!" : $"Question {CurrentIndex + 1} of {State.Questions.Count}")</h1>
+        </div>
+        <span class="score-pill" aria-label="Current score">⭐ @Score pts</span>
+    </div>
+
+    <div class="progress-steps" aria-hidden="true">
+        @for (var i = 0; i < State.Questions.Count; i++)
+        {
+            <i class="@StepClass(i)"></i>
+        }
+    </div>
+
+    @if (!string.IsNullOrEmpty(Error))
+    {
+        <div class="eq-alert error" role="alert" style="margin-bottom:1rem">@Error</div>
+    }
+
+    @if (Finished)
+    {
+        <section class="question-card" style="text-align:center">
+            <div style="font-size:3.5rem" aria-hidden="true">🏁</div>
+            <h2>You answered @Answers.Count(a => a.Value.IsCorrect) of @State.Questions.Count questions correctly.</h2>
+            <p class="muted">Finish the game to save your results, earn XP and see the explanations.</p>
+            <button type="button" class="btn-eq lg" disabled="@Busy" @onclick="FinishAsync">@(Busy ? "Saving…" : "See my results →")</button>
+        </section>
+    }
+    else
+    {
+        var question = State.Questions[CurrentIndex];
+        Answers.TryGetValue(question.QuestionId, out var feedback);
+
+        <QuestionCard Question="question"
+                      Feedback="feedback"
+                      @bind-SelectedOptionId="SelectedOptionId"
+                      OnValidate="ValidateAsync"
+                      Busy="Busy">
+            <Actions>
+                <button type="button" class="btn-eq lg" @onclick="Next">
+                    @(CurrentIndex == State.Questions.Count - 1 ? "Finish →" : "Next question →")
+                </button>
+            </Actions>
+        </QuestionCard>
+    }
+}
+
+@code {
+    [Parameter] public int SessionId { get; set; }
+
+    private GameState? State;
+    private Dictionary<int, AnswerFeedback> Answers = new();
+    private string PlayerId = string.Empty;
+    private int CurrentIndex;
+    private int SelectedOptionId;
+    private bool Loading = true;
+    private bool Busy;
+    private string? Error;
+
+    private bool Finished => State is not null && CurrentIndex >= State.Questions.Count;
+    private int Score => Answers.Values.Sum(answer => answer.PointsEarned);
+
+    protected override async Task OnParametersSetAsync()
+    {
+        Loading = true;
+        try
+        {
+            PlayerId = await CurrentUser.RequireUserIdAsync();
+            State = await GameService.GetGameStateAsync(SessionId, PlayerId);
+
+            if (State is { IsCompleted: true })
+            {
+                Navigation.NavigateTo($"/results/{SessionId}", replace: true);
+                return;
+            }
+
+            if (State is not null)
+            {
+                Answers = State.Answers.ToDictionary(entry => entry.Key, entry => entry.Value);
+                // Resume at the first unanswered question: a refresh never changes the questions or their order.
+                CurrentIndex = State.FirstUnansweredIndex;
+                SelectedOptionId = 0;
+            }
+        }
+        catch (Exception)
+        {
+            State = null;
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+
+    private async Task ValidateAsync()
+    {
+        if (State is null || Finished || SelectedOptionId == 0 || Busy)
+        {
+            return;
+        }
+
+        Busy = true;
+        Error = null;
+        try
+        {
+            var question = State.Questions[CurrentIndex];
+            Answers[question.QuestionId] = await GameService.SubmitAnswerAsync(SessionId, question.QuestionId, SelectedOptionId, PlayerId);
+        }
+        catch (InvalidOperationException exception)
+        {
+            Error = exception.Message;
+        }
+        catch (Exception)
+        {
+            Error = "Your answer could not be saved. Please try again.";
+        }
+        finally
+        {
+            Busy = false;
+        }
+    }
+
+    private void Next()
+    {
+        if (State is null)
+        {
+            return;
+        }
+
+        CurrentIndex = State.FirstUnansweredIndexFrom(Answers, CurrentIndex + 1);
+        SelectedOptionId = 0;
+        Error = null;
+    }
+
+    private async Task FinishAsync()
+    {
+        if (Busy)
+        {
+            return;
+        }
+
+        Busy = true;
+        Error = null;
+        try
+        {
+            var rewards = await GameService.CompleteSessionAsync(SessionId, PlayerId);
+            RewardNotifications.Store(SessionId, rewards);
+            Navigation.NavigateTo($"/results/{SessionId}", replace: true);
+        }
+        catch (InvalidOperationException exception)
+        {
+            Error = exception.Message;
+            CurrentIndex = State?.FirstUnansweredIndexFrom(Answers, 0) ?? 0;
+        }
+        catch (Exception)
+        {
+            Error = "Your results could not be saved. Please try again.";
+        }
+        finally
+        {
+            Busy = false;
+        }
+    }
+
+    private string StepClass(int index)
+    {
+        if (State is null) return string.Empty;
+        if (Answers.TryGetValue(State.Questions[index].QuestionId, out var answer)) return answer.IsCorrect ? "correct" : "wrong";
+        return index == CurrentIndex ? "current" : string.Empty;
+    }
+}
