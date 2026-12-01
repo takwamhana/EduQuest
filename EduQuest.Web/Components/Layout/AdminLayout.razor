@@ -5,7 +5,7 @@
 <div class="shell admin">
     <header class="shell-topbar">
         <a class="brand" href="/admin/dashboard">
-            <span class="brand-mark" aria-hidden="true">🦊</span>
+            <span class="brand-mark" aria-hidden="true"><FoxMark /></span>
             <span class="brand-text"><strong>EduQuest</strong><small>Administration</small></span>
         </a>
         <button type="button" aria-label="Toggle menu" aria-expanded="@MenuOpen" @onclick="() => MenuOpen = !MenuOpen">☰</button>
@@ -13,7 +13,7 @@
 
     <aside class="shell-sidebar @(MenuOpen ? "open" : "")">
         <a class="brand" href="/admin/dashboard">
-            <span class="brand-mark" aria-hidden="true">🦊</span>
+            <span class="brand-mark" aria-hidden="true"><FoxMark /></span>
             <span class="brand-text"><strong>EduQuest</strong><small>Administration</small></span>
         </a>
 
@@ -24,8 +24,11 @@
 
         <div class="nav-label">Content</div>
         <nav class="nav-list" aria-label="Content administration">
-            <NavLink class="nav-item" href="/admin/categories"><span class="ico">📚</span>Categories</NavLink>
-            <NavLink class="nav-item" href="/admin/topics"><span class="ico">🧩</span>Topics</NavLink>
+            <NavLink class="nav-item" href="/admin/categories"><span class="ico">🗺️</span>Worlds</NavLink>
+            <NavLink class="nav-item" href="/admin/topics"><span class="ico">🧩</span>Zones</NavLink>
+            <NavLink class="nav-item" href="/admin/skills"><span class="ico">🌳</span>Skills</NavLink>
+            <NavLink class="nav-item" href="/admin/bosses"><span class="ico">🐉</span>Bosses</NavLink>
+            <NavLink class="nav-item" href="/admin/accessories"><span class="ico">🎁</span>Fox rewards</NavLink>
             <NavLink class="nav-item" href="/admin/levels"><span class="ico">🎚️</span>Levels</NavLink>
             <NavLink class="nav-item" href="/admin/questions"><span class="ico">❓</span>Questions</NavLink>
             <NavLink class="nav-item" href="/admin/import"><span class="ico">📥</span>Import</NavLink>

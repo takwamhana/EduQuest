@@ -9,6 +9,10 @@
       "PackagePath": "staticwebassets\\bootstrap\\bootstrap.min.css.map"
     },
     {
+      "Id": "C:\\Users\\mhana\\OneDrive\\Bureau\\EduQuest\\EduQuest.Web\\wwwroot\\css\\adventure.css",
+      "PackagePath": "staticwebassets\\css\\adventure.css"
+    },
+    {
       "Id": "C:\\Users\\mhana\\OneDrive\\Bureau\\EduQuest\\EduQuest.Web\\wwwroot\\css\\eduquest.css",
       "PackagePath": "staticwebassets\\css\\eduquest.css"
     },

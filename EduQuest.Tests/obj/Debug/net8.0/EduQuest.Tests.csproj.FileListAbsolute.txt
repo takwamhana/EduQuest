@@ -153,3 +153,4 @@ C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Tests\obj\Debug\net8.0\refint\E
 C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Tests\obj\Debug\net8.0\EduQuest.Tests.pdb
 C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Tests\obj\Debug\net8.0\EduQuest.Tests.genruntimeconfig.cache
 C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Tests\obj\Debug\net8.0\ref\EduQuest.Tests.dll
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Tests\obj\Debug\net8.0\EduQuest.Tests.sourcelink.json

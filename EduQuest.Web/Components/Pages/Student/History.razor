@@ -12,7 +12,7 @@
         <h1>Game history 📜</h1>
         <p>Your last @MaxItems games. Open one to review every answer and explanation.</p>
     </div>
-    <a class="btn-eq" href="/student/play">Play a game</a>
+    <a class="btn-eq" href="/student/worlds">Open the map</a>
 </div>
 
 @if (Loading)
@@ -36,7 +36,7 @@ else
                     {
                         <tr>
                             <td class="nowrap">@item.StartedAt.ToLocalTime().ToString("MMM d, yyyy HH:mm")</td>
-                            <td>@item.CategoryIcon @item.CategoryName@(item.TopicName is null ? "" : $" · {item.TopicName}")</td>
+                            <td>@item.CategoryIcon @item.CategoryName@(item.IsBossBattle ? " · ⚔️ Boss battle" : item.TopicName is null ? " · Quick play" : $" · {item.TopicName}")</td>
                             <td>@item.LevelName</td>
                             <td>
                                 @if (item.CompletedAt is null)
@@ -50,7 +50,11 @@ else
                             </td>
                             <td>⭐ @item.Score</td>
                             <td class="text-right">
-                                @if (item.CompletedAt is null)
+                                @if (item.BossBattleId is { } battleId)
+                                {
+                                    <a class="btn-eq @(item.CompletedAt is null ? "" : "secondary") sm" href="/boss/@battleId">@(item.CompletedAt is null ? "Resume" : "Review")</a>
+                                }
+                                else if (item.CompletedAt is null)
                                 {
                                     <a class="btn-eq sm" href="/play/@item.SessionId">Resume</a>
                                 }

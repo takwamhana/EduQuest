@@ -1,0 +1,191 @@
+@page "/student/companion"
+@layout Layout.StudentLayout
+@attribute [Authorize(Roles = Roles.Student)]
+@inject ICurrentUserService CurrentUser
+@inject ICompanionService CompanionService
+
+<PageTitle>My fox — EduQuest</PageTitle>
+
+@if (Loading)
+{
+    <div class="eq-loading">Calling your fox…</div>
+}
+else if (Fox is null)
+{
+    <div class="eq-alert error">Your fox could not be found. Please refresh the page.</div>
+}
+else
+{
+    <div class="page-enter">
+        <section class="eq-card companion-hero">
+            <div class="companion-stage">
+                <EduQuest.Web.Components.Art.Fox Stage="Fox.Stage" Hat="@Fox.HatArt" Scarf="@Fox.ScarfArt" Effect="@Fox.EffectArt" Fur="@Fox.FurArt" Mood="happy" Size="250" Name="@Fox.Name" />
+            </div>
+            <div>
+                <span class="eyebrow">Your companion</span>
+                <h1 style="margin-bottom:.25rem">@Fox.Name</h1>
+                <span class="status-chip mastered">✨ @Fox.StageInfo.Name</span>
+                <p class="muted" style="margin:.75rem 0">@Fox.StageInfo.Description</p>
+
+                <form class="eq-form" style="max-width:380px" @onsubmit="RenameAsync" @onsubmit:preventDefault>
+                    <div class="eq-field">
+                        <label for="foxName">Rename your fox</label>
+                        <div style="display:flex;gap:.5rem">
+                            <input id="foxName" @bind="NewName" maxlength="20" autocomplete="off" />
+                            <button type="submit" class="btn-eq" disabled="@Busy">Save</button>
+                        </div>
+                    </div>
+                </form>
+                @if (Message is not null)
+                {
+                    <div class="eq-alert @(MessageOk ? "success" : "error")" role="status" style="margin-top:.5rem">@Message</div>
+                }
+            </div>
+        </section>
+
+        <section class="section eq-card">
+            <div class="eq-card-header">
+                <div><span class="eyebrow">Evolution</span><h2>Grow with @Fox.Name</h2></div>
+            </div>
+            <div class="evolution-path">
+                @foreach (var stage in CompanionRules.Stages)
+                {
+                    var reached = stage.Stage <= Fox.Stage;
+                    var isNext = Fox.NextStage?.Stage == stage.Stage;
+                    <article class="evo-step @(reached ? "reached" : isNext ? "next" : "future")">
+                        <EduQuest.Web.Components.Art.Fox Stage="stage.Stage" Fur="@Fox.FurArt" Size="120" Animated="reached" Mood="@(reached ? "happy" : "neutral")" />
+                        <h3>@stage.Name</h3>
+                        <p>@stage.Description</p>
+                        @if (reached)
+                        {
+                            <span class="chip success" style="margin-top:.5rem">Reached</span>
+                        }
+                        else if (isNext)
+                        {
+                            <div style="text-align:left;margin-top:.75rem">
+                                @foreach (var requirement in Fox.NextStageRequirements)
+                                {
+                                    <div style="margin-bottom:.4rem">
+                                        <div class="small" style="display:flex;justify-content:space-between;font-weight:800">
+                                            <span>@(requirement.Met ? "✅" : "⬜") @requirement.Label</span>
+                                            <span>@Math.Min(requirement.Current, requirement.Target)/@requirement.Target</span>
+                                        </div>
+                                        <ProgressBar Value="Math.Min(requirement.Current, requirement.Target)" Max="Math.Max(1, requirement.Target)" Label="@requirement.Label" Tone="@(requirement.Met ? "success" : "")" />
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </article>
+                }
+            </div>
+        </section>
+
+        @foreach (var slot in Enum.GetValues<AccessorySlot>())
+        {
+            var items = Fox.Accessories.Where(a => a.Slot == slot).ToList();
+            if (items.Count == 0) continue;
+            <section class="section">
+                <h2>@SlotName(slot)</h2>
+                <div class="wardrobe">
+                    @foreach (var item in items)
+                    {
+                        <article class="wardrobe-item @(item.Equipped ? "equipped" : "") @(item.Unlocked ? "" : "locked")">
+                            <EduQuest.Web.Components.Art.Fox Stage="Fox.Stage" Size="96" Animated="false"
+                                 Hat="@(slot == AccessorySlot.Hat ? item.Art : null)" Scarf="@(slot == AccessorySlot.Scarf ? item.Art : null)"
+                                 Effect="@(slot == AccessorySlot.Effect ? item.Art : null)" Fur="@(slot == AccessorySlot.Fur ? item.Art : Fox.FurArt)" />
+                            <h4>@item.Name</h4>
+                            <p>@item.Description</p>
+                            @if (!item.Unlocked)
+                            {
+                                <small class="muted" style="font-weight:800">🔒 @item.UnlockHint · @item.Progress/@item.Target</small>
+                            }
+                            else if (item.Equipped)
+                            {
+                                <button type="button" class="btn-eq sm secondary" disabled="@Busy" @onclick="() => UnequipAsync(slot)">Take off</button>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn-eq sm" disabled="@Busy" @onclick="() => EquipAsync(item.Id)">Wear it</button>
+                            }
+                        </article>
+                    }
+                </div>
+            </section>
+        }
+    </div>
+}
+
+@code {
+    private CompanionView? Fox;
+    private string PlayerId = string.Empty;
+    private string NewName = string.Empty;
+    private string? Message;
+    private bool MessageOk;
+    private bool Loading = true;
+    private bool Busy;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            PlayerId = await CurrentUser.RequireUserIdAsync();
+            await ReloadAsync();
+        }
+        catch (Exception)
+        {
+            Fox = null;
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+
+    private async Task ReloadAsync()
+    {
+        Fox = await CompanionService.GetCompanionAsync(PlayerId);
+        NewName = Fox.Name;
+    }
+
+    private Task RenameAsync() => RunAsync(() => CompanionService.RenameAsync(PlayerId, NewName), "Your fox has a new name!");
+
+    private Task EquipAsync(int id) => RunAsync(() => CompanionService.EquipAsync(PlayerId, id), null);
+
+    private Task UnequipAsync(AccessorySlot slot) => RunAsync(() => CompanionService.UnequipAsync(PlayerId, slot), null);
+
+    private async Task RunAsync(Func<Task> action, string? success)
+    {
+        Busy = true;
+        Message = null;
+        try
+        {
+            await action();
+            await ReloadAsync();
+            Message = success;
+            MessageOk = true;
+        }
+        catch (Exception exception) when (exception is ArgumentException or InvalidOperationException)
+        {
+            Message = exception.Message;
+            MessageOk = false;
+        }
+        catch (Exception)
+        {
+            Message = "That didn't work. Please try again.";
+            MessageOk = false;
+        }
+        finally
+        {
+            Busy = false;
+        }
+    }
+
+    private static string SlotName(AccessorySlot slot) => slot switch
+    {
+        AccessorySlot.Hat => "🎩 Hats",
+        AccessorySlot.Scarf => "🧣 Scarves",
+        AccessorySlot.Effect => "✨ Magic effects",
+        AccessorySlot.Fur => "🎨 Coats",
+        _ => slot.ToString()
+    };
+}

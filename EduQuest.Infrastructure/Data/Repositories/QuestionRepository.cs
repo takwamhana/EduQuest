@@ -45,15 +45,40 @@ public class QuestionRepository
             .FirstOrDefaultAsync(q => q.Id == questionId);
     }
 
-    public async Task<IReadOnlyList<int>> GetPlayableQuestionIdsAsync(int categoryId, int levelId, int? topicId)
+    public async Task<IReadOnlyList<int>> GetPlayableQuestionIdsAsync(int categoryId, int levelId, int? topicId, IReadOnlyCollection<int>? allowedTopicIds = null)
     {
         var query = PlayableQuery().Where(q => q.CategoryId == categoryId && q.LevelId == levelId);
         if (topicId.HasValue)
         {
             query = query.Where(q => q.TopicId == topicId);
         }
+        else if (allowedTopicIds is not null)
+        {
+            var allowed = allowedTopicIds.ToArray();
+            query = query.Where(q => q.TopicId != null && allowed.Contains(q.TopicId.Value));
+        }
 
         return await query.Select(q => q.Id).ToListAsync();
+    }
+
+    public async Task<IReadOnlyList<int>> GetPlayableQuestionIdsForSkillsAsync(IReadOnlyCollection<(int TopicId, int LevelId)> skills)
+    {
+        if (skills.Count == 0)
+        {
+            return Array.Empty<int>();
+        }
+
+        var topicIds = skills.Select(skill => skill.TopicId).Distinct().ToArray();
+        var levelIds = skills.Select(skill => skill.LevelId).Distinct().ToArray();
+        var wanted = skills.ToHashSet();
+
+        // Narrow in SQL by topics and levels, then keep the exact (topic, level) pairs.
+        var rows = await PlayableQuery()
+            .Where(q => q.TopicId != null && topicIds.Contains(q.TopicId.Value) && levelIds.Contains(q.LevelId))
+            .Select(q => new { q.Id, TopicId = q.TopicId!.Value, q.LevelId })
+            .ToListAsync();
+
+        return rows.Where(row => wanted.Contains((row.TopicId, row.LevelId))).Select(row => row.Id).ToList();
     }
 
     public async Task<IReadOnlyList<Question>> GetWithOptionsByIdsAsync(IReadOnlyCollection<int> questionIds)

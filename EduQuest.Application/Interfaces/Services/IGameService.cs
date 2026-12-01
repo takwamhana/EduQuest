@@ -15,6 +15,12 @@ public interface IGameService
 
     Task<AnswerFeedback> SubmitAnswerAsync(int sessionId, int questionId, int selectedOptionId, string playerId);
 
+    /// <summary>
+    /// The fox's hint: removes one wrong option of an unanswered question. Only available after a
+    /// first mistake and a limited number of times per mission; the removal is persisted.
+    /// </summary>
+    Task<GameQuestionView> UseHintAsync(int sessionId, int questionId, string playerId);
+
     /// <summary>Completes the session (all questions must be answered) and awards rewards once.</summary>
     Task<RewardSummary> CompleteSessionAsync(int sessionId, string playerId);
 

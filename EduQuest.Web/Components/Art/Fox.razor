@@ -1,0 +1,206 @@
+@*
+    The EduQuest fox companion, drawn in SVG. Its look comes from real data: the evolution stage
+    and the accessories the player unlocked and equipped (art keys stored in the database).
+*@
+<svg class="fox-art stage-@((int)Stage) mood-@Mood @(Animated ? "animated" : "")" viewBox="0 0 200 200" width="@Size" height="@Size"
+     role="img" aria-label="@Label" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <radialGradient id="aura-@(_id)" cx="50%" cy="55%" r="50%">
+            <stop offset="0%" stop-color="@(Effect == "golden-aura" ? "#ffe08a" : "#c9b8ff")" stop-opacity="@(Effect == "golden-aura" ? ".95" : ".8")" />
+            <stop offset="100%" stop-color="@(Effect == "golden-aura" ? "#ffc145" : "#9f86ff")" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="spirit-@(_id)" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff4c2" />
+            <stop offset="100%" stop-color="#ffb347" />
+        </linearGradient>
+    </defs>
+
+    @if (Effect == "golden-aura" || Stage == CompanionStage.LegendaryGuardian)
+    {
+        <circle class="fox-aura" cx="100" cy="112" r="92" fill="url(#aura-@(_id))" />
+    }
+
+    <ellipse cx="100" cy="184" rx="52" ry="7" fill="rgba(45,30,100,.16)" />
+
+    @* Tails (behind the body) *@
+    <g class="fox-tail">
+        @if (Stage == CompanionStage.LegendaryGuardian)
+        {
+            <g opacity=".85" transform="rotate(-38 126 166)">
+                <path d="M128,168 Q180,162 174,120 Q170,98 152,102 Q162,126 142,144 Q130,154 124,160 Z" fill="url(#spirit-@(_id))" />
+            </g>
+            <g opacity=".85" transform="rotate(-18 126 166)">
+                <path d="M128,168 Q180,162 174,120 Q170,98 152,102 Q162,126 142,144 Q130,154 124,160 Z" fill="url(#spirit-@(_id))" />
+            </g>
+        }
+        <g transform="@TailTransform">
+            <path d="M128,168 Q180,162 174,120 Q170,98 152,102 Q162,126 142,144 Q130,154 124,160 Z" fill="@C.Fur" />
+            <path d="M174,120 Q170,98 152,102 Q156,114 163,118 Q170,121 174,120 Z" fill="@C.Tip" />
+        </g>
+    </g>
+
+    @* Body *@
+    <g transform="@BodyTransform">
+        <path d="M70,178 Q62,134 84,114 L116,114 Q138,134 130,178 Z" fill="@C.Fur" />
+        <path d="M86,176 Q82,142 100,126 Q118,142 114,176 Z" fill="@C.Cream" />
+        <ellipse cx="84" cy="178" rx="13" ry="6.5" fill="@C.Dark" />
+        <ellipse cx="116" cy="178" rx="13" ry="6.5" fill="@C.Dark" />
+        @if (Stage >= CompanionStage.BraveAdventurer)
+        {
+            @* Travel satchel *@
+            <path d="M80,116 L126,162" stroke="#7a4e2a" stroke-width="5" stroke-linecap="round" />
+            <rect x="114" y="150" width="24" height="20" rx="5" fill="#b5793e" />
+            <path d="M114,156 Q126,162 138,156 L138,154 Q126,149 114,154 Z" fill="#8f5a2b" />
+            <circle cx="126" cy="159" r="2.2" fill="#ffc145" />
+        }
+    </g>
+
+    @* Scarf *@
+    @if (Scarf is not null)
+    {
+        <g class="fox-scarf" transform="@BodyTransform">
+            <path d="M70,110 Q100,126 130,110 L132,121 Q100,136 68,121 Z" fill="@ScarfColor" />
+            <path d="M110,122 L124,146 L113,149 L104,126 Z" fill="@ScarfShade" />
+            @if (Scarf == "star-scarf")
+            {
+                <circle cx="82" cy="119" r="1.8" fill="#ffe17a" /><circle cx="98" cy="124" r="1.8" fill="#ffe17a" />
+                <circle cx="116" cy="120" r="1.8" fill="#ffe17a" /><circle cx="116" cy="136" r="1.6" fill="#ffe17a" />
+            }
+            else if (Scarf == "dragon-scarf")
+            {
+                <path d="M78,117 q4,4 8,0 M90,121 q4,4 8,0 M102,122 q4,4 8,0 M114,118 q4,4 8,0" stroke="#1f8a62" stroke-width="1.6" fill="none" />
+            }
+            else
+            {
+                <path d="M74,116 L128,116" stroke="rgba(255,255,255,.45)" stroke-width="1.5" stroke-dasharray="3 4" />
+            }
+        </g>
+    }
+
+    @* Head *@
+    <g class="fox-head" transform="@HeadTransform">
+        <polygon points="62,62 68,20 94,48" fill="@C.Fur" />
+        <polygon points="68,55 71,32 86,49" fill="@C.EarInner" />
+        <polygon points="138,62 132,20 106,48" fill="@C.Fur" />
+        <polygon points="132,55 129,32 114,49" fill="@C.EarInner" />
+        @if (Stage == CompanionStage.LegendaryGuardian)
+        {
+            <polygon points="66,30 68,20 73,27" fill="#ffc145" />
+            <polygon points="134,30 132,20 127,27" fill="#ffc145" />
+        }
+
+        <path d="M58,72 Q60,46 100,44 Q140,46 142,72 Q146,92 128,104 Q114,114 100,116 Q86,114 72,104 Q54,92 58,72 Z" fill="@C.Fur" />
+        <path d="M58,80 L44,98 L67,99 Z" fill="@C.Fur" />
+        <path d="M142,80 L156,98 L133,99 Z" fill="@C.Fur" />
+        <path d="M69,90 Q84,78 100,90 Q116,78 131,90 Q125,110 100,116 Q75,110 69,90 Z" fill="@C.Cream" />
+
+        @if (Stage == CompanionStage.LegendaryGuardian)
+        {
+            <path d="M100,52 L103,59 L110,60 L104.5,64.5 L106.5,72 L100,67.5 L93.5,72 L95.5,64.5 L90,60 L97,59 Z" fill="#ffc145" />
+        }
+
+        @* Eyes *@
+        @if (Mood is "happy" or "cheer")
+        {
+            <path d="M77,82 Q84,73 91,82" stroke="#2b1d2e" stroke-width="3.6" fill="none" stroke-linecap="round" />
+            <path d="M109,82 Q116,73 123,82" stroke="#2b1d2e" stroke-width="3.6" fill="none" stroke-linecap="round" />
+        }
+        else
+        {
+            <g class="fox-eyes">
+                <ellipse cx="84" cy="80" rx="5.4" ry="6.6" fill="#2b1d2e" />
+                <ellipse cx="116" cy="80" rx="5.4" ry="6.6" fill="#2b1d2e" />
+                <circle cx="86" cy="77.5" r="1.9" fill="#fff" />
+                <circle cx="118" cy="77.5" r="1.9" fill="#fff" />
+            </g>
+            @if (Mood == "sad")
+            {
+                <path d="M76,71 L90,67" stroke="#7a4b2a" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M124,71 L110,67" stroke="#7a4b2a" stroke-width="2.4" stroke-linecap="round" />
+            }
+        }
+
+        <ellipse cx="74" cy="96" rx="6.5" ry="3.6" fill="#ff8fa3" opacity=".5" />
+        <ellipse cx="126" cy="96" rx="6.5" ry="3.6" fill="#ff8fa3" opacity=".5" />
+        <ellipse cx="100" cy="95" rx="6.5" ry="4.6" fill="#3b2a30" />
+
+        @if (Mood == "cheer")
+        {
+            <path d="M91,101 Q100,116 109,101 Z" fill="#7a2f3f" />
+            <path d="M95,107 Q100,111 105,107" stroke="#ff8fa3" stroke-width="3" fill="none" stroke-linecap="round" />
+        }
+        else if (Mood == "sad")
+        {
+            <path d="M93,107 Q100,101 107,107" stroke="#3b2a30" stroke-width="2.4" fill="none" stroke-linecap="round" />
+        }
+        else
+        {
+            <path d="M93,101 Q100,107 107,101" stroke="#3b2a30" stroke-width="2.4" fill="none" stroke-linecap="round" />
+        }
+
+        @* Hat *@
+        @switch (Hat)
+        {
+            case "explorer-hat":
+                <ellipse cx="100" cy="50" rx="42" ry="8.5" fill="#b98a4e" />
+                <path d="M74,50 Q76,24 100,22 Q124,24 126,50 Z" fill="#d6ad72" />
+                <rect x="75" y="41" width="50" height="7" rx="2" fill="#6f4423" />
+                break;
+            case "wizard-hat":
+                <path d="M72,50 L108,-6 Q112,-8 112,-2 L128,50 Z" fill="#6d4aff" />
+                <ellipse cx="100" cy="50" rx="40" ry="8" fill="#5233d6" />
+                <path d="M96,30 l2,5 5,1 -4,3 1,5 -4,-3 -4,3 1,-5 -4,-3 5,-1 Z" fill="#ffd34d" />
+                <circle cx="112" cy="16" r="2.4" fill="#ffd34d" /><circle cx="86" cy="42" r="1.8" fill="#ffd34d" />
+                break;
+            case "crown":
+                <path d="M72,52 L74,26 L88,40 L100,20 L112,40 L126,26 L128,52 Z" fill="#ffc145" stroke="#e09a12" stroke-width="2" stroke-linejoin="round" />
+                <circle cx="100" cy="42" r="4" fill="#ff5c8a" /><circle cx="84" cy="46" r="3" fill="#38bdf8" /><circle cx="116" cy="46" r="3" fill="#2dd4bf" />
+                break;
+        }
+    </g>
+
+    @* Effects in front *@
+    @if (Effect == "sparkles" || Stage == CompanionStage.LegendaryGuardian)
+    {
+        <g class="fox-sparkles">
+            <path d="M30,60 l3,8 8,3 -8,3 -3,8 -3,-8 -8,-3 8,-3 Z" fill="#ffd34d" />
+            <path d="M168,44 l2,6 6,2 -6,2 -2,6 -2,-6 -6,-2 6,-2 Z" fill="#2dd4bf" />
+            <path d="M176,150 l2,5 5,2 -5,2 -2,5 -2,-5 -5,-2 5,-2 Z" fill="#a78bfa" />
+            <path d="M22,138 l2,5 5,2 -5,2 -2,5 -2,-5 -5,-2 5,-2 Z" fill="#ff8fa3" />
+        </g>
+    }
+</svg>
+
+@code {
+    [Parameter] public CompanionStage Stage { get; set; } = CompanionStage.LittleExplorer;
+    [Parameter] public string? Hat { get; set; }
+    [Parameter] public string? Scarf { get; set; }
+    [Parameter] public string? Effect { get; set; }
+    [Parameter] public string? Fur { get; set; }
+    /// <summary>neutral, happy, cheer or sad.</summary>
+    [Parameter] public string Mood { get; set; } = "neutral";
+    [Parameter] public string Size { get; set; } = "160";
+    [Parameter] public bool Animated { get; set; } = true;
+    [Parameter] public string? Name { get; set; }
+
+    private readonly string _id = Guid.NewGuid().ToString("N")[..8];
+
+    private string Label => $"{(string.IsNullOrWhiteSpace(Name) ? "Your fox" : Name)}, {CompanionRules.Info(Stage).Name}";
+
+    private Palette C => Fur switch
+    {
+        "arctic-fur" => new("#eef7ff", "#bcd8ee", "#ffffff", "#cfe3f5", "#ffffff"),
+        "midnight-fur" => new("#4b3fa8", "#2f2775", "#cfc8ff", "#8b7fe6", "#e5e0ff"),
+        _ => new("#ff8a3d", "#e3661f", "#fff3e3", "#ffd0ad", "#fffaf3")
+    };
+
+    // The cub has a bigger head and a smaller body; the adventurer and the guardian stand taller.
+    private string HeadTransform => Stage == CompanionStage.LittleExplorer ? "translate(100 120) scale(1.14) translate(-100 -112)" : "translate(0 -4)";
+    private string BodyTransform => Stage == CompanionStage.LittleExplorer ? "translate(100 178) scale(.84) translate(-100 -178)" : "translate(0 0)";
+    private string TailTransform => Stage == CompanionStage.LittleExplorer ? "translate(126 168) scale(.8) translate(-126 -168)" : "translate(0 0)";
+
+    private string ScarfColor => Scarf switch { "star-scarf" => "#3b6fe0", "dragon-scarf" => "#2fbf8b", _ => "#f0475c" };
+    private string ScarfShade => Scarf switch { "star-scarf" => "#2c55b8", "dragon-scarf" => "#22996f", _ => "#c9334a" };
+
+    private sealed record Palette(string Fur, string Dark, string Cream, string EarInner, string Tip);
+}

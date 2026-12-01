@@ -13,6 +13,52 @@ public sealed class GameSettings
 
     /// <summary>An unfinished session younger than this is resumed instead of starting a new one.</summary>
     public int ResumeWindowHours { get; set; } = 24;
+
+    /// <summary>Fox hints (one wrong option removed) available per mission, after a first mistake.</summary>
+    public int HintsPerMission { get; set; } = 2;
+}
+
+/// <summary>
+/// Skill mastery, adventure rewards and fox evolution, bound from the "Progression" section of
+/// appsettings.json. Every threshold of the progression system lives here.
+/// </summary>
+public sealed class ProgressionSettings
+{
+    public const string SectionName = "Progression";
+
+    /// <summary>Only the most recent attempts of a skill count towards its mastery.</summary>
+    public int MasteryWindow { get; set; } = 20;
+
+    /// <summary>Weight of each older attempt relative to the next newer one (1 = all attempts weigh the same).</summary>
+    public double MasteryRecencyDecay { get; set; } = 0.9;
+
+    /// <summary>Different questions a student must have answered before a skill can be fully mastered.</summary>
+    public int MasteryMinimumQuestions { get; set; } = 8;
+
+    /// <summary>Mastery (%) from which a skill is "Practicing" rather than "Learning".</summary>
+    public int PracticingPercent { get; set; } = 50;
+
+    public int SkillMasteredXp { get; set; } = 30;
+
+    public int ZoneCompletedXp { get; set; } = 25;
+
+    public int ZoneMasteredXp { get; set; } = 50;
+
+    public StageRequirement BraveAdventurer { get; set; } = new() { MinXp = 250, MinMissions = 5, MinSkillsMastered = 2, MinBossesDefeated = 0 };
+
+    public StageRequirement LegendaryGuardian { get; set; } = new() { MinXp = 1200, MinMissions = 20, MinSkillsMastered = 8, MinBossesDefeated = 2 };
+}
+
+/// <summary>Every value must be reached for the fox to evolve to the stage.</summary>
+public sealed class StageRequirement
+{
+    public int MinXp { get; set; }
+
+    public int MinMissions { get; set; }
+
+    public int MinSkillsMastered { get; set; }
+
+    public int MinBossesDefeated { get; set; }
 }
 
 /// <summary>

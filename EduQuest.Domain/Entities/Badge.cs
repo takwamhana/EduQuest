@@ -10,7 +10,10 @@ public enum BadgeCriteria
     QuestionsMastered = 5,
     RevisionsCompleted = 6,
     StreakDays = 7,
-    CorrectAnswers = 8
+    CorrectAnswers = 8,
+    BossesDefeated = 9,
+    SkillsMastered = 10,
+    ZonesCompleted = 11
 }
 
 public class Badge

@@ -28,6 +28,7 @@ public class GameRepository : IGameRepository
         return _context.GameSessions
             .AsNoTracking()
             .Where(session => session.PlayerId == playerId
+                              && session.Mode == GameMode.Mission
                               && session.CategoryId == categoryId
                               && session.LevelId == levelId
                               && session.TopicId == topicId
@@ -96,6 +97,40 @@ public class GameRepository : IGameRepository
         return ids.ToHashSet();
     }
 
+    public async Task<IReadOnlySet<int>> GetRecentlySeenQuestionIdsAsync(string playerId, int maxSessions)
+    {
+        if (maxSessions <= 0)
+        {
+            return new HashSet<int>();
+        }
+
+        var sessionIds = await _context.GameSessions
+            .AsNoTracking()
+            .Where(session => session.PlayerId == playerId)
+            .OrderByDescending(session => session.StartedAt)
+            .Take(maxSessions)
+            .Select(session => session.Id)
+            .ToListAsync();
+
+        var ids = await _context.SessionQuestions
+            .AsNoTracking()
+            .Where(selection => sessionIds.Contains(selection.GameSessionId))
+            .Select(selection => selection.QuestionId)
+            .Distinct()
+            .ToListAsync();
+
+        return ids.ToHashSet();
+    }
+
+    public async Task<bool> TrySetHintAsync(int sessionQuestionId, int removedOptionId)
+    {
+        // Single conditional UPDATE: two concurrent hint requests cannot both succeed.
+        var updated = await _context.SessionQuestions
+            .Where(selection => selection.Id == sessionQuestionId && selection.HintRemovedOptionId == null)
+            .ExecuteUpdateAsync(setters => setters.SetProperty(selection => selection.HintRemovedOptionId, removedOptionId));
+        return updated == 1;
+    }
+
     public async Task<bool> TryAddAnswerAsync(SessionAnswer answer)
     {
         var alreadyAnswered = await _context.SessionAnswers
@@ -134,6 +169,7 @@ public class GameRepository : IGameRepository
         var previous = await _context.GameSessions
             .AsNoTracking()
             .Where(session => session.PlayerId == playerId
+                              && session.Mode == GameMode.Mission
                               && session.CategoryId == categoryId
                               && session.LevelId == levelId
                               && session.Id != excludeSessionId
@@ -145,6 +181,14 @@ public class GameRepository : IGameRepository
         return previous.Count == 0
             ? null
             : previous.Max(session => (int)Math.Round(session.CorrectAnswers * 100.0 / session.TotalQuestions));
+    }
+
+    public async Task<IReadOnlyDictionary<int, int>> GetBossBattleIdsAsync(IReadOnlyCollection<int> sessionIds)
+    {
+        var ids = sessionIds.ToArray();
+        return await _context.BossBattles.AsNoTracking()
+            .Where(battle => ids.Contains(battle.GameSessionId))
+            .ToDictionaryAsync(battle => battle.GameSessionId, battle => battle.Id);
     }
 
     public async Task<IReadOnlyList<GameSession>> GetHistoryAsync(string playerId, int take)

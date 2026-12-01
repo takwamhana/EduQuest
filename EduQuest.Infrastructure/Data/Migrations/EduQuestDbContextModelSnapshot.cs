@@ -177,6 +177,130 @@ namespace EduQuest.Infrastructure.Data.Migrations
                     b.ToTable("Badges");
                 });
 
+            modelBuilder.Entity("EduQuest.Domain.Entities.Boss", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("int");
+
+                    b.Property<int>("HitsToDefeat")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Illustration")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<int>("MaxHealth")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<int>("PlayerHearts")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RequiredMasteryPercent")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RequiredPlayerLevel")
+                        .HasColumnType("int");
+
+                    b.Property<int>("XpReward")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoryId");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Bosses");
+                });
+
+            modelBuilder.Entity("EduQuest.Domain.Entities.BossBattle", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BossHealth")
+                        .HasColumnType("int");
+
+                    b.Property<int>("BossId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("CompletedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("GameSessionId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("HeartsLeft")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Outcome")
+                        .HasColumnType("int");
+
+                    b.Property<string>("PlayerId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("varchar(450)");
+
+                    b.Property<int>("Stars")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("StartedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BossId");
+
+                    b.HasIndex("GameSessionId")
+                        .IsUnique();
+
+                    b.HasIndex("PlayerId", "BossId", "Outcome");
+
+                    b.ToTable("BossBattles");
+                });
+
+            modelBuilder.Entity("EduQuest.Domain.Entities.BossSkill", b =>
+                {
+                    b.Property<int>("BossId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SkillId")
+                        .HasColumnType("int");
+
+                    b.HasKey("BossId", "SkillId");
+
+                    b.HasIndex("SkillId");
+
+                    b.ToTable("BossSkills");
+                });
+
             modelBuilder.Entity("EduQuest.Domain.Entities.Category", b =>
                 {
                     b.Property<int>("Id")
@@ -185,10 +309,18 @@ namespace EduQuest.Infrastructure.Data.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasMaxLength(9)
+                        .HasColumnType("varchar(9)");
+
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("varchar(500)");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("int");
 
                     b.Property<string>("Icon")
                         .IsRequired()
@@ -206,12 +338,78 @@ namespace EduQuest.Infrastructure.Data.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("varchar(100)");
 
+                    b.Property<string>("Theme")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<string>("WorldName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("Name")
                         .IsUnique();
 
                     b.ToTable("Categories");
+                });
+
+            modelBuilder.Entity("EduQuest.Domain.Entities.CompanionAccessory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Art")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<int?>("BossId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("varchar(300)");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<int>("Slot")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Threshold")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UnlockCriteria")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BossId");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("CompanionAccessories");
                 });
 
             modelBuilder.Entity("EduQuest.Domain.Entities.GameSession", b =>
@@ -232,6 +430,9 @@ namespace EduQuest.Infrastructure.Data.Migrations
                         .HasColumnType("int");
 
                     b.Property<int>("LevelId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Mode")
                         .HasColumnType("int");
 
                     b.Property<string>("PlayerId")
@@ -293,6 +494,61 @@ namespace EduQuest.Infrastructure.Data.Migrations
                     b.ToTable("Levels");
                 });
 
+            modelBuilder.Entity("EduQuest.Domain.Entities.PlayerCompanion", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int?>("EffectId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("EvolvedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int?>("FurId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("HatId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<string>("PlayerId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("varchar(450)");
+
+                    b.Property<int?>("ScarfId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Stage")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EffectId");
+
+                    b.HasIndex("FurId");
+
+                    b.HasIndex("HatId");
+
+                    b.HasIndex("PlayerId")
+                        .IsUnique();
+
+                    b.HasIndex("ScarfId");
+
+                    b.ToTable("PlayerCompanions");
+                });
+
             modelBuilder.Entity("EduQuest.Domain.Entities.PlayerProgress", b =>
                 {
                     b.Property<int>("Id")
@@ -327,6 +583,43 @@ namespace EduQuest.Infrastructure.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("PlayerProgresses");
+                });
+
+            modelBuilder.Entity("EduQuest.Domain.Entities.PlayerReward", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("int");
+
+                    b.Property<string>("PlayerId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("varchar(450)");
+
+                    b.Property<int>("ReferenceId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PlayerId", "CreatedAt");
+
+                    b.HasIndex("PlayerId", "Kind", "ReferenceId")
+                        .IsUnique();
+
+                    b.ToTable("PlayerRewards");
                 });
 
             modelBuilder.Entity("EduQuest.Domain.Entities.Question", b =>
@@ -541,6 +834,9 @@ namespace EduQuest.Infrastructure.Data.Migrations
                     b.Property<int>("GameSessionId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("HintRemovedOptionId")
+                        .HasColumnType("int");
+
                     b.Property<string>("OptionOrder")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -565,6 +861,64 @@ namespace EduQuest.Infrastructure.Data.Migrations
                     b.ToTable("SessionQuestions");
                 });
 
+            modelBuilder.Entity("EduQuest.Domain.Entities.Skill", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<int>("LevelId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MasteryThreshold")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<int>("TopicId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LevelId");
+
+                    b.HasIndex("TopicId", "LevelId")
+                        .IsUnique();
+
+                    b.ToTable("Skills");
+                });
+
+            modelBuilder.Entity("EduQuest.Domain.Entities.SkillPrerequisite", b =>
+                {
+                    b.Property<int>("SkillId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PrerequisiteSkillId")
+                        .HasColumnType("int");
+
+                    b.HasKey("SkillId", "PrerequisiteSkillId");
+
+                    b.HasIndex("PrerequisiteSkillId");
+
+                    b.ToTable("SkillPrerequisites");
+                });
+
             modelBuilder.Entity("EduQuest.Domain.Entities.Topic", b =>
                 {
                     b.Property<int>("Id")
@@ -581,10 +935,26 @@ namespace EduQuest.Infrastructure.Data.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("varchar(500)");
 
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("int");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<string>("Landmark")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
                     b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<int>("RequiredPlayerLevel")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ZoneName")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("varchar(100)");
@@ -818,6 +1188,65 @@ namespace EduQuest.Infrastructure.Data.Migrations
                     b.Navigation("Category");
                 });
 
+            modelBuilder.Entity("EduQuest.Domain.Entities.Boss", b =>
+                {
+                    b.HasOne("EduQuest.Domain.Entities.Category", "Category")
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("EduQuest.Domain.Entities.BossBattle", b =>
+                {
+                    b.HasOne("EduQuest.Domain.Entities.Boss", "Boss")
+                        .WithMany()
+                        .HasForeignKey("BossId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EduQuest.Domain.Entities.GameSession", "GameSession")
+                        .WithOne()
+                        .HasForeignKey("EduQuest.Domain.Entities.BossBattle", "GameSessionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Boss");
+
+                    b.Navigation("GameSession");
+                });
+
+            modelBuilder.Entity("EduQuest.Domain.Entities.BossSkill", b =>
+                {
+                    b.HasOne("EduQuest.Domain.Entities.Boss", "Boss")
+                        .WithMany("Skills")
+                        .HasForeignKey("BossId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EduQuest.Domain.Entities.Skill", "Skill")
+                        .WithMany()
+                        .HasForeignKey("SkillId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Boss");
+
+                    b.Navigation("Skill");
+                });
+
+            modelBuilder.Entity("EduQuest.Domain.Entities.CompanionAccessory", b =>
+                {
+                    b.HasOne("EduQuest.Domain.Entities.Boss", "Boss")
+                        .WithMany()
+                        .HasForeignKey("BossId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Boss");
+                });
+
             modelBuilder.Entity("EduQuest.Domain.Entities.GameSession", b =>
                 {
                     b.HasOne("EduQuest.Domain.Entities.Category", "Category")
@@ -842,6 +1271,37 @@ namespace EduQuest.Infrastructure.Data.Migrations
                     b.Navigation("Level");
 
                     b.Navigation("Topic");
+                });
+
+            modelBuilder.Entity("EduQuest.Domain.Entities.PlayerCompanion", b =>
+                {
+                    b.HasOne("EduQuest.Domain.Entities.CompanionAccessory", "Effect")
+                        .WithMany()
+                        .HasForeignKey("EffectId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("EduQuest.Domain.Entities.CompanionAccessory", "Fur")
+                        .WithMany()
+                        .HasForeignKey("FurId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("EduQuest.Domain.Entities.CompanionAccessory", "Hat")
+                        .WithMany()
+                        .HasForeignKey("HatId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("EduQuest.Domain.Entities.CompanionAccessory", "Scarf")
+                        .WithMany()
+                        .HasForeignKey("ScarfId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Effect");
+
+                    b.Navigation("Fur");
+
+                    b.Navigation("Hat");
+
+                    b.Navigation("Scarf");
                 });
 
             modelBuilder.Entity("EduQuest.Domain.Entities.Question", b =>
@@ -938,6 +1398,44 @@ namespace EduQuest.Infrastructure.Data.Migrations
                     b.Navigation("Question");
                 });
 
+            modelBuilder.Entity("EduQuest.Domain.Entities.Skill", b =>
+                {
+                    b.HasOne("EduQuest.Domain.Entities.Level", "Level")
+                        .WithMany()
+                        .HasForeignKey("LevelId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EduQuest.Domain.Entities.Topic", "Topic")
+                        .WithMany("Skills")
+                        .HasForeignKey("TopicId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Level");
+
+                    b.Navigation("Topic");
+                });
+
+            modelBuilder.Entity("EduQuest.Domain.Entities.SkillPrerequisite", b =>
+                {
+                    b.HasOne("EduQuest.Domain.Entities.Skill", "PrerequisiteSkill")
+                        .WithMany("RequiredBy")
+                        .HasForeignKey("PrerequisiteSkillId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EduQuest.Domain.Entities.Skill", "Skill")
+                        .WithMany("Prerequisites")
+                        .HasForeignKey("SkillId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("PrerequisiteSkill");
+
+                    b.Navigation("Skill");
+                });
+
             modelBuilder.Entity("EduQuest.Domain.Entities.Topic", b =>
                 {
                     b.HasOne("EduQuest.Domain.Entities.Category", "Category")
@@ -1021,6 +1519,11 @@ namespace EduQuest.Infrastructure.Data.Migrations
                     b.Navigation("UserBadges");
                 });
 
+            modelBuilder.Entity("EduQuest.Domain.Entities.Boss", b =>
+                {
+                    b.Navigation("Skills");
+                });
+
             modelBuilder.Entity("EduQuest.Domain.Entities.Category", b =>
                 {
                     b.Navigation("Questions");
@@ -1047,9 +1550,18 @@ namespace EduQuest.Infrastructure.Data.Migrations
                     b.Navigation("SessionAnswers");
                 });
 
+            modelBuilder.Entity("EduQuest.Domain.Entities.Skill", b =>
+                {
+                    b.Navigation("Prerequisites");
+
+                    b.Navigation("RequiredBy");
+                });
+
             modelBuilder.Entity("EduQuest.Domain.Entities.Topic", b =>
                 {
                     b.Navigation("Questions");
+
+                    b.Navigation("Skills");
                 });
 #pragma warning restore 612, 618
         }

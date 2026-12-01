@@ -6,7 +6,7 @@
 <PageTitle>Categories — EduQuest admin</PageTitle>
 
 <div class="page-header">
-    <div><span class="eyebrow">Content</span><h1>Categories 📚</h1><p>Subjects shown to students. Inactive categories are hidden from students but keep their history.</p></div>
+    <div><span class="eyebrow">Content</span><h1>Worlds &amp; categories 🗺️</h1><p>Each category is a world of the adventure map. Inactive worlds are hidden from students but keep their history.</p></div>
     <button type="button" class="btn-eq" @onclick="New">＋ New category</button>
 </div>
 
@@ -32,6 +32,30 @@
                     <InputText id="cat-icon" @bind-Value="Form.Icon" maxlength="16" />
                 </div>
             </div>
+            <div class="row-3">
+                <div class="eq-field">
+                    <label for="cat-world">World name on the map</label>
+                    <InputText id="cat-world" @bind-Value="Form.WorldName" maxlength="100" placeholder="e.g. Math Kingdom" />
+                </div>
+                <div class="eq-field">
+                    <label for="cat-theme">Scenery</label>
+                    <InputSelect id="cat-theme" @bind-Value="Form.Theme">
+                        @foreach (var theme in AdventureArt.WorldThemes)
+                        {
+                            <option value="@theme">@theme</option>
+                        }
+                    </InputSelect>
+                </div>
+                <div class="eq-field">
+                    <label for="cat-color">Colour</label>
+                    <div style="display:flex;gap:.5rem;align-items:center">
+                        <input id="cat-color" type="color" @bind="Form.Color" style="width:52px;height:40px;padding:2px" />
+                        <InputNumber @bind-Value="Form.DisplayOrder" aria-label="Order on the realm map" style="width:90px" />
+                    </div>
+                    <span class="hint">Colour · order on the realm map</span>
+                </div>
+            </div>
+            <div style="display:flex;justify-content:center;max-width:240px"><WorldIsland Theme="@Form.Theme" Color="@Form.Color" /></div>
             <div class="eq-field">
                 <label for="cat-desc">Description</label>
                 <InputTextArea id="cat-desc" @bind-Value="Form.Description" maxlength="500" />
@@ -55,12 +79,12 @@ else
     <div class="eq-card flush">
         <div class="table-wrap">
             <table class="eq-table">
-                <thead><tr><th>Category</th><th>Topics</th><th>Questions</th><th>Status</th><th class="text-right">Actions</th></tr></thead>
+                <thead><tr><th>World</th><th>Zones</th><th>Questions</th><th>Status</th><th class="text-right">Actions</th></tr></thead>
                 <tbody>
                     @foreach (var item in Items)
                     {
                         <tr>
-                            <td><strong>@item.Icon @item.Name</strong><div class="small muted">@item.Description</div></td>
+                            <td><div style="display:flex;gap:.6rem;align-items:center"><span style="width:14px;height:14px;border-radius:50%;background:@item.Color;flex:none"></span><div><strong>@(string.IsNullOrWhiteSpace(item.WorldName) ? item.Name : item.WorldName)</strong> <small class="muted">@item.Icon @item.Name · @item.Theme</small><div class="small muted">@item.Description</div></div></div></td>
                             <td><a href="/admin/topics?category=@item.Id">@item.TopicCount</a></td>
                             <td><a href="/admin/questions?category=@item.Id">@item.QuestionCount</a></td>
                             <td><span class="chip @(item.IsActive ? "success" : "neutral")">@(item.IsActive ? "Active" : "Hidden")</span></td>
@@ -118,7 +142,8 @@ else
 
     private void Edit(CategoryListItem item) => Form = new CategoryForm
     {
-        Id = item.Id, Name = item.Name, Description = item.Description, Icon = item.Icon, IsActive = item.IsActive
+        Id = item.Id, Name = item.Name, Description = item.Description, Icon = item.Icon, IsActive = item.IsActive,
+        WorldName = item.WorldName, Theme = item.Theme, Color = item.Color, DisplayOrder = item.DisplayOrder
     };
 
     private async Task SaveAsync()
@@ -127,7 +152,8 @@ else
         Busy = true;
         try
         {
-            var category = new Category { Id = Form.Id, Name = Form.Name, Description = Form.Description ?? "", Icon = Form.Icon ?? "", IsActive = Form.IsActive };
+            var category = new Category { Id = Form.Id, Name = Form.Name, Description = Form.Description ?? "", Icon = Form.Icon ?? "", IsActive = Form.IsActive,
+                WorldName = Form.WorldName ?? "", Theme = Form.Theme, Color = Form.Color, DisplayOrder = Form.DisplayOrder };
             if (Form.Id == 0)
             {
                 await CategoryService.AddCategoryAsync(category);
@@ -192,5 +218,10 @@ else
         public string? Description { get; set; }
         public string? Icon { get; set; } = "🎮";
         public bool IsActive { get; set; } = true;
+        [System.ComponentModel.DataAnnotations.StringLength(100)]
+        public string? WorldName { get; set; }
+        public string Theme { get; set; } = AdventureArt.DefaultTheme;
+        public string Color { get; set; } = "#7c5cff";
+        public int DisplayOrder { get; set; }
     }
 }

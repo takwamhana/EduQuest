@@ -28,7 +28,17 @@ public sealed class RewardSummary
     public List<string> Reasons { get; } = new();
     public List<BadgeView> NewBadges { get; } = new();
     public List<DailyQuestView> CompletedQuests { get; } = new();
+    public List<string> MasteredSkills { get; } = new();
+    public List<string> UnlockedZones { get; } = new();
+    public List<string> CompletedZones { get; } = new();
+    public List<AccessoryView> NewAccessories { get; } = new();
+    public string? DefeatedBoss { get; set; }
+    /// <summary>Set when the fox evolved during this activity.</summary>
+    public Domain.Entities.CompanionStage? EvolvedTo { get; set; }
     public bool LeveledUp => LevelAfter > LevelBefore;
+    public bool HasAdventureNews =>
+        MasteredSkills.Count > 0 || UnlockedZones.Count > 0 || CompletedZones.Count > 0
+        || NewAccessories.Count > 0 || EvolvedTo is not null || DefeatedBoss is not null;
 }
 
 public sealed class PlayerProgressView

@@ -39,6 +39,7 @@ public static class EduQuestSeeder
         await DeactivateLegacyQuestionsAsync(context, logger);
         await ImportQuestionBankAsync(context, logger);
         await EnsureBadgesAsync(context);
+        await AdventureSeeder.SeedAsync(context, logger);
     }
 
     private static async Task EnsureLevelsAsync(EduQuestDbContext context)
@@ -166,7 +167,12 @@ public static class EduQuestSeeder
             new Badge { Code = "MEMORY_CHAMPION", Name = "Memory Champion", Icon = "🧠", Description = "Answer 50 Memory questions correctly.", Criteria = BadgeCriteria.CategoryCorrectAnswers, Threshold = 50, CategoryId = Category("Memory"), XpReward = 40 },
             new Badge { Code = "REVISION_CHAMPION", Name = "Revision Champion", Icon = "🔁", Description = "Master 10 questions in the Revision Room.", Criteria = BadgeCriteria.QuestionsMastered, Threshold = 10, XpReward = 40 },
             new Badge { Code = "STREAK_7", Name = "Seven-Day Streak", Icon = "🔥", Description = "Learn on 7 days in a row.", Criteria = BadgeCriteria.StreakDays, Threshold = 7, XpReward = 50 },
-            new Badge { Code = "CENTURY", Name = "Century", Icon = "🎯", Description = "Answer 100 questions correctly.", Criteria = BadgeCriteria.CorrectAnswers, Threshold = 100, XpReward = 30 }
+            new Badge { Code = "CENTURY", Name = "Century", Icon = "🎯", Description = "Answer 100 questions correctly.", Criteria = BadgeCriteria.CorrectAnswers, Threshold = 100, XpReward = 30 },
+            new Badge { Code = "BOSS_SLAYER", Name = "Boss Slayer", Icon = "⚔️", Description = "Defeat your first boss.", Criteria = BadgeCriteria.BossesDefeated, Threshold = 1, XpReward = 30 },
+            new Badge { Code = "REALM_HERO", Name = "Hero of the Realm", Icon = "👑", Description = "Defeat 5 different bosses.", Criteria = BadgeCriteria.BossesDefeated, Threshold = 5, XpReward = 100 },
+            new Badge { Code = "SKILL_SPROUT", Name = "Skill Sprout", Icon = "🌱", Description = "Master your first skill.", Criteria = BadgeCriteria.SkillsMastered, Threshold = 1, XpReward = 15 },
+            new Badge { Code = "SKILL_TREE", Name = "Mighty Oak", Icon = "🌳", Description = "Master 10 skills.", Criteria = BadgeCriteria.SkillsMastered, Threshold = 10, XpReward = 60 },
+            new Badge { Code = "ZONE_EXPLORER", Name = "Zone Explorer", Icon = "🗺️", Description = "Complete every skill of a zone.", Criteria = BadgeCriteria.ZonesCompleted, Threshold = 1, XpReward = 25 }
         };
 
         var missing = definitions

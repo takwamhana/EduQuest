@@ -1,0 +1,298 @@
+@page "/student/worlds/{CategoryId:int}"
+@page "/category/{CategoryId:int}"
+@layout Layout.StudentLayout
+@attribute [Authorize(Roles = Roles.Student)]
+@inject ICurrentUserService CurrentUser
+@inject IProgressionService Progression
+@inject ILevelService LevelService
+@inject ICompanionService CompanionService
+
+<PageTitle>@(WorldView?.WorldName ?? "World") — EduQuest</PageTitle>
+
+<a class="back-link" href="/student/worlds">← World map</a>
+
+@if (Loading)
+{
+    <div class="eq-loading">Travelling to this world…</div>
+}
+else if (WorldView is null)
+{
+    <div class="eq-empty"><span class="emoji">🧭</span><h3>World not found</h3>This world doesn't exist or is not open yet. <a href="/student/worlds">Back to the map</a></div>
+}
+else
+{
+    var world = WorldView;
+    <div class="page-enter" style="--world:@world.Color">
+        <section class="world-hero">
+            <div>
+                <span class="eyebrow">@world.Name</span>
+                <h1>@world.WorldName</h1>
+                <p style="margin:0;max-width:560px">@world.Description</p>
+                <div class="stats">
+                    <span>⭐ @world.Stars / @world.MaxStars stars</span>
+                    <span>🗝️ @world.ZonesUnlocked / @world.Zones.Count zones open</span>
+                    <span>🌳 @world.SkillsMastered / @world.SkillCount skills mastered</span>
+                </div>
+            </div>
+            <WorldIsland Theme="@world.Theme" Color="@world.Color" />
+        </section>
+
+        <div class="world-layout">
+            <section class="world-main" aria-label="Zones of @world.WorldName">
+                <div class="world-map scene-@world.Theme" style="height:@(MapHeight)px">
+                    <svg class="path-layer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="@ZonePath" vector-effect="non-scaling-stroke" />
+                    </svg>
+                    @for (var i = 0; i < world.Zones.Count; i++)
+                    {
+                        var zone = world.Zones[i];
+                        var (x, y) = Position(i);
+                        <button type="button" class="zone-node @(zone.Unlocked ? "" : "locked") @(zone.TopicId == SelectedZoneId ? "selected" : "")"
+                                style="left:@Css(x)%;top:@Css(y)%" aria-pressed="@(zone.TopicId == SelectedZoneId ? "true" : "false")"
+                                aria-label="@zone.ZoneName, @ZoneRules.Label(zone.Status)" @onclick="() => SelectedZoneId = zone.TopicId">
+                            <span class="landmark-wrap">
+                                <Landmark Kind="@zone.Landmark" Accent="@world.Color" Theme="@world.Theme" Size="104" />
+                                @if (!zone.Unlocked)
+                                {
+                                    <span class="lock" aria-hidden="true">🔒</span>
+                                }
+                                else if (zone.Status == ZoneStatus.Mastered)
+                                {
+                                    <span class="flag" aria-hidden="true">👑</span>
+                                }
+                                else if (zone.Status == ZoneStatus.Completed)
+                                {
+                                    <span class="flag" aria-hidden="true">🏁</span>
+                                }
+                            </span>
+                            <span>
+                                <span class="zone-name">@zone.ZoneName</span>
+                                <span class="zone-meta">
+                                    @if (zone.MaxStars > 0)
+                                    {
+                                        <Stars Count="zone.Stars" Max="zone.MaxStars" Small="true" />
+                                    }
+                                    <span class="status-chip @zone.Status.ToString().ToLowerInvariant()">@ZoneRules.Label(zone.Status)</span>
+                                </span>
+                            </span>
+                        </button>
+                    }
+                </div>
+
+                <section class="section eq-card">
+                    <div class="eq-card-header">
+                        <div><span class="eyebrow">Mixed mission</span><h2>Quick play</h2></div>
+                    </div>
+                    <p class="muted small" style="margin-top:-.25rem">A game mixing every zone and skill you have unlocked in @world.WorldName.</p>
+                    <div class="quick-play">
+                        @foreach (var level in Levels)
+                        {
+                            var open = world.Zones.Any(z => z.Unlocked && (z.Skills.Count == 0 || z.Skills.Any(s => s.LevelId == level.Id && s.Unlocked)));
+                            @if (open)
+                            {
+                                <a class="btn-eq secondary" href="/game/@world.CategoryId/@level.Id">🎲 @level.Name</a>
+                            }
+                            else
+                            {
+                                <span class="btn-eq secondary" aria-disabled="true" title="Unlock a @level.Name skill in this world first">🔒 @level.Name</span>
+                            }
+                        }
+                    </div>
+                </section>
+
+                @if (world.Bosses.Count > 0)
+                {
+                    <section class="section">
+                        <div class="page-header" style="margin-bottom:.75rem">
+                            <div><span class="eyebrow">Guardians of @world.WorldName</span><h2>Boss challenges</h2></div>
+                            <a class="btn-eq ghost sm" href="/student/bosses">All bosses</a>
+                        </div>
+                        <div class="boss-grid">
+                            @foreach (var boss in world.Bosses)
+                            {
+                                <BossCard Boss="boss" />
+                            }
+                        </div>
+                    </section>
+                }
+            </section>
+
+            <aside class="zone-panel">
+                @if (Selected is { } sel)
+                {
+                    <section class="eq-card" aria-live="polite">
+                        <div class="head">
+                            <Landmark Kind="@sel.Landmark" Accent="@world.Color" Theme="@world.Theme" Size="80" />
+                            <div>
+                                <span class="eyebrow">@sel.TopicName</span>
+                                <h2 style="margin:0">@sel.ZoneName</h2>
+                                <span class="status-chip @sel.Status.ToString().ToLowerInvariant()">@ZoneRules.Label(sel.Status)</span>
+                            </div>
+                        </div>
+                        <p class="muted" style="margin:.75rem 0">@sel.Description</p>
+
+                        @if (sel.Skills.Count > 0)
+                        {
+                            <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem">
+                                <strong class="small">Zone mastery</strong>
+                                <Stars Count="sel.Stars" Max="sel.MaxStars" />
+                            </div>
+                            <ProgressBar Value="sel.MasteryPercent" Max="100" Label="Zone mastery" />
+                        }
+
+                        @if (!sel.Unlocked)
+                        {
+                            <div class="lock-note" style="margin-top:.9rem">
+                                <span aria-hidden="true">🔒</span>
+                                <div>
+                                    <strong>How to unlock this zone</strong>
+                                    <ul>
+                                        @foreach (var condition in sel.UnlockConditions)
+                                        {
+                                            <li>@condition</li>
+                                        }
+                                    </ul>
+                                </div>
+                            </div>
+                        }
+
+                        <h3 style="margin:1.1rem 0 0">Missions</h3>
+                        <div class="mission-list">
+                            @if (sel.Skills.Count == 0)
+                            {
+                                @foreach (var level in Levels)
+                                {
+                                    <div class="mission @(sel.Unlocked ? "" : "locked")">
+                                        <span aria-hidden="true">🎯</span>
+                                        <div><h4>@sel.TopicName · @level.Name</h4><small>Practice mission</small></div>
+                                        <div class="actions">
+                                            @if (sel.Unlocked)
+                                            {
+                                                <a class="btn-eq sm" href="/game/@world.CategoryId/@level.Id?topic=@sel.TopicId">Play</a>
+                                            }
+                                        </div>
+                                    </div>
+                                }
+                            }
+                            @foreach (var skill in sel.Skills)
+                            {
+                                <div class="mission @(skill.Unlocked ? "" : "locked")">
+                                    <MasteryRing Percent="skill.MasteryPercent" Color="@world.Color" Size="46" />
+                                    <div>
+                                        <h4>@skill.Name</h4>
+                                        <small>@skill.LevelName · @SkillMasteryRules.Label(skill.Status)</small>
+                                        @if (!skill.Unlocked && skill.MissingPrerequisites.Count > 0)
+                                        {
+                                            <small>🔒 Master @string.Join(", ", skill.MissingPrerequisites) first</small>
+                                        }
+                                    </div>
+                                    <div class="actions">
+                                        <Stars Count="skill.Stars" Small="true" />
+                                        @if (skill.Unlocked && skill.QuestionsAvailable > 0)
+                                        {
+                                            <a class="btn-eq sm" href="@skill.MissionUrl">@(skill.Mastery.Attempts == 0 ? "Start" : "Play")</a>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                        <div style="margin-top:1rem">
+                            <FoxSays Companion="Companion" Mood="@(sel.Unlocked ? "happy" : "neutral")" Size="70" Message="@FoxLine(sel)" />
+                        </div>
+                        <a class="btn-eq ghost sm" href="/student/skills?world=@world.CategoryId">🌳 See this world's skill tree</a>
+                    </section>
+                }
+            </aside>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public int CategoryId { get; set; }
+    [SupplyParameterFromQuery(Name = "zone")] public int? ZoneQuery { get; set; }
+
+    private WorldView? WorldView;
+    private IReadOnlyList<Level> Levels = Array.Empty<Level>();
+    private CompanionView? Companion;
+    private int? SelectedZoneId;
+    private bool Loading = true;
+
+    private ZoneView? Selected => WorldView?.Zones.FirstOrDefault(z => z.TopicId == SelectedZoneId);
+    private int Rows => Math.Max(1, (int)Math.Ceiling((WorldView?.Zones.Count ?? 0) / 3.0));
+    private int MapHeight => Rows * 200 + 40;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        Loading = true;
+        try
+        {
+            var playerId = await CurrentUser.RequireUserIdAsync();
+            WorldView = (await Progression.GetSnapshotAsync(playerId)).World(CategoryId);
+            Levels = (await LevelService.GetAllLevelsAsync()).OrderBy(level => level.LevelNumber).ToList();
+            Companion = await CompanionService.GetCompanionAsync(playerId);
+
+            if (WorldView is not null)
+            {
+                SelectedZoneId = WorldView.Zones.FirstOrDefault(z => z.TopicId == ZoneQuery)?.TopicId
+                    ?? WorldView.Zones.FirstOrDefault(z => z.Status == ZoneStatus.InProgress)?.TopicId
+                    ?? WorldView.Zones.FirstOrDefault(z => z.Status == ZoneStatus.Available)?.TopicId
+                    ?? WorldView.Zones.FirstOrDefault()?.TopicId;
+            }
+        }
+        catch (Exception)
+        {
+            WorldView = null;
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+
+    /// <summary>Zones follow a winding path: three per row, alternating direction.</summary>
+    private (double X, double Y) Position(int index)
+    {
+        var row = index / 3;
+        var col = row % 2 == 0 ? index % 3 : 2 - index % 3;
+        var x = 18 + col * 32;
+        var y = (100.0 + row * 200) / MapHeight * 100;
+        return (x, y);
+    }
+
+    private string ZonePath
+    {
+        get
+        {
+            var count = WorldView?.Zones.Count ?? 0;
+            if (count < 2) return string.Empty;
+            var points = Enumerable.Range(0, count).Select(Position).ToList();
+            var path = FormattableString.Invariant($"M{points[0].X},{points[0].Y}");
+            for (var i = 1; i < points.Count; i++)
+            {
+                var (x0, y0) = points[i - 1];
+                var (x1, y1) = points[i];
+                path += Math.Abs(y0 - y1) < 0.01
+                    ? FormattableString.Invariant($" Q{(x0 + x1) / 2},{y0 - 6} {x1},{y1}")
+                    : FormattableString.Invariant($" C{x0 + (x0 > 50 ? 12 : -12)},{y0} {x1 + (x1 > 50 ? 12 : -12)},{y1} {x1},{y1}");
+            }
+            return path;
+        }
+    }
+
+    private static string Css(double value) => value.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+
+    private string FoxLine(ZoneView zone)
+    {
+        var context = new FoxContext(string.Empty, Companion?.Name ?? "Pip", Zone: zone.ZoneName,
+            Skill: zone.Skills.Where(s => s.Unlocked && !s.Mastered).Select(s => s.Name).FirstOrDefault());
+        return zone.Status switch
+        {
+            ZoneStatus.Locked => $"{zone.ZoneName} is still sealed. {string.Join(" ", zone.UnlockConditions)} I know you can do it!",
+            ZoneStatus.Mastered => $"You mastered every skill of {zone.ZoneName}! Come back any time to keep your stars shining.",
+            ZoneStatus.Available => $"{zone.ZoneName} is waiting for us! Let's start with the first mission.",
+            _ when context.Skill is not null => FoxMessages.Say(FoxMoment.Review, context, zone.TopicId),
+            _ => $"We're doing great in {zone.ZoneName}. Keep collecting stars!"
+        };
+    }
+}

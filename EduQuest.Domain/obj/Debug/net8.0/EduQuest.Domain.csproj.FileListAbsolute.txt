@@ -10,3 +10,4 @@ C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Domain\obj\Debug\net8.0\refint\
 C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Domain\obj\Debug\net8.0\EduQuest.Domain.pdb
 C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Domain\obj\Debug\net8.0\ref\EduQuest.Domain.dll
 C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Domain\obj\Debug\net8.0\EduQuest.Domain.csproj.AssemblyReference.cache
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Domain\obj\Debug\net8.0\EduQuest.Domain.sourcelink.json

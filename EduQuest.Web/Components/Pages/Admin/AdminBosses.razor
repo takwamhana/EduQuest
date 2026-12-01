@@ -1,0 +1,313 @@
+@page "/admin/bosses"
+@layout Layout.AdminLayout
+@attribute [Authorize(Roles = Roles.Admin)]
+@inject IAdventureAdminService AdminService
+@inject ICategoryService CategoryService
+
+<PageTitle>Bosses — EduQuest admin</PageTitle>
+
+<div class="page-header">
+    <div>
+        <span class="eyebrow">Challenges</span><h1>Bosses 🐉</h1>
+        <p>A boss's questions come from its skills. Students can challenge it once every linked skill is unlocked and reaches the required mastery.</p>
+    </div>
+    <button type="button" class="btn-eq" @onclick="NewAsync">＋ New boss</button>
+</div>
+
+@if (Message is not null)
+{
+    <div class="eq-alert @(MessageIsError ? "error" : "success")" role="status">@Message</div>
+}
+
+@if (Form is not null)
+{
+    <section class="eq-card" style="margin-bottom:1rem">
+        <h2>@(Form.Id == 0 ? "New boss" : "Edit boss")</h2>
+        <EditForm Model="Form" OnValidSubmit="SaveAsync" class="eq-form" FormName="boss-form">
+            <DataAnnotationsValidator />
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:1rem;align-items:start">
+                <div class="eq-form">
+                    <div class="row-2">
+                        <div class="eq-field">
+                            <label for="boss-name">Name</label>
+                            <InputText id="boss-name" @bind-Value="Form.Name" maxlength="100" />
+                            <ValidationMessage For="() => Form.Name" />
+                        </div>
+                        <div class="eq-field">
+                            <label for="boss-art">Illustration</label>
+                            <InputSelect id="boss-art" @bind-Value="Form.Illustration">
+                                @foreach (var art in AdventureArt.BossArt)
+                                {
+                                    <option value="@art">@art</option>
+                                }
+                            </InputSelect>
+                        </div>
+                    </div>
+                    <div class="eq-field">
+                        <label for="boss-desc">Description</label>
+                        <InputTextArea id="boss-desc" @bind-Value="Form.Description" maxlength="500" />
+                        <ValidationMessage For="() => Form.Description" />
+                    </div>
+                </div>
+                <div class="boss-card" style="--world:@WorldColor"><div class="stage"><BossArt Kind="@Form.Illustration" Color="@WorldColor" Size="150" Name="@Form.Name" /></div></div>
+            </div>
+
+            <div class="row-3">
+                <div class="eq-field">
+                    <label for="boss-world">World</label>
+                    <InputSelect id="boss-world" @bind-Value="Form.CategoryId">
+                        <option value="0">Choose a world…</option>
+                        @foreach (var category in Categories)
+                        {
+                            <option value="@category.Id">@category.DisplayWorldName</option>
+                        }
+                    </InputSelect>
+                    <ValidationMessage For="() => Form.CategoryId" />
+                </div>
+                <div class="eq-field">
+                    <label for="boss-hp">Health</label>
+                    <InputNumber id="boss-hp" @bind-Value="Form.MaxHealth" />
+                    <ValidationMessage For="() => Form.MaxHealth" />
+                </div>
+                <div class="eq-field">
+                    <label for="boss-hits">Hits to defeat (no combo)</label>
+                    <InputNumber id="boss-hits" @bind-Value="Form.HitsToDefeat" />
+                    <ValidationMessage For="() => Form.HitsToDefeat" />
+                </div>
+            </div>
+            <div class="row-3">
+                <div class="eq-field">
+                    <label for="boss-hearts">Player hearts</label>
+                    <InputNumber id="boss-hearts" @bind-Value="Form.PlayerHearts" />
+                    <ValidationMessage For="() => Form.PlayerHearts" />
+                </div>
+                <div class="eq-field">
+                    <label for="boss-mastery">Required mastery per skill (%)</label>
+                    <InputNumber id="boss-mastery" @bind-Value="Form.RequiredMasteryPercent" />
+                    <ValidationMessage For="() => Form.RequiredMasteryPercent" />
+                </div>
+                <div class="eq-field">
+                    <label for="boss-level">Required player level</label>
+                    <InputNumber id="boss-level" @bind-Value="Form.RequiredPlayerLevel" />
+                    <ValidationMessage For="() => Form.RequiredPlayerLevel" />
+                </div>
+            </div>
+            <div class="row-3">
+                <div class="eq-field">
+                    <label for="boss-xp">XP for the first victory</label>
+                    <InputNumber id="boss-xp" @bind-Value="Form.XpReward" />
+                    <ValidationMessage For="() => Form.XpReward" />
+                </div>
+                <div class="eq-field">
+                    <label for="boss-order">Display order</label>
+                    <InputNumber id="boss-order" @bind-Value="Form.DisplayOrder" />
+                </div>
+                <div class="eq-field">
+                    <span class="eq-label">Battle</span>
+                    <span class="hint">@BossRules.QuestionsNeeded(Form.HitsToDefeat, Form.PlayerHearts) questions per battle · @BossRules.BaseDamage(Form.MaxHealth, Form.HitsToDefeat) damage per hit</span>
+                </div>
+            </div>
+
+            <fieldset class="eq-field" style="border:1px solid var(--eq-border);border-radius:12px;padding:.75rem">
+                <legend class="eq-label" style="padding:0 .4rem">Skills tested by the boss</legend>
+                @{ var candidates = Skills.Where(s => s.CategoryId == Form.CategoryId && s.IsActive).ToList(); }
+                @if (candidates.Count == 0)
+                {
+                    <span class="hint">Choose a world that has skills.</span>
+                }
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.3rem .9rem">
+                    @foreach (var skill in candidates)
+                    {
+                        <label class="eq-check">
+                            <input type="checkbox" checked="@Form.SkillIds.Contains(skill.Id)" @onchange="e => ToggleSkill(skill.Id, e)" />
+                            @skill.Name <small class="muted">· @skill.ZoneName L@(skill.LevelNumber) · @skill.QuestionCount q.</small>
+                        </label>
+                    }
+                </div>
+                <span class="hint">Questions available: @Skills.Where(s => Form.SkillIds.Contains(s.Id)).Sum(s => s.QuestionCount) (at least @BossRules.QuestionsNeeded(Form.HitsToDefeat, Form.PlayerHearts) needed).</span>
+            </fieldset>
+
+            <label class="eq-check"><InputCheckbox @bind-Value="Form.IsActive" /> Active (visible to students)</label>
+            <div class="btn-row">
+                <button type="submit" class="btn-eq" disabled="@Busy">Save</button>
+                <button type="button" class="btn-eq secondary" @onclick="() => Form = null">Cancel</button>
+            </div>
+        </EditForm>
+    </section>
+}
+
+@if (Loading)
+{
+    <div class="eq-loading">Loading bosses…</div>
+}
+else if (Items.Count == 0)
+{
+    <div class="eq-empty">No bosses yet.</div>
+}
+else
+{
+    <div class="eq-card flush">
+        <div class="table-wrap">
+            <table class="eq-table">
+                <thead><tr><th>Boss</th><th>Skills</th><th>Battle</th><th>Access</th><th>Battles</th><th>Status</th><th class="text-right">Actions</th></tr></thead>
+                <tbody>
+                    @foreach (var item in Items)
+                    {
+                        <tr>
+                            <td><div style="display:flex;gap:.5rem;align-items:center"><BossArt Kind="@item.Illustration" Size="44" Name="@item.Name" /><div><strong>@item.Name</strong><div class="small muted">@item.WorldName</div></div></div></td>
+                            <td class="small">@string.Join(", ", item.SkillNames)</td>
+                            <td class="small">@item.MaxHealth HP · @item.HitsToDefeat hits · @item.PlayerHearts ❤️ · +@item.XpReward XP</td>
+                            <td class="small">@item.RequiredMasteryPercent% mastery@(item.RequiredPlayerLevel > 1 ? $" · level {item.RequiredPlayerLevel}" : "")</td>
+                            <td>@item.Victories / @item.Battles won</td>
+                            <td>
+                                <span class="chip @(item.IsActive ? "success" : "neutral")">@(item.IsActive ? "Active" : "Inactive")</span>
+                                @if (item.AvailableQuestions < item.QuestionsNeeded)
+                                {
+                                    <div><span class="chip danger" title="Not enough questions to start a battle">@item.AvailableQuestions/@item.QuestionsNeeded questions</span></div>
+                                }
+                            </td>
+                            <td>
+                                <div class="actions">
+                                    <button type="button" class="btn-eq secondary sm" @onclick="() => EditAsync(item.Id)">Edit</button>
+                                    <button type="button" class="btn-eq danger soft sm" @onclick="() => PendingDelete = item">Delete</button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+<ConfirmDialog Visible="PendingDelete is not null"
+               Title="Delete this boss?"
+               Message="@($"'{PendingDelete?.Name}' will be deleted. Bosses that students already fought are deactivated instead, to keep their history.")"
+               ConfirmText="Delete"
+               Danger="true"
+               Busy="Busy"
+               OnConfirm="DeleteAsync"
+               OnCancel="() => PendingDelete = null" />
+
+@code {
+    private IReadOnlyList<Category> Categories = Array.Empty<Category>();
+    private IReadOnlyList<SkillAdminItem> Skills = Array.Empty<SkillAdminItem>();
+    private IReadOnlyList<BossAdminItem> Items = Array.Empty<BossAdminItem>();
+    private BossEditModel? Form;
+    private BossAdminItem? PendingDelete;
+    private bool Loading = true;
+    private bool Busy;
+    private string? Message;
+    private bool MessageIsError;
+
+    private string WorldColor => Categories.FirstOrDefault(c => c.Id == Form?.CategoryId)?.Color ?? "#7c5cff";
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            Categories = (await CategoryService.GetAllCategoriesAsync()).OrderBy(c => c.DisplayOrder).ThenBy(c => c.Name).ToList();
+        }
+        catch (Exception)
+        {
+            Show("The worlds could not be loaded.", true);
+        }
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        try
+        {
+            Items = await AdminService.GetBossesAsync();
+            Skills = await AdminService.GetSkillsAsync(null);
+        }
+        catch (Exception)
+        {
+            Show("The bosses could not be loaded.", true);
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+
+    private Task NewAsync()
+    {
+        Form = new BossEditModel { CategoryId = Categories.FirstOrDefault()?.Id ?? 0 };
+        return Task.CompletedTask;
+    }
+
+    private async Task EditAsync(int id)
+    {
+        try
+        {
+            Form = await AdminService.GetBossAsync(id);
+        }
+        catch (Exception)
+        {
+            Show("The boss could not be loaded.", true);
+        }
+    }
+
+    private void ToggleSkill(int id, ChangeEventArgs args)
+    {
+        if (Form is null) return;
+        if (args.Value is true) { if (!Form.SkillIds.Contains(id)) Form.SkillIds.Add(id); }
+        else Form.SkillIds.Remove(id);
+    }
+
+    private async Task SaveAsync()
+    {
+        if (Form is null) return;
+        Busy = true;
+        try
+        {
+            // Skills of another world (left over after changing the world) are dropped.
+            Form.SkillIds = Form.SkillIds.Where(id => Skills.Any(s => s.Id == id && s.CategoryId == Form.CategoryId)).ToList();
+            await AdminService.SaveBossAsync(Form);
+            Show($"Boss '{Form.Name.Trim()}' saved.", false);
+            Form = null;
+            await LoadAsync();
+        }
+        catch (ArgumentException exception)
+        {
+            Show(exception.Message, true);
+        }
+        catch (Exception)
+        {
+            Show("The boss could not be saved.", true);
+        }
+        finally
+        {
+            Busy = false;
+        }
+    }
+
+    private async Task DeleteAsync()
+    {
+        if (PendingDelete is null) return;
+        Busy = true;
+        try
+        {
+            var result = await AdminService.DeleteBossAsync(PendingDelete.Id);
+            Show(result.Message, result.Outcome is DeleteOutcome.Blocked or DeleteOutcome.NotFound);
+            await LoadAsync();
+        }
+        catch (Exception)
+        {
+            Show("The boss could not be deleted.", true);
+        }
+        finally
+        {
+            Busy = false;
+            PendingDelete = null;
+        }
+    }
+
+    private void Show(string message, bool isError)
+    {
+        Message = message;
+        MessageIsError = isError;
+    }
+}

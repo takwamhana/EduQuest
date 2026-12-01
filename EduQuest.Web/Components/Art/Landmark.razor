@@ -1,0 +1,139 @@
+@* Zone illustration. The key comes from Topic.Landmark; the accent colour is the world's colour. *@
+<svg class="landmark-art" viewBox="0 0 120 100" width="@Size" height="@Size" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="60" cy="84" rx="52" ry="13" fill="rgba(40,30,90,.14)" />
+    <ellipse cx="60" cy="80" rx="50" ry="13" fill="@Ground" />
+    <ellipse cx="60" cy="77" rx="46" ry="10" fill="@Grass" />
+    @switch (Kind)
+    {
+        case "castle":
+            <rect x="30" y="34" width="14" height="44" fill="#f1ecff" /><rect x="76" y="34" width="14" height="44" fill="#f1ecff" />
+            <rect x="40" y="44" width="40" height="34" fill="#e4dcff" />
+            <polygon points="28,36 37,16 46,36" fill="@Accent" /><polygon points="74,36 83,16 92,36" fill="@Accent" />
+            <rect x="42" y="38" width="6" height="7" fill="#e4dcff" /><rect x="57" y="38" width="6" height="7" fill="#e4dcff" /><rect x="72" y="38" width="6" height="7" fill="#e4dcff" />
+            <path d="M52,78 L52,64 Q60,56 68,64 L68,78 Z" fill="#4a3a7a" />
+            <path d="M83,16 L83,6 L94,10 L83,13" fill="#ffc145" />
+            break;
+        case "cave":
+            <path d="M14,78 Q20,30 60,26 Q100,30 106,78 Z" fill="#9b8cb8" />
+            <path d="M22,78 Q30,40 52,34" stroke="#b7aacf" stroke-width="4" fill="none" stroke-linecap="round" />
+            <path d="M42,78 Q44,52 60,50 Q76,52 78,78 Z" fill="#2b2140" />
+            <polygon points="84,78 89,58 94,78" fill="@Accent" /><polygon points="92,78 96,64 100,78" fill="#7dd3fc" /><polygon points="22,78 26,64 30,78" fill="@Accent" />
+            break;
+        case "mountain":
+            <polygon points="8,78 48,18 88,78" fill="#8f9cc4" /><polygon points="56,78 84,36 112,78" fill="#aab6d8" />
+            <polygon points="38,33 48,18 58,33 53,30 48,36 43,30" fill="#fff" /><polygon points="78,45 84,36 90,45 86,43 84,47 81,43" fill="#fff" />
+            <path d="M48,18 L48,6 L60,10 L48,14" fill="@Accent" />
+            break;
+        case "valley":
+            <path d="M8,76 Q30,30 60,56 Q90,28 112,76 Z" fill="#7fcf8a" />
+            <path d="M40,78 Q56,62 52,52 Q60,62 74,78 Z" fill="#7cc8f8" />
+            <circle cx="90" cy="24" r="9" fill="#ffd34d" />
+            <circle cx="30" cy="58" r="6" fill="#4fae62" /><rect x="29" y="62" width="2.5" height="8" fill="#7a4e2a" />
+            <circle cx="84" cy="62" r="5" fill="@Accent" />
+            break;
+        case "harbor":
+            <path d="M10,74 Q60,64 110,74 L110,82 Q60,90 10,82 Z" fill="#6cc3f5" />
+            <rect x="14" y="56" width="36" height="5" fill="#a8743f" /><rect x="18" y="60" width="3" height="16" fill="#8a5a2c" /><rect x="44" y="60" width="3" height="16" fill="#8a5a2c" />
+            <path d="M58,68 L96,68 L90,78 L64,78 Z" fill="@Accent" /><rect x="76" y="34" width="2.5" height="34" fill="#6f4423" />
+            <polygon points="79,36 79,64 98,64" fill="#fff" /><polygon points="75,40 75,62 60,62" fill="#f6f0ff" />
+            break;
+        case "lab":
+            <rect x="30" y="44" width="60" height="34" rx="3" fill="#eef4ff" />
+            <path d="M40,44 Q60,14 80,44 Z" fill="@Accent" /><rect x="58" y="16" width="4" height="10" fill="#9aa3c7" />
+            <path d="M52,58 L52,50 L60,50 L60,58 L66,72 L46,72 Z" fill="#7dd3fc" stroke="#4a3a7a" stroke-width="1.5" />
+            <circle cx="54" cy="66" r="2" fill="#fff" /><circle cx="59" cy="63" r="1.5" fill="#fff" />
+            <rect x="72" y="54" width="10" height="10" rx="2" fill="#ffd34d" />
+            break;
+        case "planet":
+            <circle cx="60" cy="44" r="24" fill="@Accent" />
+            <circle cx="52" cy="38" r="5" fill="rgba(255,255,255,.3)" /><circle cx="68" cy="52" r="3.5" fill="rgba(0,0,0,.15)" />
+            <ellipse cx="60" cy="46" rx="40" ry="9" fill="none" stroke="#ffd34d" stroke-width="3.5" transform="rotate(-14 60 46)" />
+            <circle cx="18" cy="22" r="2" fill="#ffd34d" /><circle cx="102" cy="18" r="1.6" fill="#fff" /><circle cx="98" cy="64" r="1.8" fill="#a5f3fc" />
+            break;
+        case "station":
+            <rect x="12" y="38" width="28" height="14" rx="2" fill="#7dd3fc" stroke="#3b6fe0" stroke-width="1.5" />
+            <rect x="80" y="38" width="28" height="14" rx="2" fill="#7dd3fc" stroke="#3b6fe0" stroke-width="1.5" />
+            <rect x="38" y="43" width="44" height="4" fill="#9aa3c7" />
+            <circle cx="60" cy="45" r="16" fill="#eef4ff" stroke="@Accent" stroke-width="4" />
+            <circle cx="60" cy="45" r="6" fill="@Accent" /><rect x="59" y="14" width="2" height="15" fill="#9aa3c7" /><circle cx="60" cy="13" r="3" fill="#ff7a59" />
+            break;
+        case "greenhouse":
+            <path d="M24,78 L24,52 Q60,14 96,52 L96,78 Z" fill="rgba(186,230,253,.75)" stroke="#7aa6c8" stroke-width="2" />
+            <path d="M60,26 L60,78 M24,58 L96,58 M40,36 L40,78 M80,36 L80,78" stroke="#7aa6c8" stroke-width="1.5" />
+            <circle cx="34" cy="70" r="6" fill="#4fae62" /><circle cx="50" cy="66" r="7" fill="#5cc777" /><circle cx="70" cy="68" r="6" fill="#4fae62" /><circle cx="86" cy="70" r="5" fill="@Accent" />
+            break;
+        case "volcano":
+            <polygon points="14,78 46,28 74,28 106,78" fill="#8b6a5c" />
+            <polygon points="46,28 74,28 68,40 60,34 52,42" fill="#ff7a59" />
+            <circle cx="56" cy="16" r="7" fill="#d8d2e6" /><circle cx="66" cy="10" r="5" fill="#e6e1f0" />
+            <path d="M62,40 Q66,56 58,70" stroke="#ff9f40" stroke-width="3" fill="none" />
+            break;
+        case "river":
+            <path d="M6,74 Q40,60 58,72 Q80,86 114,70" stroke="#5ab8f2" stroke-width="10" fill="none" stroke-linecap="round" />
+            <path d="M30,64 Q34,68 38,64" stroke="#fff" stroke-width="1.6" fill="none" />
+            <rect x="86" y="54" width="2" height="16" fill="#4fae62" /><rect x="91" y="50" width="2" height="20" fill="#4fae62" /><ellipse cx="92" cy="49" rx="2.5" ry="6" fill="#8a5a2c" />
+            <circle cx="24" cy="52" r="10" fill="#5cc777" /><rect x="23" y="58" width="3" height="10" fill="#7a4e2a" />
+            <path d="M54,40 Q60,30 66,40 Q60,48 54,40 Z" fill="@Accent" />
+            break;
+        case "garden":
+            <rect x="16" y="62" width="88" height="10" rx="5" fill="#4fae62" />
+            @foreach (var (x, color) in new[] { (28, "#ff8fa3"), (46, "#ffd34d"), (64, Accent), (82, "#a78bfa"), (96, "#ff7a59") })
+            {
+                <rect x="@(x - 1)" y="44" width="2" height="18" fill="#3e9a50" />
+                <circle cx="@x" cy="42" r="6" fill="@color" /><circle cx="@x" cy="42" r="2.4" fill="#fff6c2" />
+            }
+            break;
+        case "falls":
+            <rect x="34" y="18" width="52" height="56" rx="6" fill="#9b8cb8" />
+            <rect x="48" y="24" width="24" height="50" fill="#7cc8f8" />
+            <path d="M52,28 L52,70 M60,26 L60,72 M68,28 L68,70" stroke="#e0f4ff" stroke-width="2" />
+            <ellipse cx="60" cy="76" rx="22" ry="5" fill="#a5dcff" /><circle cx="46" cy="72" r="4" fill="#fff" opacity=".7" /><circle cx="76" cy="72" r="4" fill="#fff" opacity=".7" />
+            <circle cx="30" cy="32" r="7" fill="#5cc777" /><circle cx="92" cy="38" r="6" fill="@Accent" />
+            break;
+        case "tree":
+            <rect x="52" y="44" width="16" height="34" rx="4" fill="#8a5a2c" />
+            <circle cx="60" cy="34" r="24" fill="#4fae62" /><circle cx="40" cy="42" r="14" fill="#5cc777" /><circle cx="80" cy="42" r="14" fill="#5cc777" />
+            <circle cx="52" cy="28" r="3" fill="@Accent" /><circle cx="70" cy="36" r="3" fill="@Accent" /><circle cx="44" cy="44" r="3" fill="#ffd34d" />
+            <path d="M56,78 L56,66 Q60,62 64,66 L64,78 Z" fill="#4a2f17" />
+            break;
+        case "temple":
+            <rect x="22" y="64" width="76" height="14" fill="#e9c98f" /><rect x="30" y="50" width="60" height="14" fill="#f0d6a4" />
+            <rect x="38" y="36" width="44" height="14" fill="#e9c98f" /><rect x="46" y="24" width="28" height="12" fill="@Accent" />
+            <path d="M54,78 L54,68 Q60,62 66,68 L66,78 Z" fill="#4a3a7a" /><circle cx="60" cy="18" r="4" fill="#ffd34d" />
+            break;
+        case "bridge":
+            <path d="M8,76 Q60,66 112,76" stroke="#5ab8f2" stroke-width="10" fill="none" />
+            <path d="M14,66 Q60,28 106,66" stroke="#a8743f" stroke-width="7" fill="none" stroke-linecap="round" />
+            <path d="M30,56 L30,70 M45,46 L45,70 M60,42 L60,70 M75,46 L75,70 M90,56 L90,70" stroke="#8a5a2c" stroke-width="2.5" />
+            <circle cx="14" cy="64" r="4" fill="@Accent" /><circle cx="106" cy="64" r="4" fill="@Accent" />
+            break;
+        case "maze":
+            <rect x="26" y="30" width="68" height="44" rx="3" fill="#7fcf8a" />
+            <path d="M32,36 H88 V68 H40 V44 H80 V60 H50" stroke="#3e8a4c" stroke-width="5" fill="none" stroke-linejoin="round" />
+            <path d="M60,52 l3,4 -3,4 -3,-4 Z" fill="@Accent" />
+            break;
+        case "lighthouse":
+            <path d="M48,78 L52,30 L68,30 L72,78 Z" fill="#fff" />
+            <path d="M50,62 L70,62 L71,70 L49,70 Z M51,46 L69,46 L69.6,54 L50.4,54 Z" fill="@Accent" />
+            <rect x="50" y="20" width="20" height="10" fill="#ffd34d" /><polygon points="48,20 60,10 72,20" fill="@Accent" />
+            <path d="M70,24 L104,14 L104,34 Z" fill="#fff3b0" opacity=".7" />
+            break;
+        default: @* village *@
+            <rect x="26" y="52" width="28" height="24" fill="#fff6e6" /><polygon points="22,54 40,36 58,54" fill="@Accent" />
+            <rect x="35" y="62" width="9" height="14" fill="#8a5a2c" />
+            <rect x="62" y="58" width="22" height="18" fill="#fff6e6" /><polygon points="59,60 73,46 87,60" fill="#ff7a59" />
+            <rect x="69" y="64" width="7" height="7" fill="#7dd3fc" />
+            <circle cx="96" cy="56" r="10" fill="#5cc777" /><rect x="94.5" y="62" width="3" height="12" fill="#7a4e2a" />
+            break;
+    }
+</svg>
+
+@code {
+    [Parameter] public string? Kind { get; set; }
+    [Parameter] public string Accent { get; set; } = "#7c5cff";
+    [Parameter] public string Size { get; set; } = "96";
+    [Parameter] public string Theme { get; set; } = "kingdom";
+
+    private string Ground => Theme switch { "galaxy" => "#3b3470", "island" => "#f2d9a2", _ => "#c9a27a" };
+    private string Grass => Theme switch { "galaxy" => "#5b4fa8", "island" => "#f7e6bd", "forest" => "#5cbf72", _ => "#8edb8f" };
+}

@@ -13,3 +13,4 @@ C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Application\obj\Debug\net8.0\Ed
 C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Application\obj\Debug\net8.0\refint\EduQuest.Application.dll
 C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Application\obj\Debug\net8.0\EduQuest.Application.pdb
 C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Application\obj\Debug\net8.0\ref\EduQuest.Application.dll
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Application\obj\Debug\net8.0\EduQuest.Application.sourcelink.json

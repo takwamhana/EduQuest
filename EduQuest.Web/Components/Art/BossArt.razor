@@ -1,0 +1,122 @@
+@* Boss illustration. The key comes from Boss.Illustration; State drives hit and defeat reactions. *@
+<svg class="boss-art @State" viewBox="0 0 200 200" width="@Size" height="@Size" role="img" aria-label="@Name" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="100" cy="186" rx="62" ry="8" fill="rgba(40,30,90,.18)" />
+    <g class="boss-body">
+        @switch (Kind)
+        {
+            case "golem":
+                <rect x="56" y="80" width="88" height="86" rx="14" fill="#9aa3b8" />
+                <rect x="66" y="30" width="68" height="56" rx="12" fill="#b3bbcd" />
+                <rect x="26" y="88" width="30" height="58" rx="10" fill="#8a93a9" /><rect x="144" y="88" width="30" height="58" rx="10" fill="#8a93a9" />
+                <rect x="66" y="160" width="26" height="20" rx="6" fill="#7d859b" /><rect x="108" y="160" width="26" height="20" rx="6" fill="#7d859b" />
+                <polygon points="100,104 116,134 84,134" fill="none" stroke="@Color" stroke-width="5" class="boss-glow" />
+                <rect x="72" y="112" width="14" height="14" fill="none" stroke="#2dd4bf" stroke-width="4" />
+                <circle cx="124" cy="120" r="8" fill="none" stroke="#ffd34d" stroke-width="4" />
+                @Eyes(86, 58, 114, 58, "#2dd4bf")
+                <path d="M84,74 L116,74" stroke="#5b627a" stroke-width="4" stroke-linecap="round" />
+                <path d="M70,40 L80,52 M128,44 L120,50" stroke="#8a93a9" stroke-width="3" />
+                break;
+            case "monster":
+                <path d="M100,32 L112,46 L128,38 L132,56 L150,56 L146,74 L164,82 L152,98 L166,114 L148,122 L154,142 L134,144 L130,164 L112,156 L100,172 L88,156 L70,164 L66,144 L46,142 L52,122 L34,114 L48,98 L36,82 L54,74 L50,56 L68,56 L72,38 L88,46 Z" fill="@Color" />
+                <path d="M56,62 L44,40 L66,54 Z M144,62 L156,40 L134,54 Z" fill="#ffd34d" />
+                @if (State == "defeated")
+                {
+                    @Eyes(88, 86, 112, 86, "#2b1d2e")
+                }
+                else
+                {
+                    <circle cx="100" cy="86" r="26" fill="#fff" /><circle cx="100" cy="88" r="13" fill="#2b1d2e" class="boss-pupil" /><circle cx="105" cy="83" r="4" fill="#fff" />
+                }
+                <path d="M68,120 Q100,150 132,120 Z" fill="#3a1830" />
+                <rect x="78" y="120" width="10" height="11" fill="#fff" /><rect x="112" y="120" width="10" height="11" fill="#fff" />
+                <g><text x="100" y="140" text-anchor="middle" font-size="12" font-weight="800" fill="#ffd34d" font-family="Nunito, sans-serif">A B C</text></g>
+                break;
+            case "keeper":
+                <ellipse cx="100" cy="118" rx="58" ry="62" fill="#8b6fd6" />
+                <ellipse cx="100" cy="132" rx="38" ry="40" fill="#d9ccff" />
+                <path d="M100,104 q-8,8 0,16 q8,-8 0,-16 M84,128 q-6,6 0,12 M116,128 q6,6 0,12" stroke="#a48be6" stroke-width="2.5" fill="none" />
+                <path d="M46,110 Q24,140 50,168 Q58,140 56,116 Z" fill="#7458c4" /><path d="M154,110 Q176,140 150,168 Q142,140 144,116 Z" fill="#7458c4" />
+                <polygon points="56,66 62,36 80,60" fill="#7458c4" /><polygon points="144,66 138,36 120,60" fill="#7458c4" />
+                <circle cx="78" cy="82" r="20" fill="#fff6c2" /><circle cx="122" cy="82" r="20" fill="#fff6c2" />
+                <circle cx="78" cy="82" r="20" fill="none" stroke="#ffc145" stroke-width="4" /><circle cx="122" cy="82" r="20" fill="none" stroke="#ffc145" stroke-width="4" />
+                <path d="M98,82 L102,82" stroke="#ffc145" stroke-width="4" />
+                @Eyes(78, 84, 122, 84, "#2b1d2e")
+                <polygon points="92,100 108,100 100,114" fill="#ff9f40" />
+                <rect x="78" y="164" width="44" height="16" rx="3" fill="@Color" /><path d="M100,164 L100,180" stroke="#fff" stroke-width="2" />
+                break;
+            case "robot":
+                <rect x="96" y="14" width="8" height="22" fill="#9aa3c7" /><circle cx="100" cy="12" r="7" fill="#ff7a59" class="boss-glow" />
+                <rect x="54" y="34" width="92" height="66" rx="14" fill="#cfd8ec" />
+                <rect x="64" y="46" width="72" height="40" rx="10" fill="#1f2a55" />
+                @Eyes(84, 64, 116, 64, "#7dd3fc")
+                <path d="M84,78 L92,74 L100,78 L108,74 L116,78" stroke="#7dd3fc" stroke-width="3" fill="none" />
+                <rect x="62" y="104" width="76" height="62" rx="12" fill="@Color" />
+                <circle cx="100" cy="132" r="14" fill="#eef4ff" /><path d="M93,132 L107,132 M100,125 L100,139" stroke="@Color" stroke-width="4" />
+                <rect x="28" y="108" width="30" height="14" rx="7" fill="#9aa3c7" transform="rotate(-20 43 115)" />
+                <path d="M22,92 a12,12 0 1,0 12,18" stroke="#ff5c6c" stroke-width="8" fill="none" />
+                <rect x="142" y="108" width="30" height="14" rx="7" fill="#9aa3c7" transform="rotate(20 157 115)" />
+                <rect x="70" y="166" width="22" height="16" rx="5" fill="#9aa3c7" /><rect x="108" y="166" width="22" height="16" rx="5" fill="#9aa3c7" />
+                break;
+            default:
+                @* dragon *@
+                <path d="M60,96 Q14,60 18,110 Q40,98 52,118 Z" fill="@Shade" /><path d="M140,96 Q186,60 182,110 Q160,98 148,118 Z" fill="@Shade" />
+                <path d="M128,160 Q176,170 178,132 Q170,150 140,146 Z" fill="@Color" />
+                <ellipse cx="100" cy="132" rx="48" ry="48" fill="@Color" />
+                <ellipse cx="100" cy="142" rx="30" ry="34" fill="#ffe7b0" />
+                <path d="M78,128 L122,128 M76,142 L124,142 M80,156 L120,156" stroke="#f3c97a" stroke-width="2.5" />
+                <g><text x="100" y="150" text-anchor="middle" font-size="15" font-weight="900" fill="#c47a1a" font-family="Nunito, sans-serif">7×8</text></g>
+                <ellipse cx="100" cy="74" rx="40" ry="34" fill="@Color" />
+                <polygon points="70,50 62,18 84,44" fill="#ffd34d" /><polygon points="130,50 138,18 116,44" fill="#ffd34d" />
+                <ellipse cx="100" cy="92" rx="24" ry="14" fill="@Shade" />
+                <circle cx="92" cy="92" r="3" fill="#2b1d2e" /><circle cx="108" cy="92" r="3" fill="#2b1d2e" />
+                @Eyes(84, 70, 116, 70, "#2b1d2e")
+                <path d="M74,58 L92,64 M126,58 L108,64" stroke="#2b1d2e" stroke-width="4" stroke-linecap="round" />
+                <path d="M94,104 L98,112 L102,104 L106,112" stroke="#fff" stroke-width="2.5" fill="none" />
+                <rect x="70" y="170" width="22" height="12" rx="6" fill="@Shade" /><rect x="108" y="170" width="22" height="12" rx="6" fill="@Shade" />
+                break;
+        }
+    </g>
+</svg>
+
+@code {
+    [Parameter] public string? Kind { get; set; }
+    [Parameter] public string Color { get; set; } = "#7c5cff";
+    [Parameter] public string Size { get; set; } = "180";
+    [Parameter] public string Name { get; set; } = "Boss";
+    /// <summary>"", "hurt", "attack" or "defeated".</summary>
+    [Parameter] public string State { get; set; } = string.Empty;
+
+    private string Shade => Shift(Color, -0.22);
+
+    private RenderFragment Eyes(int x1, int y1, int x2, int y2, string color) => __builder =>
+    {
+        if (State == "defeated")
+        {
+            <path d="@($"M{x1 - 6},{y1 - 6} L{x1 + 6},{y1 + 6} M{x1 + 6},{y1 - 6} L{x1 - 6},{y1 + 6} M{x2 - 6},{y2 - 6} L{x2 + 6},{y2 + 6} M{x2 + 6},{y2 - 6} L{x2 - 6},{y2 + 6}")" stroke="@color" stroke-width="4" stroke-linecap="round" />
+        }
+        else
+        {
+            <circle cx="@x1" cy="@y1" r="8" fill="@color" class="boss-eye" /><circle cx="@x2" cy="@y2" r="8" fill="@color" class="boss-eye" />
+            <circle cx="@(x1 + 2)" cy="@(y1 - 3)" r="2.4" fill="#fff" /><circle cx="@(x2 + 2)" cy="@(y2 - 3)" r="2.4" fill="#fff" />
+        }
+    };
+
+    /// <summary>Darkens (negative amount) or lightens (positive) a #rrggbb colour.</summary>
+    private static string Shift(string hex, double amount)
+    {
+        if (hex.Length != 7 || hex[0] != '#') return hex;
+        try
+        {
+            int Channel(int index)
+            {
+                var value = Convert.ToInt32(hex.Substring(index, 2), 16);
+                return (int)Math.Clamp(amount < 0 ? value * (1 + amount) : value + (255 - value) * amount, 0, 255);
+            }
+            return $"#{Channel(1):x2}{Channel(3):x2}{Channel(5):x2}";
+        }
+        catch (FormatException)
+        {
+            return hex;
+        }
+    }
+}

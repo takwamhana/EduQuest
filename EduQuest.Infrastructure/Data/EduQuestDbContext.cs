@@ -44,6 +44,22 @@ public class EduQuestDbContext : IdentityDbContext<ApplicationUser>
 
     public DbSet<SeedHistory> SeedHistory => Set<SeedHistory>();
 
+    public DbSet<Skill> Skills => Set<Skill>();
+
+    public DbSet<SkillPrerequisite> SkillPrerequisites => Set<SkillPrerequisite>();
+
+    public DbSet<Boss> Bosses => Set<Boss>();
+
+    public DbSet<BossSkill> BossSkills => Set<BossSkill>();
+
+    public DbSet<BossBattle> BossBattles => Set<BossBattle>();
+
+    public DbSet<PlayerCompanion> PlayerCompanions => Set<PlayerCompanion>();
+
+    public DbSet<CompanionAccessory> CompanionAccessories => Set<CompanionAccessory>();
+
+    public DbSet<PlayerReward> PlayerRewards => Set<PlayerReward>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -77,6 +93,20 @@ public class EduQuestDbContext : IdentityDbContext<ApplicationUser>
             entity.Property(c => c.Icon)
                 .IsRequired()
                 .HasMaxLength(16);
+
+            entity.Property(c => c.WorldName)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            entity.Property(c => c.Theme)
+                .IsRequired()
+                .HasMaxLength(20);
+
+            entity.Property(c => c.Color)
+                .IsRequired()
+                .HasMaxLength(9);
+
+            entity.Ignore(c => c.DisplayWorldName);
 
             entity.HasIndex(c => c.Name)
                 .IsUnique();
@@ -172,6 +202,9 @@ public class EduQuestDbContext : IdentityDbContext<ApplicationUser>
                 .WithMany()
                 .HasForeignKey(g => g.TopicId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            entity.Property(g => g.Mode)
+                .HasConversion<int>();
 
             entity.HasIndex(g => new { g.PlayerId, g.StartedAt });
             entity.HasIndex(g => new { g.PlayerId, g.CompletedAt });
@@ -274,6 +307,16 @@ public class EduQuestDbContext : IdentityDbContext<ApplicationUser>
 
             entity.Property(t => t.Description)
                 .HasMaxLength(500);
+
+            entity.Property(t => t.ZoneName)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            entity.Property(t => t.Landmark)
+                .IsRequired()
+                .HasMaxLength(20);
+
+            entity.Ignore(t => t.DisplayZoneName);
 
             entity.HasOne(t => t.Category)
                 .WithMany(c => c.Topics)
@@ -390,6 +433,201 @@ public class EduQuestDbContext : IdentityDbContext<ApplicationUser>
 
             entity.HasIndex(seed => seed.Key)
                 .IsUnique();
+        });
+
+        ConfigureAdventure(modelBuilder);
+    }
+
+    private static void ConfigureAdventure(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Skill>(entity =>
+        {
+            entity.HasKey(skill => skill.Id);
+
+            entity.Property(skill => skill.Name)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            entity.Property(skill => skill.Description)
+                .IsRequired()
+                .HasMaxLength(500);
+
+            // A topic's questions at a level train exactly one skill.
+            entity.HasIndex(skill => new { skill.TopicId, skill.LevelId })
+                .IsUnique();
+
+            entity.HasOne(skill => skill.Topic)
+                .WithMany(topic => topic.Skills)
+                .HasForeignKey(skill => skill.TopicId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(skill => skill.Level)
+                .WithMany()
+                .HasForeignKey(skill => skill.LevelId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<SkillPrerequisite>(entity =>
+        {
+            entity.HasKey(link => new { link.SkillId, link.PrerequisiteSkillId });
+
+            entity.HasOne(link => link.Skill)
+                .WithMany(skill => skill.Prerequisites)
+                .HasForeignKey(link => link.SkillId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // A skill that others depend on cannot be deleted until the dependency is removed.
+            entity.HasOne(link => link.PrerequisiteSkill)
+                .WithMany(skill => skill.RequiredBy)
+                .HasForeignKey(link => link.PrerequisiteSkillId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<Boss>(entity =>
+        {
+            entity.HasKey(boss => boss.Id);
+
+            entity.Property(boss => boss.Name)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            entity.Property(boss => boss.Description)
+                .IsRequired()
+                .HasMaxLength(500);
+
+            entity.Property(boss => boss.Illustration)
+                .IsRequired()
+                .HasMaxLength(20);
+
+            entity.HasIndex(boss => boss.Name)
+                .IsUnique();
+
+            entity.HasOne(boss => boss.Category)
+                .WithMany()
+                .HasForeignKey(boss => boss.CategoryId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<BossSkill>(entity =>
+        {
+            entity.HasKey(link => new { link.BossId, link.SkillId });
+
+            entity.HasOne(link => link.Boss)
+                .WithMany(boss => boss.Skills)
+                .HasForeignKey(link => link.BossId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(link => link.Skill)
+                .WithMany()
+                .HasForeignKey(link => link.SkillId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<BossBattle>(entity =>
+        {
+            entity.HasKey(battle => battle.Id);
+
+            entity.Property(battle => battle.PlayerId)
+                .IsRequired()
+                .HasMaxLength(450);
+
+            entity.Property(battle => battle.Outcome)
+                .HasConversion<int>();
+
+            entity.HasOne(battle => battle.Boss)
+                .WithMany()
+                .HasForeignKey(battle => battle.BossId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(battle => battle.GameSession)
+                .WithOne()
+                .HasForeignKey<BossBattle>(battle => battle.GameSessionId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasIndex(battle => battle.GameSessionId)
+                .IsUnique();
+
+            entity.HasIndex(battle => new { battle.PlayerId, battle.BossId, battle.Outcome });
+        });
+
+        modelBuilder.Entity<CompanionAccessory>(entity =>
+        {
+            entity.HasKey(item => item.Id);
+
+            entity.Property(item => item.Code)
+                .IsRequired()
+                .HasMaxLength(50);
+
+            entity.Property(item => item.Name)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            entity.Property(item => item.Description)
+                .IsRequired()
+                .HasMaxLength(300);
+
+            entity.Property(item => item.Art)
+                .IsRequired()
+                .HasMaxLength(30);
+
+            entity.Property(item => item.Slot)
+                .HasConversion<int>();
+
+            entity.Property(item => item.UnlockCriteria)
+                .HasConversion<int>();
+
+            entity.HasIndex(item => item.Code)
+                .IsUnique();
+
+            entity.HasOne(item => item.Boss)
+                .WithMany()
+                .HasForeignKey(item => item.BossId)
+                .OnDelete(DeleteBehavior.SetNull);
+        });
+
+        modelBuilder.Entity<PlayerCompanion>(entity =>
+        {
+            entity.HasKey(companion => companion.Id);
+
+            entity.Property(companion => companion.PlayerId)
+                .IsRequired()
+                .HasMaxLength(450);
+
+            entity.Property(companion => companion.Name)
+                .IsRequired()
+                .HasMaxLength(30);
+
+            entity.Property(companion => companion.Stage)
+                .HasConversion<int>();
+
+            entity.HasIndex(companion => companion.PlayerId)
+                .IsUnique();
+
+            entity.HasOne(companion => companion.Hat).WithMany().HasForeignKey(companion => companion.HatId).OnDelete(DeleteBehavior.SetNull);
+            entity.HasOne(companion => companion.Scarf).WithMany().HasForeignKey(companion => companion.ScarfId).OnDelete(DeleteBehavior.SetNull);
+            entity.HasOne(companion => companion.Effect).WithMany().HasForeignKey(companion => companion.EffectId).OnDelete(DeleteBehavior.SetNull);
+            entity.HasOne(companion => companion.Fur).WithMany().HasForeignKey(companion => companion.FurId).OnDelete(DeleteBehavior.SetNull);
+        });
+
+        modelBuilder.Entity<PlayerReward>(entity =>
+        {
+            entity.HasKey(reward => reward.Id);
+
+            entity.Property(reward => reward.PlayerId)
+                .IsRequired()
+                .HasMaxLength(450);
+
+            entity.Property(reward => reward.Title)
+                .IsRequired()
+                .HasMaxLength(200);
+
+            entity.Property(reward => reward.Kind)
+                .HasConversion<int>();
+
+            entity.HasIndex(reward => new { reward.PlayerId, reward.Kind, reward.ReferenceId })
+                .IsUnique();
+
+            entity.HasIndex(reward => new { reward.PlayerId, reward.CreatedAt });
         });
     }
 }

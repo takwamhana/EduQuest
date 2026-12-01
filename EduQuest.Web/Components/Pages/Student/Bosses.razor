@@ -1,0 +1,76 @@
+@page "/student/bosses"
+@layout Layout.StudentLayout
+@attribute [Authorize(Roles = Roles.Student)]
+@inject ICurrentUserService CurrentUser
+@inject IProgressionService Progression
+
+<PageTitle>Boss challenges — EduQuest</PageTitle>
+
+<div class="page-header">
+    <div>
+        <span class="eyebrow">Prove what you have learned</span>
+        <h1>Boss challenges 🐉</h1>
+        <p>Every boss tests real skills. Train those skills, then defeat the boss: each correct answer deals damage, each mistake costs a heart.</p>
+    </div>
+</div>
+
+@if (Loading)
+{
+    <div class="eq-loading">Waking up the bosses…</div>
+}
+else if (Snapshot is null)
+{
+    <div class="eq-alert error">The bosses could not be loaded. Please refresh the page.</div>
+}
+else if (!Snapshot.Bosses.Any())
+{
+    <div class="eq-empty"><span class="emoji">🐉</span><h3>No bosses yet</h3>Bosses appear here when your teacher adds them.</div>
+}
+else
+{
+    <div class="eq-grid" style="margin-bottom:1.25rem">
+        <StatTile Icon="⚔️" Tone="pink" Label="Bosses defeated" Value="@($"{Snapshot.BossesDefeated} / {Snapshot.Bosses.Count()}")" />
+        <StatTile Icon="🔓" Tone="blue" Label="Ready to challenge" Value="@Snapshot.Bosses.Count(b => b.Unlocked && !b.Defeated).ToString()" />
+        <StatTile Icon="⭐" Tone="orange" Label="Boss stars" Value="@Snapshot.Bosses.Sum(b => b.BestStars).ToString()" Hint="@($"of {Snapshot.Bosses.Count() * 3}")" />
+    </div>
+
+    @foreach (var world in Snapshot.Worlds.Where(w => w.Bosses.Count > 0))
+    {
+        <section class="section page-enter">
+            <h2 style="display:flex;align-items:center;gap:.5rem"><span style="width:12px;height:12px;border-radius:50%;background:@world.Color;display:inline-block"></span>@world.WorldName</h2>
+            <div class="boss-grid">
+                @foreach (var boss in world.Bosses)
+                {
+                    <BossCard Boss="boss" />
+                }
+            </div>
+        </section>
+    }
+
+    <p class="rule-note">
+        <strong>Battle rules:</strong> each correct answer deals damage (a 2nd answer in a row deals +25 %, then +50 % — critical hits!).
+        A wrong answer deals no damage, costs a heart and shows the explanation. Win with all your hearts for 3 stars.
+        The first victory against each boss gives its XP reward; you can come back any time to improve your stars.
+    </p>
+}
+
+@code {
+    private AdventureSnapshot? Snapshot;
+    private bool Loading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            Snapshot = await Progression.GetSnapshotAsync(await CurrentUser.RequireUserIdAsync());
+        }
+        catch (Exception)
+        {
+            Snapshot = null;
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+}

@@ -1,0 +1,57 @@
+@* A boss with its access conditions, computed server-side by the progression service. *@
+<article class="boss-card @(Boss.Unlocked ? "" : "locked")" id="boss-@Boss.Id" style="--world:@Boss.Color">
+    @if (Boss.Defeated)
+    {
+        <span class="defeated-ribbon">DEFEATED</span>
+    }
+    <div class="stage">
+        <BossArt Kind="@Boss.Illustration" Color="@Boss.Color" Name="@Boss.Name" Size="170" State="@(Boss.Defeated ? "defeated" : "")" />
+    </div>
+    <div class="body">
+        <span class="eyebrow">@Boss.WorldName</span>
+        <h3>@Boss.Name</h3>
+        <p class="muted small" style="margin:0">@Boss.Description</p>
+        <div class="facts">
+            <span class="chip neutral">❤️ @Boss.MaxHealth HP</span>
+            <span class="chip neutral">Difficulty @(new string('●', Boss.Difficulty))@(new string('○', 3 - Boss.Difficulty))</span>
+            <span class="chip accent">+@Boss.XpReward XP</span>
+            @if (Boss.Battles > 0)
+            {
+                <Stars Count="Boss.BestStars" />
+            }
+        </div>
+
+        <ul class="req-list" aria-label="Conditions to challenge the boss">
+            @foreach (var skill in Boss.Skills)
+            {
+                <li class="@(skill.Met ? "ok" : "ko")">
+                    <span aria-hidden="true">@(skill.Met ? "✅" : "⬜")</span>
+                    <span>@skill.SkillName <small class="muted">· @skill.MasteryPercent% / @Boss.RequiredMasteryPercent%</small></span>
+                </li>
+            }
+            @if (Boss.RequiredPlayerLevel > 1)
+            {
+                <li><span aria-hidden="true">🎚️</span> Player level @Boss.RequiredPlayerLevel</li>
+            }
+        </ul>
+
+        <div style="margin-top:auto">
+            @if (Boss.ActiveBattleId is { } battle)
+            {
+                <a class="btn-eq block" href="/boss/@battle">⚔️ Resume the battle</a>
+            }
+            else if (Boss.Unlocked)
+            {
+                <a class="btn-eq block @(Boss.Defeated ? "secondary" : "accent")" href="/boss/start/@Boss.Id">@(Boss.Defeated ? "🔁 Rematch" : "⚔️ Challenge")</a>
+            }
+            else
+            {
+                <span class="btn-eq block secondary" aria-disabled="true">🔒 Locked</span>
+            }
+        </div>
+    </div>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public BossView Boss { get; set; } = null!;
+}

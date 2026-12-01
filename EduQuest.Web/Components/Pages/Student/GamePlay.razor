@@ -5,6 +5,7 @@
 @inject IGameService GameService
 @inject NavigationManager Navigation
 @inject EduQuest.Web.Services.RewardNotifications RewardNotifications
+@inject ICompanionService CompanionService
 
 <PageTitle>Game — EduQuest</PageTitle>
 
@@ -33,7 +34,7 @@ else
 {
     <div class="game-head">
         <div>
-            <span class="eyebrow">@State.CategoryIcon @State.CategoryName · @State.LevelName@(State.TopicName is null ? "" : $" · {State.TopicName}")</span>
+            <span class="eyebrow">@State.CategoryIcon @State.CategoryName · @State.LevelName@(State.ZoneName is null ? " · Quick play" : $" · {State.ZoneName}")</span>
             <h1>@(Finished ? "All questions answered!" : $"Question {CurrentIndex + 1} of {State.Questions.Count}")</h1>
         </div>
         <span class="score-pill" aria-label="Current score">⭐ @Score pts</span>
@@ -76,6 +77,18 @@ else
                 </button>
             </Actions>
         </QuestionCard>
+
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-top:1rem">
+            <FoxSays Companion="Fox" Size="78" Mood="@(feedback is null ? (question.HintUsed ? "happy" : "neutral") : feedback.IsCorrect ? "cheer" : "sad")"
+                     Message="@FoxLine(question, feedback)" />
+            @if (feedback is null && !question.HintUsed && HintsRemaining > 0 && question.Options.Count >= 3)
+            {
+                <button type="button" class="btn-eq hint-btn" disabled="@(Busy || !HasMistake)" @onclick="() => HintAsync(question)"
+                        title="@(HasMistake ? "Remove one wrong answer" : "Available after your first mistake")">
+                    🦊 Ask @(Fox?.Name ?? "the fox") for a hint (@HintsRemaining left)
+                </button>
+            }
+        </div>
     }
 }
 
@@ -91,7 +104,69 @@ else
     private bool Busy;
     private string? Error;
 
+    private CompanionView? Fox;
+    private int HintsRemaining;
+
     private bool Finished => State is not null && CurrentIndex >= State.Questions.Count;
+    private bool HasMistake => Answers.Values.Any(answer => !answer.IsCorrect);
+
+    private string FoxLine(GameQuestionView question, AnswerFeedback? feedback)
+    {
+        var context = new FoxContext(string.Empty, Fox?.Name ?? "Pip");
+        if (feedback is not null)
+        {
+            return FoxMessages.Say(feedback.IsCorrect ? FoxMoment.Success : FoxMoment.Encourage, context, question.QuestionId);
+        }
+
+        if (question.HintUsed)
+        {
+            return FoxMessages.Say(FoxMoment.Hint, context, question.QuestionId);
+        }
+
+        return HasMistake && HintsRemaining > 0
+            ? "This one looks tricky? I can sniff out a wrong answer for you."
+            : "Take your time and read every answer carefully.";
+    }
+
+    private async Task HintAsync(GameQuestionView question)
+    {
+        if (State is null || Busy)
+        {
+            return;
+        }
+
+        Busy = true;
+        Error = null;
+        try
+        {
+            var hinted = await GameService.UseHintAsync(SessionId, question.QuestionId, PlayerId);
+            var questions = State.Questions.Select(q => q.QuestionId == hinted.QuestionId ? hinted : q).ToList();
+            State = new GameState
+            {
+                SessionId = State.SessionId, CategoryId = State.CategoryId, CategoryName = State.CategoryName, CategoryIcon = State.CategoryIcon,
+                LevelId = State.LevelId, LevelName = State.LevelName, TopicId = State.TopicId, TopicName = State.TopicName, ZoneName = State.ZoneName,
+                IsCompleted = State.IsCompleted, Score = State.Score, Questions = questions, Answers = State.Answers,
+                HintsRemaining = Math.Max(0, HintsRemaining - 1)
+            };
+            HintsRemaining = State.HintsRemaining;
+            if (hinted.Options.All(option => option.Id != SelectedOptionId))
+            {
+                SelectedOptionId = 0;
+            }
+        }
+        catch (InvalidOperationException exception)
+        {
+            Error = exception.Message;
+        }
+        catch (Exception)
+        {
+            Error = "The fox couldn't help this time. Please try again.";
+        }
+        finally
+        {
+            Busy = false;
+        }
+    }
     private int Score => Answers.Values.Sum(answer => answer.PointsEarned);
 
     protected override async Task OnParametersSetAsync()
@@ -110,6 +185,8 @@ else
 
             if (State is not null)
             {
+                Fox = await CompanionService.GetCompanionAsync(PlayerId);
+                HintsRemaining = State.HintsRemaining;
                 Answers = State.Answers.ToDictionary(entry => entry.Key, entry => entry.Value);
                 // Resume at the first unanswered question: a refresh never changes the questions or their order.
                 CurrentIndex = State.FirstUnansweredIndex;

@@ -15,3 +15,4 @@ C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Infrastructure\obj\Debug\net8.0
 C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Infrastructure\obj\Debug\net8.0\refint\EduQuest.Infrastructure.dll
 C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Infrastructure\obj\Debug\net8.0\EduQuest.Infrastructure.pdb
 C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Infrastructure\obj\Debug\net8.0\ref\EduQuest.Infrastructure.dll
+C:\Users\mhana\OneDrive\Bureau\EduQuest\EduQuest.Infrastructure\obj\Debug\net8.0\EduQuest.Infrastructure.sourcelink.json

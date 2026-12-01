@@ -14,6 +14,9 @@ public class SessionQuestion
     /// <summary>Comma-separated AnswerOption ids in the order they are displayed.</summary>
     public string OptionOrder { get; set; } = string.Empty;
 
+    /// <summary>Wrong option removed by the fox's hint, if the player asked for one.</summary>
+    public int? HintRemovedOptionId { get; set; }
+
     public GameSession GameSession { get; set; } = null!;
     public Question Question { get; set; } = null!;
 }

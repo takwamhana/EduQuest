@@ -10,6 +10,12 @@ public interface IGamificationService
     /// <summary>Rewards a revision answer. XP is only granted for correct answers to due questions.</summary>
     Task<RewardSummary> OnRevisionAnsweredAsync(string playerId, int revisionAttemptId, bool isCorrect, bool wasDue);
 
+    /// <summary>Rewards a finished boss battle. The first victory against each boss is rewarded once.</summary>
+    Task<RewardSummary> OnBossBattleCompletedAsync(string playerId, int battleId);
+
+    /// <summary>Re-evaluates skills, zones, badges, XP and the fox without recording any new activity.</summary>
+    Task<RewardSummary> SyncProgressAsync(string playerId);
+
     Task<PlayerProgressView> GetProgressAsync(string playerId);
 
     Task<IReadOnlyList<BadgeView>> GetBadgesAsync(string playerId);

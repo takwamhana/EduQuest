@@ -14,7 +14,11 @@ public interface IQuestionRepository : IGenericRepository<Question>
     Task<Question?> GetQuestionWithOptionsAsync(int questionId);
 
     /// <summary>Ids of active questions with at least two options and exactly one correct option.</summary>
-    Task<IReadOnlyList<int>> GetPlayableQuestionIdsAsync(int categoryId, int levelId, int? topicId);
+    /// <param name="allowedTopicIds">When given (and no topic is), only questions of these topics are returned.</param>
+    Task<IReadOnlyList<int>> GetPlayableQuestionIdsAsync(int categoryId, int levelId, int? topicId, IReadOnlyCollection<int>? allowedTopicIds = null);
+
+    /// <summary>Ids of playable questions belonging to the given (topic, level) skills.</summary>
+    Task<IReadOnlyList<int>> GetPlayableQuestionIdsForSkillsAsync(IReadOnlyCollection<(int TopicId, int LevelId)> skills);
 
     Task<IReadOnlyList<Question>> GetWithOptionsByIdsAsync(IReadOnlyCollection<int> questionIds);
 

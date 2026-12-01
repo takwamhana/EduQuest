@@ -1,0 +1,284 @@
+@page "/boss/{BattleId:int}"
+@layout Layout.GameLayout
+@attribute [Authorize(Roles = Roles.Student)]
+@inject ICurrentUserService CurrentUser
+@inject IBossService BossService
+@inject ICompanionService CompanionService
+@inject EduQuest.Web.Services.RewardNotifications RewardNotifications
+
+<PageTitle>@(State?.Boss.Name ?? "Boss battle") — EduQuest</PageTitle>
+
+@if (Loading)
+{
+    <div class="eq-loading">Loading the battle…</div>
+}
+else if (State is null)
+{
+    <div class="eq-card" style="text-align:center;padding:2.5rem 1rem">
+        <h1 style="font-size:1.4rem">Battle not found</h1>
+        <p class="muted">This battle doesn't exist or belongs to another student.</p>
+        <a class="btn-eq" href="/student/bosses">Boss challenges</a>
+    </div>
+}
+else
+{
+    var fight = Fight!;
+    <section class="arena" style="--world:@State.Boss.Color" aria-label="Battle against the @State.Boss.Name">
+        <div class="arena-top">
+            <div class="side">
+                <span class="label">You</span>
+                <div class="hearts" aria-label="@fight.HeartsLeft of @fight.MaxHearts hearts left">
+                    @for (var i = 1; i <= fight.MaxHearts; i++)
+                    {
+                        <span class="@(i <= fight.HeartsLeft ? "" : "lost")" aria-hidden="true">❤️</span>
+                    }
+                </div>
+                @if (fight.Combo >= 2 && !fight.IsOver)
+                {
+                    <span class="combo" @key="fight.Combo">🔥 Combo ×@fight.Combo@(fight.Combo >= 3 ? " · critical!" : "")</span>
+                }
+            </div>
+            <div class="vs" style="text-align:center">
+                <strong style="font-size:1.4rem;opacity:.8">VS</strong>
+                @if (!fight.IsOver)
+                {
+                    @* State is reloaded only when moving on, so the current turn is always answers + 1. *@
+                    <div class="small" style="opacity:.8;font-weight:800">Turn @(State.Answers.Count + 1)</div>
+                }
+            </div>
+            <div class="side right">
+                <span class="label">@State.Boss.Name</span>
+                <div class="hp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="@fight.MaxHealth" aria-valuenow="@fight.BossHealth" aria-label="Boss health">
+                    <span style="width:@(fight.BossHealth * 100 / Math.Max(1, fight.MaxHealth))%"></span>
+                </div>
+                <small style="font-weight:800">@fight.BossHealth / @fight.MaxHealth HP</small>
+            </div>
+        </div>
+
+        <div class="arena-stage">
+            <div class="fighter">
+                <FoxSays Companion="Companion" Mood="@FoxMood" Size="110" Message="@FoxLine" Class="on-dark" />
+            </div>
+            <div class="fighter">
+                <BossArt Kind="@State.Boss.Illustration" Color="@State.Boss.Color" Name="@State.Boss.Name" Size="220" State="@BossVisual" @key="@($"boss-{AnimationKey}")" />
+                @if (LastTurn is { } turn && Feedback is not null)
+                {
+                    <span class="damage-float @(turn.IsCorrect ? (turn.Critical ? "crit" : "") : "miss")" @key="@($"hit-{AnimationKey}")">
+                        @(turn.IsCorrect ? $"-{turn.Damage}" : "Miss!")
+                    </span>
+                }
+            </div>
+        </div>
+
+        @if (fight.IsOver && Feedback is null)
+        {
+            <div class="battle-end">
+                @if (fight.Outcome == BossBattleOutcome.Victory)
+                {
+                    <span class="eyebrow" style="color:#ffe6a3">Victory!</span>
+                    <h1>You defeated the @State.Boss.Name!</h1>
+                    <Stars Count="State.Stars" />
+                }
+                else
+                {
+                    <span class="eyebrow" style="color:#ffd0d0">Defeat</span>
+                    <h1>The @State.Boss.Name won this time</h1>
+                    <p>Train the boss's skills and come back stronger.</p>
+                }
+
+                @if (Rewards is not null)
+                {
+                    <div class="adventure-news" style="margin:1rem 0">
+                        @if (Rewards.XpGained > 0) { <span class="chip accent">+@Rewards.XpGained XP</span> }
+                        @if (Rewards.DefeatedBoss is not null) { <span class="chip success">⚔️ First victory against the @Rewards.DefeatedBoss</span> }
+                        @if (Rewards.LeveledUp) { <span class="chip accent">🎉 Level @Rewards.LevelAfter</span> }
+                        @foreach (var badge in Rewards.NewBadges) { <span class="chip accent">@badge.Icon @badge.Name</span> }
+                        @foreach (var item in Rewards.NewAccessories) { <span class="chip">🎁 New fox accessory: @item.Name</span> }
+                        @if (Rewards.EvolvedTo is { } stage) { <span class="chip success">✨ Your fox evolved into a @CompanionRules.Info(stage).Name!</span> }
+                    </div>
+                }
+                else if (fight.Outcome == BossBattleOutcome.Victory && State.Boss.XpReward > 0)
+                {
+                    <p class="small" style="opacity:.85">The XP reward of a boss is given for the first victory only.</p>
+                }
+
+                <div class="btn-row" style="justify-content:center">
+                    <a class="btn-eq accent" href="/boss/start/@State.Boss.Id">🔁 @(fight.Outcome == BossBattleOutcome.Victory ? "Rematch for more stars" : "Try again")</a>
+                    <a class="btn-eq light" href="/student/bosses">All bosses</a>
+                    <a class="btn-eq light" href="/student/skills">Skill tree</a>
+                </div>
+            </div>
+        }
+    </section>
+
+    @if (!string.IsNullOrEmpty(Error))
+    {
+        <div class="eq-alert error" role="alert" style="margin-top:1rem">@Error</div>
+    }
+
+    @if (Question is not null)
+    {
+        <div class="battle-question">
+            <QuestionCard Question="Question" Feedback="Feedback" @bind-SelectedOptionId="SelectedOptionId" OnValidate="ValidateAsync" Busy="Busy">
+                <Actions>
+                    <button type="button" class="btn-eq lg" @onclick="ContinueAsync" disabled="@Busy">
+                        @(fight.IsOver ? "See the outcome →" : "Next attack →")
+                    </button>
+                </Actions>
+            </QuestionCard>
+        </div>
+    }
+
+    @if (fight.IsOver && Feedback is null && State.Answers.Count > 0)
+    {
+        <section class="section eq-card">
+            <div class="eq-card-header"><div><span class="eyebrow">Learn from the battle</span><h2>Answer review</h2></div></div>
+            @foreach (var question in State.Questions.Where(q => State.Answers.ContainsKey(q.QuestionId)))
+            {
+                var answer = State.Answers[question.QuestionId];
+                <article class="review-item @(answer.IsCorrect ? "correct" : "wrong")">
+                    <span class="chip @(answer.IsCorrect ? "success" : "danger")">@(answer.IsCorrect ? "Hit" : "Miss")</span>
+                    <h3>@question.Text</h3>
+                    @if (!answer.IsCorrect)
+                    {
+                        <dl><dt>Correct answer</dt><dd style="color:var(--eq-success)">@answer.CorrectOptionText</dd></dl>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(answer.Explanation))
+                    {
+                        <div class="explain">💡 @answer.Explanation</div>
+                    }
+                </article>
+            }
+        </section>
+    }
+}
+
+@code {
+    [Parameter] public int BattleId { get; set; }
+
+    private BossBattleState? State;
+    private BossFightState? Fight;
+    private CompanionView? Companion;
+    private GameQuestionView? Question;
+    private AnswerFeedback? Feedback;
+    private BossTurn? LastTurn;
+    private RewardSummary? Rewards;
+    private string PlayerId = string.Empty;
+    private int SelectedOptionId;
+    private int AnimationKey;
+    private bool Loading = true;
+    private bool Busy;
+    private string? Error;
+
+    private string BossVisual => Fight?.Outcome == BossBattleOutcome.Victory && Feedback is null ? "defeated"
+        : LastTurn is { IsCorrect: true } && Feedback is not null ? "hurt"
+        : LastTurn is { IsCorrect: false } && Feedback is not null ? "attack"
+        : string.Empty;
+
+    private string FoxMood => Fight?.Outcome switch
+    {
+        BossBattleOutcome.Victory => "cheer",
+        BossBattleOutcome.Defeat when Feedback is null => "sad",
+        _ when Feedback is { IsCorrect: true } => "happy",
+        _ when Feedback is { IsCorrect: false } => "sad",
+        _ => "neutral"
+    };
+
+    private string FoxLine
+    {
+        get
+        {
+            var context = new FoxContext(string.Empty, Companion?.Name ?? "Pip", Boss: State?.Boss.Name);
+            var seed = Question?.QuestionId ?? BattleId;
+            if (Fight is { IsOver: true } && Feedback is null)
+            {
+                return FoxMessages.Say(Fight.Outcome == BossBattleOutcome.Victory ? FoxMoment.BossVictory : FoxMoment.BossDefeat, context, BattleId);
+            }
+            if (Feedback is not null)
+            {
+                return FoxMessages.Say(Feedback.IsCorrect ? FoxMoment.Success : FoxMoment.Encourage, context, seed);
+            }
+            return State?.Answers.Count == 0 ? FoxMessages.Say(FoxMoment.BossReady, context, seed) : "Read carefully, then strike!";
+        }
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        Loading = true;
+        try
+        {
+            PlayerId = await CurrentUser.RequireUserIdAsync();
+            Companion = await CompanionService.GetCompanionAsync(PlayerId);
+            await LoadAsync();
+        }
+        catch (Exception)
+        {
+            State = null;
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+
+    private async Task LoadAsync()
+    {
+        State = await BossService.GetBattleAsync(BattleId, PlayerId);
+        Fight = State?.Fight;
+        Question = State?.CurrentQuestion;
+        Feedback = null;
+        LastTurn = null;
+        SelectedOptionId = 0;
+        Rewards ??= State is not null ? RewardNotifications.Take(State.SessionId) : null;
+    }
+
+    private async Task ValidateAsync()
+    {
+        if (State is null || Question is null || SelectedOptionId == 0 || Busy)
+        {
+            return;
+        }
+
+        Busy = true;
+        Error = null;
+        try
+        {
+            var result = await BossService.SubmitAnswerAsync(BattleId, Question.QuestionId, SelectedOptionId, PlayerId);
+            Feedback = result.Feedback;
+            LastTurn = result.Turn;
+            Fight = result.Fight;
+            AnimationKey++;
+            if (result.Rewards is not null)
+            {
+                Rewards = result.Rewards;
+                Companion = await CompanionService.GetCompanionAsync(PlayerId);
+            }
+        }
+        catch (InvalidOperationException exception)
+        {
+            Error = exception.Message;
+            await LoadAsync();
+        }
+        catch (Exception)
+        {
+            Error = "Your answer could not be saved. Please try again.";
+        }
+        finally
+        {
+            Busy = false;
+        }
+    }
+
+    private async Task ContinueAsync()
+    {
+        Busy = true;
+        try
+        {
+            await LoadAsync();
+        }
+        finally
+        {
+            Busy = false;
+        }
+    }
+}

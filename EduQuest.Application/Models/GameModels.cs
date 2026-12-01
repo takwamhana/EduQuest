@@ -9,7 +9,8 @@ public sealed record GameQuestionView(
     string? ImageUrl,
     int Points,
     string? TopicName,
-    IReadOnlyList<GameOptionView> Options);
+    IReadOnlyList<GameOptionView> Options,
+    bool HintUsed = false);
 
 /// <summary>Returned only after the server has validated a submitted answer.</summary>
 public sealed record AnswerFeedback(
@@ -40,6 +41,10 @@ public sealed class GameState
     public int Score { get; init; }
     public IReadOnlyList<GameQuestionView> Questions { get; init; } = Array.Empty<GameQuestionView>();
     public IReadOnlyDictionary<int, AnswerFeedback> Answers { get; init; } = new Dictionary<int, AnswerFeedback>();
+    /// <summary>Zone name when the game is a mission of the adventure map.</summary>
+    public string? ZoneName { get; init; }
+    /// <summary>Fox hints left in this mission. A hint becomes available after the first mistake.</summary>
+    public int HintsRemaining { get; init; }
 
     public int FirstUnansweredIndex => FirstUnansweredIndexFrom(Answers, 0);
 
@@ -86,6 +91,9 @@ public sealed class GameResultView
     public int CorrectAnswers { get; init; }
     public int TotalQuestions { get; init; }
     public int SuccessPercent { get; init; }
+    /// <summary>Stars earned by this game (0-3), from the 50/70/90 % thresholds.</summary>
+    public int Stars { get; init; }
+    public string? ZoneName { get; init; }
     public int? PreviousBestPercent { get; init; }
     public TimeSpan? Duration { get; init; }
     public int XpEarned { get; init; }
@@ -108,4 +116,6 @@ public sealed record GameHistoryItem(
     int TotalQuestions,
     int SuccessPercent,
     DateTime StartedAt,
-    DateTime? CompletedAt);
+    DateTime? CompletedAt,
+    bool IsBossBattle = false,
+    int? BossBattleId = null);

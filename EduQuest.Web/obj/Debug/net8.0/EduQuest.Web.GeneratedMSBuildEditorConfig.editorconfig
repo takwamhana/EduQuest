@@ -22,6 +22,38 @@ build_property._RazorSourceGeneratorDebug =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBcHAucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Art/BossArt.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBcnRcQm9zc0FydC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Art/Fox.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBcnRcRm94LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Art/FoxMark.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBcnRcRm94TWFyay5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Art/FoxSays.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBcnRcRm94U2F5cy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Art/Landmark.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBcnRcTGFuZG1hcmsucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Art/MasteryRing.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBcnRcTWFzdGVyeVJpbmcucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Art/Stars.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBcnRcU3RhcnMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Art/WorldIsland.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBcnRcV29ybGRJc2xhbmQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Layout/AdminLayout.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcQWRtaW5MYXlvdXQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
@@ -40,6 +72,14 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Layout/StudentLayout.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcU3R1ZGVudExheW91dC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Pages/Admin/AdminAccessories.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xBZG1pblxBZG1pbkFjY2Vzc29yaWVzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Pages/Admin/AdminBosses.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xBZG1pblxBZG1pbkJvc3Nlcy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Pages/Admin/AdminCategories.razor]
@@ -64,6 +104,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Pages/Admin/AdminQuestions.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xBZG1pblxBZG1pblF1ZXN0aW9ucy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Pages/Admin/AdminSkills.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xBZG1pblxBZG1pblNraWxscy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Pages/Admin/AdminTopics.razor]
@@ -110,8 +154,16 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTdHVkZW50XEFjaGlldmVtZW50cy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Pages/Student/CategoryDetails.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTdHVkZW50XENhdGVnb3J5RGV0YWlscy5yYXpvcg==
+[C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Pages/Student/BossBattle.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTdHVkZW50XEJvc3NCYXR0bGUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Pages/Student/Bosses.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTdHVkZW50XEJvc3Nlcy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Pages/Student/BossStart.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTdHVkZW50XEJvc3NTdGFydC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Pages/Student/Dashboard.razor]
@@ -130,8 +182,8 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTdHVkZW50XEhpc3RvcnkucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Pages/Student/Play.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTdHVkZW50XFBsYXkucmF6b3I=
+[C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Pages/Student/MyFox.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTdHVkZW50XE15Rm94LnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Pages/Student/Profile.razor]
@@ -150,6 +202,18 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTdHVkZW50XFJldmlzaW9uUHJhY3RpY2UucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Pages/Student/SkillTree.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTdHVkZW50XFNraWxsVHJlZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Pages/Student/World.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTdHVkZW50XFdvcmxkLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Pages/Student/Worlds.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTdHVkZW50XFdvcmxkcy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/RedirectToLogin.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xSZWRpcmVjdFRvTG9naW4ucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
@@ -162,8 +226,8 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcQWNjZXNzRGVuaWVkUGFuZWwucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Shared/CategoryCard.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcQ2F0ZWdvcnlDYXJkLnJhem9y
+[C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Shared/BossCard.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcQm9zc0NhcmQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/mhana/OneDrive/Bureau/EduQuest/EduQuest.Web/Components/Shared/ConfirmDialog.razor]

@@ -6,6 +6,8 @@
 @inject IGameService GameService
 @inject NavigationManager Navigation
 @inject EduQuest.Web.Services.RewardNotifications RewardNotifications
+@inject IProgressionService Progression
+@inject ICompanionService CompanionService
 
 <PageTitle>Results — EduQuest</PageTitle>
 
@@ -24,10 +26,13 @@ else if (Result is null)
 }
 else
 {
-    <section class="eq-card result-hero">
-        <div class="big" aria-hidden="true">@Icon</div>
-        <span class="eyebrow">@Result.CategoryIcon @Result.CategoryName · @Result.LevelName@(Result.TopicName is null ? "" : $" · {Result.TopicName}")</span>
+    <section class="eq-card result-hero page-enter">
+        <div style="display:flex;justify-content:center">
+            <FoxSays Companion="Fox" Mood="@(Result.SuccessPercent >= 70 ? "cheer" : Result.SuccessPercent >= 50 ? "happy" : "sad")" Size="110" Message="@FoxLine" />
+        </div>
+        <span class="eyebrow">@Result.CategoryIcon @Result.CategoryName · @Result.LevelName@(Result.ZoneName is null ? "" : $" · {Result.ZoneName}")</span>
         <h1>@Headline</h1>
+        <div style="font-size:2.2rem;margin:.25rem 0 .5rem"><Stars Count="Result.Stars" /></div>
         <p class="muted" style="max-width:560px;margin:0 auto">@Result.Advice</p>
 
         <div class="result-score">
@@ -67,8 +72,46 @@ else
                 {
                     <span class="chip success">✅ Quest complete: @quest.Title (+@quest.XpReward XP)</span>
                 }
+                @foreach (var skill in Rewards.MasteredSkills)
+                {
+                    <span class="chip success">🌟 Skill mastered: @skill</span>
+                }
+                @foreach (var zone in Rewards.UnlockedZones)
+                {
+                    <span class="chip accent">🗝️ Zone unlocked: @zone</span>
+                }
+                @foreach (var zone in Rewards.CompletedZones)
+                {
+                    <span class="chip success">🏁 Zone completed: @zone</span>
+                }
+                @foreach (var item in Rewards.NewAccessories)
+                {
+                    <span class="chip">🎁 New fox accessory: @item.Name</span>
+                }
+                @if (Rewards.EvolvedTo is { } stage)
+                {
+                    <span class="chip accent">✨ Your fox evolved into a @CompanionRules.Info(stage).Name!</span>
+                }
             }
         </div>
+
+        @if (Changes.Count > 0)
+        {
+            <div style="max-width:560px;margin:1.25rem auto 0;text-align:left">
+                <h2 style="font-size:1.05rem">🌳 Your skills after this mission</h2>
+                @foreach (var change in Changes)
+                {
+                    <div class="skill-change">
+                        <span><strong>@change.Skill.Name</strong> <small class="muted">· @change.Skill.ZoneName · @SkillMasteryRules.Label(change.Skill.Status)</small></span>
+                        <span class="delta @(change.Delta > 0 ? "up" : change.Delta < 0 ? "down" : "")">@change.MasteryBefore% → @change.Skill.MasteryPercent%</span>
+                        <div class="bars" aria-hidden="true">
+                            <span class="after" style="width:@(change.Skill.MasteryPercent)%"></span>
+                            <span class="before" style="width:@(Math.Min(change.MasteryBefore, change.Skill.MasteryPercent))%"></span>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
 
         <div class="btn-row" style="justify-content:center;margin-top:1.5rem">
             @if (Result.HarderLevelId is { } harder)
@@ -84,7 +127,11 @@ else
             {
                 <a class="btn-eq secondary" href="/revision">🔁 Revision Room</a>
             }
-            <a class="btn-eq ghost" href="/student/dashboard">Dashboard</a>
+            @if (Result.TopicId is { } zoneId)
+            {
+                <a class="btn-eq secondary" href="/student/worlds/@Result.CategoryId?zone=@zoneId">🗺️ Back to @Result.ZoneName</a>
+            }
+            <a class="btn-eq ghost" href="/student/dashboard">My camp</a>
         </div>
     </section>
 
@@ -139,10 +186,29 @@ else
 
     private GameResultView? Result;
     private RewardSummary? Rewards;
+    private IReadOnlyList<SkillChange> Changes = Array.Empty<SkillChange>();
+    private CompanionView? Fox;
+
+    private string FoxLine
+    {
+        get
+        {
+            var context = new FoxContext(string.Empty, Fox?.Name ?? "Pip",
+                Skill: Rewards?.MasteredSkills.FirstOrDefault() ?? Changes.OrderBy(c => c.Skill.MasteryPercent).FirstOrDefault()?.Skill.Name,
+                Zone: Rewards?.UnlockedZones.FirstOrDefault(),
+                Stage: Rewards?.EvolvedTo is { } stage ? CompanionRules.Info(stage).Name : null);
+            if (Rewards?.EvolvedTo is not null) return FoxMessages.Say(FoxMoment.Evolution, context, SessionId);
+            if (Rewards?.UnlockedZones.Count > 0) return FoxMessages.Say(FoxMoment.ZoneUnlocked, context, SessionId);
+            if (Rewards?.MasteredSkills.Count > 0) return FoxMessages.Say(FoxMoment.SkillMastered, context, SessionId);
+            if (Rewards?.LeveledUp == true) return FoxMessages.Say(FoxMoment.LevelUp, context, SessionId);
+            return Result?.SuccessPercent >= 70
+                ? FoxMessages.Say(FoxMoment.Success, context, SessionId)
+                : FoxMessages.Say(context.Skill is null ? FoxMoment.Encourage : FoxMoment.Review, context, SessionId);
+        }
+    }
     private bool Loading = true;
     private bool OnlyMistakes;
 
-    private string Icon => Result?.SuccessPercent switch { >= 90 => "🏆", >= 70 => "🌟", >= 50 => "💪", _ => "📖" };
     private string Headline => Result?.SuccessPercent switch
     {
         >= 90 => "Outstanding work!",
@@ -156,8 +222,14 @@ else
         Loading = true;
         try
         {
-            Result = await GameService.GetResultAsync(SessionId, await CurrentUser.RequireUserIdAsync());
+            var playerId = await CurrentUser.RequireUserIdAsync();
+            Result = await GameService.GetResultAsync(SessionId, playerId);
             Rewards ??= RewardNotifications.Take(SessionId);
+            if (Result is not null)
+            {
+                Changes = await Progression.GetSkillChangesAsync(playerId, SessionId);
+                Fox = await CompanionService.GetCompanionAsync(playerId);
+            }
         }
         catch (Exception)
         {

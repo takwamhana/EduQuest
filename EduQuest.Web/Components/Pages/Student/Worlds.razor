@@ -1,0 +1,108 @@
+@page "/student/worlds"
+@page "/student/play"
+@layout Layout.StudentLayout
+@attribute [Authorize(Roles = Roles.Student)]
+@inject ICurrentUserService CurrentUser
+@inject IProgressionService Progression
+
+<PageTitle>World map — EduQuest</PageTitle>
+
+@if (Loading)
+{
+    <div class="eq-loading">Unfolding the map…</div>
+}
+else if (Snapshot is null)
+{
+    <div class="eq-alert error">The map could not be loaded. Please refresh the page.</div>
+}
+else if (Snapshot.Worlds.Count == 0)
+{
+    <div class="eq-empty"><span class="emoji">🗺️</span><h3>No worlds yet</h3>Worlds appear here as soon as subjects are published.</div>
+}
+else
+{
+    <div class="page-enter">
+        <section class="realm" aria-label="The realm of EduQuest">
+            <div class="realm-title">
+                <h1>The Realm of EduQuest</h1>
+                <p>Choose a world to explore. Every lesson is an adventure!</p>
+            </div>
+
+            <svg class="realm-paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path d="@RealmPath" vector-effect="non-scaling-stroke" />
+            </svg>
+
+            @for (var i = 0; i < Snapshot.Worlds.Count; i++)
+            {
+                var world = Snapshot.Worlds[i];
+                var percent = world.MaxStars == 0 ? 0 : world.Stars * 100 / world.MaxStars;
+                <a class="realm-island realm-pos-@Math.Min(i, 5)" href="/student/worlds/@world.CategoryId" style="--world:@world.Color"
+                   aria-label="@world.WorldName: @world.ZonesUnlocked of @world.Zones.Count zones open, @world.Stars stars">
+                    <WorldIsland Theme="@world.Theme" Color="@world.Color" />
+                    <span class="plate">
+                        <strong>@world.WorldName</strong>
+                        <span class="meta">
+                            <Stars Count="world.Stars" Max="world.MaxStars" Small="true" />
+                            <span>🗝️ @world.ZonesUnlocked/@world.Zones.Count zones</span>
+                            @if (world.Bosses.Any(b => b.Unlocked && !b.Defeated))
+                            {
+                                <span title="A boss is ready">🐉</span>
+                            }
+                        </span>
+                        <span class="bar" aria-hidden="true"><span style="width:@(percent)%"></span></span>
+                    </span>
+                </a>
+            }
+        </section>
+
+        <section class="realm-summary" aria-label="Your adventure">
+            <StatTile Icon="⭐" Tone="orange" Label="Stars collected" Value="@Snapshot.TotalStars.ToString()" Hint="@($"of {Snapshot.Worlds.Sum(w => w.MaxStars)}")" />
+            <StatTile Icon="🌳" Tone="green" Label="Skills mastered" Value="@Snapshot.SkillsMastered.ToString()" Hint="@($"of {Snapshot.Skills.Count()}")" />
+            <StatTile Icon="🗺️" Tone="blue" Label="Zones completed" Value="@Snapshot.ZonesCompleted.ToString()" Hint="@($"{Snapshot.Zones.Count(z => z.Unlocked)} unlocked")" />
+            <StatTile Icon="🐉" Tone="pink" Label="Bosses defeated" Value="@Snapshot.BossesDefeated.ToString()" Hint="@($"of {Snapshot.Bosses.Count()}")" />
+        </section>
+    </div>
+}
+
+@code {
+    private AdventureSnapshot? Snapshot;
+    private bool Loading = true;
+
+    // Island anchors (centre of each island in % of the map), matching the .realm-pos-* classes.
+    private static readonly (double X, double Y)[] Anchors = { (23.5, 28), (76.5, 26), (27.5, 70), (73.5, 68), (49, 45), (48, 83) };
+
+    private string RealmPath
+    {
+        get
+        {
+            var count = Math.Min(Snapshot?.Worlds.Count ?? 0, Anchors.Length);
+            if (count < 2) return string.Empty;
+            var order = new[] { 0, 1, 3, 2, 4, 5 }.Where(index => index < count).ToList();
+            var points = order.Select(index => Anchors[index]).ToList();
+            var path = FormattableString.Invariant($"M{points[0].X},{points[0].Y}");
+            for (var i = 1; i < points.Count; i++)
+            {
+                var (x0, y0) = points[i - 1];
+                var (x1, y1) = points[i];
+                path += FormattableString.Invariant($" Q{(x0 + x1) / 2 + 4},{(y0 + y1) / 2 - 8} {x1},{y1}");
+            }
+            return path;
+        }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            Snapshot = await Progression.GetSnapshotAsync(await CurrentUser.RequireUserIdAsync());
+        }
+        catch (Exception)
+        {
+            Snapshot = null;
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+}

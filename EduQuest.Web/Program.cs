@@ -37,6 +37,7 @@ builder.Services.AddDbContext<EduQuestDbContext>(options =>
 // Configuration (centralised, adjustable in appsettings.json)
 builder.Services.AddSingleton(builder.Configuration.GetSection(GameSettings.SectionName).Get<GameSettings>() ?? new GameSettings());
 builder.Services.AddSingleton(builder.Configuration.GetSection(LearningSettings.SectionName).Get<LearningSettings>() ?? new LearningSettings());
+builder.Services.AddSingleton(builder.Configuration.GetSection(ProgressionSettings.SectionName).Get<ProgressionSettings>() ?? new ProgressionSettings());
 
 // Repositories
 builder.Services.AddScoped(
@@ -61,6 +62,10 @@ builder.Services.AddScoped<IGamificationService, GamificationService>();
 builder.Services.AddScoped<IQuestionImportService, QuestionImportService>();
 builder.Services.AddScoped<IUserAdminService, UserAdminService>();
 builder.Services.AddScoped<IProfileService, ProfileService>();
+builder.Services.AddScoped<IProgressionService, ProgressionService>();
+builder.Services.AddScoped<ICompanionService, CompanionService>();
+builder.Services.AddScoped<IBossService, BossService>();
+builder.Services.AddScoped<IAdventureAdminService, AdventureAdminService>();
 
 // Web services
 builder.Services.AddHttpContextAccessor();

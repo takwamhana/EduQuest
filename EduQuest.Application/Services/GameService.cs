@@ -8,8 +8,9 @@ using EduQuest.Domain.Entities;
 namespace EduQuest.Application.Services;
 
 /// <summary>
-/// Game engine. Question selection, answer validation, scoring and completion all happen here,
-/// server-side; the UI only sends ids and never receives which option is correct before answering.
+/// Game engine for missions. Question selection, unlock checks, answer validation, scoring and
+/// completion all happen here, server-side; the UI only sends ids and never receives which option is
+/// correct before answering. Boss battles reuse the same mechanics through <see cref="GameEngine"/>.
 /// </summary>
 public class GameService : IGameService
 {
@@ -20,6 +21,7 @@ public class GameService : IGameService
     private readonly ITopicRepository _topicRepository;
     private readonly IRevisionService _revisionService;
     private readonly IGamificationService _gamificationService;
+    private readonly IProgressionService _progressionService;
     private readonly GameSettings _gameSettings;
     private readonly LearningSettings _learningSettings;
 
@@ -31,6 +33,7 @@ public class GameService : IGameService
         ITopicRepository topicRepository,
         IRevisionService revisionService,
         IGamificationService gamificationService,
+        IProgressionService progressionService,
         GameSettings gameSettings,
         LearningSettings learningSettings)
     {
@@ -41,6 +44,7 @@ public class GameService : IGameService
         _topicRepository = topicRepository;
         _revisionService = revisionService;
         _gamificationService = gamificationService;
+        _progressionService = progressionService;
         _gameSettings = gameSettings;
         _learningSettings = learningSettings;
     }
@@ -64,12 +68,28 @@ public class GameService : IGameService
             return StartGameResult.Failed("This level does not exist.");
         }
 
+        IReadOnlyCollection<int>? allowedTopics = null;
         if (topicId.HasValue)
         {
             var topic = await _topicRepository.GetByIdAsync(topicId.Value);
             if (topic is null || topic.CategoryId != categoryId || !topic.IsActive)
             {
                 return StartGameResult.Failed("This topic does not exist or is no longer available.");
+            }
+
+            // Locked zones and skills cannot be played, whatever URL is used.
+            if (await _progressionService.GetMissionLockReasonAsync(playerId, topic.Id, levelId) is { } reason)
+            {
+                return StartGameResult.Failed(reason);
+            }
+        }
+        else
+        {
+            // A mixed game only draws questions from the zones and skills the player has unlocked.
+            allowedTopics = await _progressionService.GetPlayableTopicIdsAsync(playerId, categoryId, levelId);
+            if (allowedTopics.Count == 0)
+            {
+                return StartGameResult.Failed("You haven't unlocked any zone of this world at this level yet. Start with an available zone on the map.");
             }
         }
 
@@ -85,7 +105,7 @@ public class GameService : IGameService
             }
         }
 
-        var eligible = await _questionRepository.GetPlayableQuestionIdsAsync(categoryId, levelId, topicId);
+        var eligible = await _questionRepository.GetPlayableQuestionIdsAsync(categoryId, levelId, topicId, allowedTopics);
         if (eligible.Count == 0)
         {
             return StartGameResult.Failed("There are no questions available for this selection yet. Try another level or topic.");
@@ -96,21 +116,12 @@ public class GameService : IGameService
 
         var selectedIds = QuestionSelector.Select(eligible, recent, Math.Max(1, _gameSettings.QuestionsPerSession), Random);
         var questions = (await _questionRepository.GetWithOptionsByIdsAsync(selectedIds)).ToDictionary(q => q.Id);
-
-        var selections = selectedIds
-            .Where(questions.ContainsKey)
-            .Select((id, index) => new SessionQuestion
-            {
-                QuestionId = id,
-                QuestionOrder = index,
-                OptionOrder = QuestionSelector.SerializeOrder(
-                    QuestionSelector.Shuffle(questions[id].Options.Select(option => option.Id), Random))
-            })
-            .ToList();
+        var selections = GameEngine.BuildSelection(selectedIds, questions, Random);
 
         var session = await _gameRepository.CreateSessionAsync(new GameSession
         {
             PlayerId = playerId,
+            Mode = GameMode.Mission,
             CategoryId = categoryId,
             LevelId = levelId,
             TopicId = topicId,
@@ -124,7 +135,7 @@ public class GameService : IGameService
     public async Task<GameState?> GetGameStateAsync(int sessionId, string playerId)
     {
         var session = await GetOwnedSessionAsync(sessionId, playerId);
-        if (session is null)
+        if (session is null || session.Mode != GameMode.Mission)
         {
             return null;
         }
@@ -142,14 +153,16 @@ public class GameService : IGameService
             LevelName = session.Level.Name,
             TopicId = session.TopicId,
             TopicName = session.Topic?.Name,
+            ZoneName = session.Topic?.DisplayZoneName,
             IsCompleted = session.CompletedAt.HasValue,
             Score = session.Score,
-            Questions = selections.Select(ToView).ToList(),
+            HintsRemaining = Math.Max(0, _gameSettings.HintsPerMission - selections.Count(selection => selection.HintRemovedOptionId.HasValue)),
+            Questions = selections.Select(GameEngine.ToView).ToList(),
             Answers = selections
                 .Where(selection => answers.ContainsKey(selection.QuestionId))
                 .ToDictionary(
                     selection => selection.QuestionId,
-                    selection => BuildFeedback(selection.Question, answers[selection.QuestionId]))
+                    selection => GameEngine.BuildFeedback(selection.Question, answers[selection.QuestionId]))
         };
     }
 
@@ -160,6 +173,11 @@ public class GameService : IGameService
         var session = await GetOwnedSessionAsync(sessionId, playerId)
             ?? throw new UnauthorizedAccessException("This game does not belong to the signed-in student.");
 
+        if (session.Mode != GameMode.Mission)
+        {
+            throw new InvalidOperationException("Boss battles are answered from the battle screen.");
+        }
+
         if (session.CompletedAt.HasValue)
         {
             throw new InvalidOperationException("This game is already finished.");
@@ -169,45 +187,74 @@ public class GameService : IGameService
         var selection = selections.FirstOrDefault(item => item.QuestionId == questionId)
             ?? throw new ArgumentException("This question is not part of the current game.");
 
-        var question = selection.Question;
-        var existing = session.Answers.FirstOrDefault(answer => answer.QuestionId == questionId);
-        if (existing is not null)
+        var (answer, isNew) = await GameEngine.RecordAnswerAsync(_gameRepository, _revisionService, session, selection, selectedOptionId, playerId);
+        if (isNew)
         {
-            return BuildFeedback(question, existing);
+            var answered = session.Answers
+                .Where(item => item.QuestionId != questionId)
+                .Append(answer)
+                .ToList();
+            GameEngine.ApplyScore(session, selections, answered);
+            await _gameRepository.UpdateSessionAsync(session);
         }
 
-        var option = question.Options.FirstOrDefault(item => item.Id == selectedOptionId)
-            ?? throw new ArgumentException("Invalid answer option.");
+        return GameEngine.BuildFeedback(selection.Question, answer);
+    }
 
-        var answer = new SessionAnswer
-        {
-            GameSessionId = sessionId,
-            QuestionId = questionId,
-            SelectedOptionId = option.Id,
-            IsCorrect = option.IsCorrect,
-            AnsweredAt = DateTime.UtcNow
-        };
+    public async Task<GameQuestionView> UseHintAsync(int sessionId, int questionId, string playerId)
+    {
+        RequirePlayer(playerId);
 
-        if (!await _gameRepository.TryAddAnswerAsync(answer))
+        var session = await GetOwnedSessionAsync(sessionId, playerId)
+            ?? throw new UnauthorizedAccessException("This game does not belong to the signed-in student.");
+
+        if (session.Mode != GameMode.Mission || session.CompletedAt.HasValue)
         {
-            // A concurrent submission (double click, second tab) already stored an answer.
-            var stored = (await _gameRepository.GetSessionAsync(sessionId))?.Answers
-                .FirstOrDefault(item => item.QuestionId == questionId);
-            return stored is null
-                ? throw new InvalidOperationException("The answer could not be saved. Please try again.")
-                : BuildFeedback(question, stored);
+            throw new InvalidOperationException("Hints are only available during a mission.");
         }
 
-        await _revisionService.RecordGameAttemptAsync(playerId, questionId, answer.IsCorrect);
+        var selections = await _gameRepository.GetSelectedQuestionsAsync(sessionId);
+        var selection = selections.FirstOrDefault(item => item.QuestionId == questionId)
+            ?? throw new ArgumentException("This question is not part of the current game.");
 
-        var answered = session.Answers
-            .Where(item => item.QuestionId != questionId)
-            .Append(answer)
-            .ToList();
-        ApplyScore(session, selections, answered);
-        await _gameRepository.UpdateSessionAsync(session);
+        if (selection.HintRemovedOptionId.HasValue)
+        {
+            return GameEngine.ToView(selection); // Already hinted: idempotent.
+        }
 
-        return BuildFeedback(question, answer);
+        if (session.Answers.Any(answer => answer.QuestionId == questionId))
+        {
+            throw new InvalidOperationException("This question has already been answered.");
+        }
+
+        if (!session.Answers.Any(answer => !answer.IsCorrect))
+        {
+            throw new InvalidOperationException("The fox gives hints once a mission gets difficult — after your first mistake.");
+        }
+
+        if (selections.Count(item => item.HintRemovedOptionId.HasValue) >= _gameSettings.HintsPerMission)
+        {
+            throw new InvalidOperationException("You have used every hint of this mission.");
+        }
+
+        var wrongOptions = selection.Question.Options.Where(option => !option.IsCorrect).ToList();
+        if (selection.Question.Options.Count < 3 || wrongOptions.Count == 0)
+        {
+            throw new InvalidOperationException("This question is too short for a hint.");
+        }
+
+        var removed = wrongOptions[Random.Next(wrongOptions.Count)];
+        if (await _gameRepository.TrySetHintAsync(selection.Id, removed.Id))
+        {
+            selection.HintRemovedOptionId = removed.Id;
+        }
+        else
+        {
+            // A concurrent request stored a hint first: return the persisted one.
+            selection = (await _gameRepository.GetSelectedQuestionsAsync(sessionId)).First(item => item.QuestionId == questionId);
+        }
+
+        return GameEngine.ToView(selection);
     }
 
     public async Task<RewardSummary> CompleteSessionAsync(int sessionId, string playerId)
@@ -216,6 +263,11 @@ public class GameService : IGameService
 
         var session = await GetOwnedSessionAsync(sessionId, playerId)
             ?? throw new UnauthorizedAccessException("This game does not belong to the signed-in student.");
+
+        if (session.Mode != GameMode.Mission)
+        {
+            throw new InvalidOperationException("Boss battles end automatically.");
+        }
 
         if (!session.CompletedAt.HasValue)
         {
@@ -227,20 +279,20 @@ public class GameService : IGameService
                 throw new InvalidOperationException("Answer every question before finishing the game.");
             }
 
-            ApplyScore(session, selections, session.Answers.ToList());
+            GameEngine.ApplyScore(session, selections, session.Answers.ToList());
             session.TotalQuestions = selections.Count;
             session.CompletedAt = DateTime.UtcNow;
             await _gameRepository.UpdateSessionAsync(session);
         }
 
-        // Idempotent: the XP ledger guarantees a session is only rewarded once.
+        // Idempotent: the XP ledger and the reward log guarantee a session is only rewarded once.
         return await _gamificationService.OnGameCompletedAsync(playerId, sessionId);
     }
 
     public async Task<GameResultView?> GetResultAsync(int sessionId, string playerId)
     {
         var session = await GetOwnedSessionAsync(sessionId, playerId);
-        if (session is null || !session.CompletedAt.HasValue)
+        if (session is null || !session.CompletedAt.HasValue || session.Mode != GameMode.Mission)
         {
             return null;
         }
@@ -283,6 +335,11 @@ public class GameService : IGameService
             .ThenByDescending(topic => topic.Total)
             .FirstOrDefault();
 
+        // A harder level is only suggested when the player has unlocked it for this zone.
+        var harderUnlocked = harder is not null
+            && (session.TopicId is not { } topicId
+                || await _progressionService.GetMissionLockReasonAsync(playerId, topicId, harder.Id) is null);
+
         return new GameResultView
         {
             SessionId = session.Id,
@@ -293,16 +350,18 @@ public class GameService : IGameService
             LevelName = session.Level.Name,
             TopicId = session.TopicId,
             TopicName = session.Topic?.Name,
+            ZoneName = session.Topic?.DisplayZoneName,
             Score = session.Score,
             CorrectAnswers = session.CorrectAnswers,
             TotalQuestions = session.TotalQuestions,
             SuccessPercent = percent,
+            Stars = StarRules.ForPercent(percent, _learningSettings),
             PreviousBestPercent = previousBest,
             Duration = session.CompletedAt - session.StartedAt,
             XpEarned = await _gamificationService.GetXpForSessionAsync(playerId, session.Id),
-            Advice = AdaptiveRules.GameAdvice(band, harder is not null),
-            HarderLevelId = band == PerformanceBand.Excellent ? harder?.Id : null,
-            HarderLevelName = band == PerformanceBand.Excellent ? harder?.Name : null,
+            Advice = AdaptiveRules.GameAdvice(band, harder is not null && harderUnlocked),
+            HarderLevelId = band == PerformanceBand.Excellent && harderUnlocked ? harder?.Id : null,
+            HarderLevelName = band == PerformanceBand.Excellent && harderUnlocked ? harder?.Name : null,
             WeakestTopicId = band is PerformanceBand.NeedsPractice or PerformanceBand.NeedsReview ? weakest?.Value : null,
             WeakestTopicName = band is PerformanceBand.NeedsPractice or PerformanceBand.NeedsReview ? weakest?.Name : null,
             Answers = reviewed
@@ -313,6 +372,7 @@ public class GameService : IGameService
     {
         RequirePlayer(playerId);
         var sessions = await _gameRepository.GetHistoryAsync(playerId, Math.Clamp(take, 1, 200));
+        var battles = await _gameRepository.GetBossBattleIdsAsync(sessions.Where(session => session.Mode == GameMode.Boss).Select(session => session.Id).ToList());
         return sessions.Select(session => new GameHistoryItem(
             session.Id,
             session.Category.Name,
@@ -324,7 +384,9 @@ public class GameService : IGameService
             session.TotalQuestions,
             AdaptiveRules.Percent(session.CorrectAnswers, session.TotalQuestions),
             session.StartedAt,
-            session.CompletedAt)).ToList();
+            session.CompletedAt,
+            session.Mode == GameMode.Boss,
+            battles.TryGetValue(session.Id, out var battleId) ? battleId : null)).ToList();
     }
 
     private async Task<GameSession?> GetOwnedSessionAsync(int sessionId, string playerId)
@@ -336,42 +398,6 @@ public class GameService : IGameService
 
         var session = await _gameRepository.GetSessionAsync(sessionId);
         return session is not null && session.PlayerId == playerId ? session : null;
-    }
-
-    private static void ApplyScore(GameSession session, IReadOnlyList<SessionQuestion> selections, IReadOnlyCollection<SessionAnswer> answers)
-    {
-        var points = selections.ToDictionary(selection => selection.QuestionId, selection => selection.Question.Points);
-        var correct = answers.Where(answer => answer.IsCorrect).ToList();
-        session.CorrectAnswers = correct.Count;
-        session.Score = correct.Sum(answer => points.TryGetValue(answer.QuestionId, out var value) ? value : 0);
-    }
-
-    private static GameQuestionView ToView(SessionQuestion selection)
-    {
-        var question = selection.Question;
-        var order = QuestionSelector.ParseOrder(selection.OptionOrder);
-        var byId = question.Options.ToDictionary(option => option.Id);
-
-        // Persisted order first; options added after the session started (or legacy sessions) follow by id.
-        var ordered = order.Where(byId.ContainsKey).Select(id => byId[id])
-            .Concat(question.Options.Where(option => !order.Contains(option.Id)).OrderBy(option => option.Id))
-            .Select(option => new GameOptionView(option.Id, option.Text))
-            .ToList();
-
-        return new GameQuestionView(question.Id, question.Text, question.ImageUrl, question.Points, question.Topic?.Name, ordered);
-    }
-
-    private static AnswerFeedback BuildFeedback(Question question, SessionAnswer answer)
-    {
-        var correct = question.Options.FirstOrDefault(option => option.IsCorrect);
-        return new AnswerFeedback(
-            question.Id,
-            answer.SelectedOptionId,
-            answer.IsCorrect,
-            correct?.Id ?? 0,
-            correct?.Text ?? string.Empty,
-            question.Explanation,
-            answer.IsCorrect ? question.Points : 0);
     }
 
     private static void RequirePlayer(string playerId)

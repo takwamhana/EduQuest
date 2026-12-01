@@ -33,9 +33,27 @@ public sealed class TestDatabase : IDisposable
     public EduQuestDbContext CreateContext() =>
         new(new DbContextOptionsBuilder<EduQuestDbContext>().UseSqlite(_connection).Options);
 
-    public GamificationService Gamification() => new(Context);
+    public ProgressionSettings ProgressionSettings { get; } = new();
+
+    public ProgressionService Progression() => new(Context, ProgressionSettings, new LearningSettings());
+
+    public GamificationService Gamification() => new(Context, Progression());
 
     public RevisionService Revision() => new(Context, Gamification());
+
+    public CompanionService Companion() => new(Context, Progression(), Gamification(), ProgressionSettings);
+
+    public BossService Bosses(int seed = 7) => new(
+        Context,
+        new GameRepository(Context),
+        new QuestionRepository(Context),
+        Revision(),
+        Gamification(),
+        Progression(),
+        GameSettings)
+    { Random = new Random(seed) };
+
+    public AdventureAdminService AdventureAdmin() => new(Context, CurrentUser);
 
     public GameService Game(int seed = 42) => new(
         new GameRepository(Context),
@@ -45,6 +63,7 @@ public sealed class TestDatabase : IDisposable
         new TopicRepository(Context),
         Revision(),
         Gamification(),
+        Progression(),
         GameSettings,
         new LearningSettings())
     { Random = new Random(seed) };

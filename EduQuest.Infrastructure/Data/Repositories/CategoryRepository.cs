@@ -33,7 +33,11 @@ public class CategoryRepository
                 category.Icon,
                 category.IsActive,
                 category.Topics.Count,
-                category.Questions.Count))
+                category.Questions.Count,
+                category.WorldName,
+                category.Theme,
+                category.Color,
+                category.DisplayOrder))
             .ToListAsync();
     }
 

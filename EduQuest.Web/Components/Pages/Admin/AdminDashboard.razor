@@ -2,6 +2,7 @@
 @layout Layout.AdminLayout
 @attribute [Authorize(Roles = Roles.Admin)]
 @inject IAnalyticsService AnalyticsService
+@inject IAdventureAdminService AdventureAdmin
 
 <PageTitle>Administration — EduQuest</PageTitle>
 
@@ -106,10 +107,84 @@ else
             <p class="small muted" style="padding:0 1.25rem 1rem;margin:0">A very high error rate can point to a confusing question, a wrong answer key or a difficulty mismatch.</p>
         }
     </section>
+
+    @if (Adventure is not null)
+    {
+        <section class="section">
+            <div class="page-header" style="margin-bottom:1rem">
+                <div><span class="eyebrow">The Learning Adventure</span><h2>Skills, zones, bosses and foxes</h2></div>
+                <div class="btn-row">
+                    <a class="btn-eq secondary sm" href="/admin/skills">Skills</a>
+                    <a class="btn-eq secondary sm" href="/admin/bosses">Bosses</a>
+                </div>
+            </div>
+            <div class="eq-grid">
+                <StatTile Icon="🌳" Tone="green" Label="Skills mastered (all students)" Value="@Adventure.SkillsMasteredTotal.ToString()" Hint="@($"{Adventure.Skills} skills in the tree")" />
+                <StatTile Icon="🗝️" Tone="blue" Label="Zones unlocked" Value="@Adventure.ZonesUnlockedTotal.ToString()" Hint="@($"{Adventure.Zones} active zones")" />
+                <StatTile Icon="⚔️" Tone="pink" Label="Boss battles" Value="@Adventure.BossBattles.ToString()" Hint="@($"{Adventure.BossVictories} victories")" />
+                <StatTile Icon="🦊" Tone="orange" Label="Foxes evolved" Value="@Adventure.CompanionStages.Where(s => s.Key > CompanionStage.LittleExplorer).Sum(s => s.Value).ToString()" Hint="@string.Join(" · ", CompanionRules.Stages.Select(s => $"{s.Name}: {Adventure.CompanionStages.GetValueOrDefault(s.Stage)}"))" />
+            </div>
+            <div class="section eq-grid two">
+                <section class="eq-card flush">
+                    <div class="eq-card-header" style="padding:1rem 1.25rem 0"><h3>Most practised skills</h3></div>
+                    @if (Adventure.SkillStats.Count == 0)
+                    {
+                        <div class="eq-empty">No answers yet.</div>
+                    }
+                    else
+                    {
+                        <div class="table-wrap">
+                            <table class="eq-table">
+                                <thead><tr><th>Skill</th><th>Students</th><th>Mastered</th><th>Success</th></tr></thead>
+                                <tbody>
+                                    @foreach (var stat in Adventure.SkillStats)
+                                    {
+                                        <tr>
+                                            <td><strong>@stat.SkillName</strong><div class="small muted">@stat.ZoneName</div></td>
+                                            <td>@stat.Players</td>
+                                            <td>@stat.Mastered</td>
+                                            <td><span class="chip @(stat.AverageMastery >= 70 ? "success" : stat.AverageMastery >= 50 ? "warning" : "danger")">@stat.AverageMastery%</span></td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </section>
+                <section class="eq-card flush">
+                    <div class="eq-card-header" style="padding:1rem 1.25rem 0"><h3>Boss battles</h3></div>
+                    @if (Adventure.BossStats.Count == 0)
+                    {
+                        <div class="eq-empty">No battles yet.</div>
+                    }
+                    else
+                    {
+                        <div class="table-wrap">
+                            <table class="eq-table">
+                                <thead><tr><th>Boss</th><th>Students</th><th>Battles</th><th>Win rate</th></tr></thead>
+                                <tbody>
+                                    @foreach (var stat in Adventure.BossStats)
+                                    {
+                                        <tr>
+                                            <td><strong>@stat.Name</strong></td>
+                                            <td>@stat.Players</td>
+                                            <td>@stat.Battles</td>
+                                            <td>@AdaptiveRules.Percent(stat.Victories, stat.Battles)%</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </section>
+            </div>
+        </section>
+    }
 }
 
 @code {
     private AdminDashboardMetrics? Metrics;
+    private AdventureAdminMetrics? Adventure;
     private bool Loading = true;
 
     protected override async Task OnInitializedAsync()
@@ -117,6 +192,7 @@ else
         try
         {
             Metrics = await AnalyticsService.GetAdminMetricsAsync();
+            Adventure = await AdventureAdmin.GetMetricsAsync();
         }
         catch (Exception)
         {

@@ -1,0 +1,292 @@
+@page "/student/skills"
+@layout Layout.StudentLayout
+@attribute [Authorize(Roles = Roles.Student)]
+@inject ICurrentUserService CurrentUser
+@inject IProgressionService Progression
+@inject EduQuest.Application.Settings.ProgressionSettings Settings
+@inject NavigationManager Navigation
+
+<PageTitle>Skill tree — EduQuest</PageTitle>
+
+<div class="page-header">
+    <div>
+        <span class="eyebrow">What you know, what you're learning, what comes next</span>
+        <h1>Skill tree 🌳</h1>
+        <p>Each skill is one zone at one difficulty. Master a skill to unlock the branches that grow from it.</p>
+    </div>
+</div>
+
+@if (Loading)
+{
+    <div class="eq-loading">Growing your tree…</div>
+}
+else if (Snapshot is null || World is null)
+{
+    <div class="eq-empty"><span class="emoji">🌱</span><h3>No skills yet</h3>Skills appear here once worlds and their skills are published.</div>
+}
+else
+{
+    var world = World;
+    <nav class="world-tabs" aria-label="Worlds">
+        @foreach (var item in Snapshot.Worlds.Where(w => w.SkillCount > 0))
+        {
+            <a href="/student/skills?world=@item.CategoryId" class="@(item.CategoryId == world.CategoryId ? "active" : "")" style="--world:@item.Color">
+                @item.WorldName <small class="muted">@item.SkillsMastered/@item.SkillCount</small>
+            </a>
+        }
+    </nav>
+
+    <div class="tree-layout page-enter" style="--world:@world.Color">
+        <section aria-label="Skill tree of @world.WorldName">
+            <div class="tree">
+                <div class="tree-grid" style="--cols:@Columns.Count">
+                    <div class="tree-head"><span></span>@foreach (var column in Columns) { <span>@column.Name</span> }</div>
+                    <div style="position:relative">
+                        <svg class="tree-edges" viewBox="0 0 100 @(Rows.Count * RowHeight)" preserveAspectRatio="none" aria-hidden="true" style="height:@(Rows.Count * RowHeight)px">
+                            @foreach (var edge in Edges)
+                            {
+                                <path class="@(edge.Met ? "met" : "")" d="@edge.Path" vector-effect="non-scaling-stroke" />
+                            }
+                        </svg>
+                        @foreach (var zone in Rows)
+                        {
+                            <div class="tree-row">
+                                <div class="zone-label">
+                                    <Landmark Kind="@zone.Landmark" Accent="@world.Color" Theme="@world.Theme" Size="40" />
+                                    <span>@zone.ZoneName</span>
+                                </div>
+                                @foreach (var column in Columns)
+                                {
+                                    var node = zone.Skills.FirstOrDefault(s => s.LevelNumber == column.Number);
+                                    <div class="tree-cell">
+                                        @if (node is not null)
+                                        {
+                                            <button type="button" class="skill-node @node.Status.ToString().ToLowerInvariant() @(node.Id == SelectedId ? "selected" : "")"
+                                                    aria-pressed="@(node.Id == SelectedId ? "true" : "false")"
+                                                    aria-label="@node.Name: @SkillMasteryRules.Label(node.Status), @node.MasteryPercent% mastery"
+                                                    @onclick="() => SelectedId = node.Id">
+                                                <span class="orb">
+                                                    @if (node.Unlocked)
+                                                    {
+                                                        <MasteryRing Percent="node.MasteryPercent" Color="@world.Color" ShowText="false" />
+                                                    }
+                                                    <span class="icon" aria-hidden="true">@Icon(node.Status)</span>
+                                                </span>
+                                                <span class="name">@node.Name</span>
+                                                @if (node.Unlocked)
+                                                {
+                                                    <small class="muted" style="font-weight:800">@node.MasteryPercent%</small>
+                                                }
+                                            </button>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="tree-legend">
+                    @foreach (var status in Enum.GetValues<SkillStatus>())
+                    {
+                        <span class="status-chip @status.ToString().ToLowerInvariant()">@Icon(status) @SkillMasteryRules.Label(status)</span>
+                    }
+                </div>
+            </div>
+
+            @* Small screens: the same tree as a list, zone by zone. *@
+            <div class="tree-list">
+                @foreach (var zone in Rows)
+                {
+                    <section class="eq-card">
+                        <h3 style="display:flex;align-items:center;gap:.5rem"><Landmark Kind="@zone.Landmark" Accent="@world.Color" Theme="@world.Theme" Size="40" /> @zone.ZoneName</h3>
+                        <div class="mission-list">
+                            @foreach (var item in zone.Skills)
+                            {
+                                <button type="button" class="mission @(item.Unlocked ? "" : "locked")" style="text-align:left;font:inherit;cursor:pointer" @onclick="() => SelectedId = item.Id">
+                                    <MasteryRing Percent="item.MasteryPercent" Color="@world.Color" Size="42" />
+                                    <div><h4>@item.Name</h4><small>@item.LevelName · @SkillMasteryRules.Label(item.Status)</small></div>
+                                    <span aria-hidden="true">@Icon(item.Status)</span>
+                                </button>
+                            }
+                        </div>
+                    </section>
+                }
+            </div>
+        </section>
+
+        <aside class="zone-panel skill-panel">
+            @if (Selected is { } skill)
+            {
+                <section class="eq-card" aria-live="polite">
+                    <div style="display:flex;gap:.9rem;align-items:center">
+                        <MasteryRing Percent="skill.MasteryPercent" Color="@world.Color" Size="72" />
+                        <div>
+                            <span class="eyebrow">@skill.ZoneName · @skill.LevelName</span>
+                            <h2 style="margin:0">@skill.Name</h2>
+                            <span class="status-chip @skill.Status.ToString().ToLowerInvariant()">@Icon(skill.Status) @SkillMasteryRules.Label(skill.Status)</span>
+                        </div>
+                    </div>
+                    <p class="muted" style="margin:.75rem 0 0">@skill.Description</p>
+
+                    <dl>
+                        <dt>Mastery</dt><dd>@skill.MasteryPercent% <small class="muted">(mastered at @skill.MasteryThreshold%)</small></dd>
+                        <dt>Answers</dt><dd>@skill.Mastery.CorrectAttempts correct / @skill.Mastery.Attempts</dd>
+                        <dt>Recent accuracy</dt><dd>@((int)Math.Round(skill.Mastery.RecentAccuracy * 100))%</dd>
+                        <dt>Questions covered</dt><dd>@skill.Mastery.DistinctQuestions / @(skill.Mastery.RequiredQuestions == 0 ? Math.Min(Settings.MasteryMinimumQuestions, Math.Max(1, skill.QuestionsAvailable)) : skill.Mastery.RequiredQuestions) needed</dd>
+                        <dt>Best mission</dt><dd><Stars Count="skill.Stars" Small="true" /></dd>
+                        @if (skill.MasteredAt is { } at)
+                        {
+                            <dt>Mastered on</dt><dd>@at.ToLocalTime().ToString("MMM d, yyyy")</dd>
+                        }
+                    </dl>
+
+                    @if (skill.PrerequisiteIds.Count > 0)
+                    {
+                        <h3 class="small muted" style="text-transform:uppercase;letter-spacing:.08em;margin:.5rem 0 .3rem">Requires</h3>
+                        <ul class="req-list">
+                            @foreach (var id in skill.PrerequisiteIds)
+                            {
+                                var prerequisite = Snapshot.Skill(id);
+                                if (prerequisite is null) continue;
+                                <li class="@(prerequisite.Mastered ? "ok" : "ko")">
+                                    <span aria-hidden="true">@(prerequisite.Mastered ? "✅" : "⬜")</span>
+                                    <button type="button" class="btn-eq ghost sm" style="padding:.1rem .3rem" @onclick="() => Select(prerequisite)">@prerequisite.Name</button>
+                                    <small class="muted">@prerequisite.MasteryPercent%</small>
+                                </li>
+                            }
+                        </ul>
+                    }
+
+                    @{ var unlocks = Snapshot.Skills.Where(s => s.PrerequisiteIds.Contains(skill.Id)).ToList(); }
+                    @if (unlocks.Count > 0)
+                    {
+                        <h3 class="small muted" style="text-transform:uppercase;letter-spacing:.08em;margin:.75rem 0 .3rem">Opens the way to</h3>
+                        <div style="display:flex;flex-wrap:wrap;gap:.35rem">
+                            @foreach (var next in unlocks)
+                            {
+                                <button type="button" class="chip" style="border:0;cursor:pointer" @onclick="() => Select(next)">@next.Name · @next.ZoneName</button>
+                            }
+                        </div>
+                    }
+
+                    <div style="margin-top:1rem">
+                        @if (skill.Unlocked && skill.QuestionsAvailable > 0)
+                        {
+                            <a class="btn-eq block" href="@skill.MissionUrl">🎯 @(skill.Mastered ? "Practise again" : skill.Mastery.Attempts == 0 ? "Start the mission" : "Continue the mission")</a>
+                        }
+                        else if (!skill.Unlocked)
+                        {
+                            <div class="lock-note"><span aria-hidden="true">🔒</span><span>Master @string.Join(", ", skill.MissingPrerequisites) to unlock this skill@(skill.MissingPrerequisites.Count == 0 ? " (the zone needs a higher player level)" : "").</span></div>
+                        }
+                        else
+                        {
+                            <div class="lock-note">This skill has no questions yet.</div>
+                        }
+                    </div>
+
+                    <p class="rule-note">
+                        <strong>How mastery is calculated:</strong> your last @Settings.MasteryWindow answers count, recent ones weighing more,
+                        multiplied by how many different questions you have answered (at least @Settings.MasteryMinimumQuestions).
+                        One lucky answer is never enough — mastery is real progress. Once mastered, a skill stays mastered.
+                    </p>
+                </section>
+            }
+        </aside>
+    </div>
+}
+
+@code {
+    [SupplyParameterFromQuery(Name = "world")] public int? WorldQuery { get; set; }
+    [SupplyParameterFromQuery(Name = "skill")] public int? SkillQuery { get; set; }
+
+    private const int RowHeight = 118;
+
+    private AdventureSnapshot? Snapshot;
+    private WorldView? World;
+    private int? SelectedId;
+    private bool Loading = true;
+
+    private SkillView? Selected => SelectedId is { } id ? Snapshot?.Skill(id) : null;
+    private IReadOnlyList<ZoneView> Rows => World?.Zones.Where(z => z.Skills.Count > 0).ToList() ?? new List<ZoneView>();
+    private IReadOnlyList<(int Number, string Name)> Columns =>
+        World?.Skills.Select(s => (s.LevelNumber, s.LevelName)).Distinct().OrderBy(c => c.LevelNumber).ToList() ?? new List<(int, string)>();
+
+    private sealed record Edge(string Path, bool Met);
+
+    private IEnumerable<Edge> Edges
+    {
+        get
+        {
+            var rows = Rows;
+            var columns = Columns;
+            if (rows.Count == 0 || columns.Count == 0) yield break;
+
+            (double X, double Y)? Center(SkillView skill)
+            {
+                var row = rows.ToList().FindIndex(z => z.TopicId == skill.TopicId);
+                var col = columns.ToList().FindIndex(c => c.Number == skill.LevelNumber);
+                if (row < 0 || col < 0) return null;
+                return ((col + 0.5) / columns.Count * 100, row * RowHeight + 44);
+            }
+
+            foreach (var skill in rows.SelectMany(z => z.Skills))
+            {
+                foreach (var id in skill.PrerequisiteIds)
+                {
+                    if (Snapshot!.Skill(id) is not { } prerequisite || Center(prerequisite) is not { } from || Center(skill) is not { } to) continue;
+                    var mid = (from.X + to.X) / 2;
+                    yield return new Edge(
+                        FormattableString.Invariant($"M{from.X},{from.Y} C{mid},{from.Y} {mid},{to.Y} {to.X},{to.Y}"),
+                        prerequisite.Mastered);
+                }
+            }
+        }
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        Loading = true;
+        try
+        {
+            Snapshot = await Progression.GetSnapshotAsync(await CurrentUser.RequireUserIdAsync());
+            var worlds = Snapshot.Worlds.Where(w => w.SkillCount > 0).ToList();
+            World = worlds.FirstOrDefault(w => w.CategoryId == WorldQuery)
+                    ?? (SkillQuery is { } s ? worlds.FirstOrDefault(w => w.Skills.Any(k => k.Id == s)) : null)
+                    ?? worlds.FirstOrDefault();
+            SelectedId = World?.Skills.FirstOrDefault(k => k.Id == SkillQuery)?.Id
+                         ?? World?.Skills.Where(k => k.Status is SkillStatus.Learning or SkillStatus.Practicing).OrderByDescending(k => k.MasteryPercent).FirstOrDefault()?.Id
+                         ?? World?.Skills.FirstOrDefault(k => k.Status == SkillStatus.NotStarted)?.Id
+                         ?? World?.Skills.FirstOrDefault()?.Id;
+        }
+        catch (Exception)
+        {
+            Snapshot = null;
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+
+    private void Select(SkillView skill)
+    {
+        if (World?.Skills.Any(k => k.Id == skill.Id) == true)
+        {
+            SelectedId = skill.Id;
+        }
+        else
+        {
+            Navigation.NavigateTo($"/student/skills?skill={skill.Id}");
+        }
+    }
+
+    private static string Icon(SkillStatus status) => status switch
+    {
+        SkillStatus.Locked => "🔒",
+        SkillStatus.NotStarted => "🌱",
+        SkillStatus.Learning => "📖",
+        SkillStatus.Practicing => "⚡",
+        SkillStatus.Mastered => "🏆",
+        _ => "•"
+    };
+}

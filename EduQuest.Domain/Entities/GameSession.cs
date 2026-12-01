@@ -1,8 +1,18 @@
 namespace EduQuest.Domain.Entities;
 
+public enum GameMode
+{
+    /// <summary>A regular game (a mission when it targets a topic).</summary>
+    Mission = 0,
+    /// <summary>The question sequence of a boss battle (see <see cref="BossBattle"/>).</summary>
+    Boss = 1
+}
+
 public class GameSession
 {
     public int Id { get; set; }
+
+    public GameMode Mode { get; set; } = GameMode.Mission;
 
     // ASP.NET Core Identity user identifier
     public string PlayerId { get; set; } = string.Empty;

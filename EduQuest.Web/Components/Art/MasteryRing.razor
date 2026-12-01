@@ -1,0 +1,19 @@
+@* Circular mastery indicator; the percentage comes from SkillMasteryRules. *@
+<svg class="mastery-ring" viewBox="0 0 44 44" width="@Size" height="@Size" role="img" aria-label="@Percent% mastery">
+    <circle cx="22" cy="22" r="18" fill="none" stroke="var(--eq-border)" stroke-width="5" />
+    <circle cx="22" cy="22" r="18" fill="none" stroke="@Color" stroke-width="5" stroke-linecap="round"
+            stroke-dasharray="@Dasharray" transform="rotate(-90 22 22)" />
+    @if (ShowText)
+    {
+        <g><text x="22" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="var(--eq-text)">@Percent</text></g>
+    }
+</svg>
+
+@code {
+    [Parameter] public int Percent { get; set; }
+    [Parameter] public string Color { get; set; } = "var(--eq-primary)";
+    [Parameter] public string Size { get; set; } = "44";
+    [Parameter] public bool ShowText { get; set; } = true;
+
+    private string Dasharray => FormattableString.Invariant($"{Math.Clamp(Percent, 0, 100) / 100.0 * 113.1:0.##} 113.1");
+}

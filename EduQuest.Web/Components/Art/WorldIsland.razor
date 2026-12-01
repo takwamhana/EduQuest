@@ -1,0 +1,55 @@
+@* A world as an island of the realm map. The theme key comes from Category.Theme. *@
+<svg class="world-island" viewBox="0 0 240 170" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    @switch (Theme)
+    {
+        case "galaxy":
+            <circle cx="120" cy="80" r="74" fill="#231c5c" />
+            <circle cx="120" cy="80" r="74" fill="none" stroke="#7c6cf0" stroke-width="3" opacity=".6" />
+            @foreach (var (x, y, r) in new[] { (70, 40, 2.0), (160, 34, 1.6), (180, 96, 2.2), (60, 110, 1.4), (100, 30, 1.2), (140, 130, 1.8) })
+            {
+                <circle cx="@x" cy="@y" r="@r" fill="#fff" />
+            }
+            <circle cx="104" cy="82" r="30" fill="@Color" />
+            <ellipse cx="104" cy="84" rx="50" ry="11" fill="none" stroke="#ffd34d" stroke-width="4" transform="rotate(-16 104 84)" />
+            <circle cx="160" cy="62" r="12" fill="#ff7a59" /><circle cx="157" cy="58" r="3" fill="rgba(255,255,255,.35)" />
+            <path d="M150,118 l10,-24 10,24 -10,-6 Z" fill="#eef4ff" /><path d="M156,118 l4,10 4,-10 Z" fill="#ff9f40" />
+            break;
+        case "forest":
+            <path d="M24,120 Q28,64 120,56 Q214,62 218,120 Q170,150 120,150 Q70,150 24,120 Z" fill="#c9a27a" />
+            <path d="M30,114 Q36,68 120,62 Q206,68 212,114 Q168,138 120,138 Q72,138 30,114 Z" fill="#6fcf7f" />
+            @foreach (var (x, y, s) in new[] { (62, 96, 1.0), (88, 78, 1.25), (120, 70, 1.4), (152, 80, 1.2), (180, 98, 1.0), (104, 104, .9), (140, 108, .95) })
+            {
+                <g transform="translate(@x @y) scale(@s)">
+                    <rect x="-2.5" y="8" width="5" height="12" fill="#7a4e2a" />
+                    <polygon points="0,-22 -14,4 14,4" fill="#2f9e5b" /><polygon points="0,-12 -16,12 16,12" fill="#3cb46a" />
+                </g>
+            }
+            <path d="M40,118 Q90,112 118,126 Q150,140 200,120" stroke="#7cc8f8" stroke-width="6" fill="none" />
+            <circle cx="120" cy="54" r="7" fill="@Color" />
+            break;
+        case "island":
+            <ellipse cx="120" cy="126" rx="106" ry="26" fill="#7fd3f7" opacity=".55" />
+            <path d="M34,122 Q50,76 120,70 Q192,76 208,122 Q162,142 120,142 Q78,142 34,122 Z" fill="#f2d9a2" />
+            <path d="M84,118 L96,74 L144,74 L156,118 Z" fill="#e9c98f" /><path d="M98,74 L106,54 L134,54 L142,74 Z" fill="#f0d6a4" />
+            <rect x="110" y="40" width="20" height="14" fill="@Color" /><path d="M114,118 L114,100 Q120,94 126,100 L126,118 Z" fill="#4a3a7a" />
+            <rect x="56" y="70" width="4" height="46" fill="#8a5a2c" transform="rotate(-8 58 116)" />
+            <path d="M58,70 Q40,62 30,72 M58,70 Q50,52 36,52 M58,70 Q72,54 84,58 M58,70 Q78,66 84,78" stroke="#3cb46a" stroke-width="7" fill="none" stroke-linecap="round" />
+            <rect x="180" y="78" width="4" height="38" fill="#8a5a2c" transform="rotate(8 182 116)" />
+            <path d="M182,78 Q166,70 158,80 M182,78 Q196,64 206,70 M182,78 Q176,62 166,62" stroke="#3cb46a" stroke-width="6" fill="none" stroke-linecap="round" />
+            break;
+        default:
+            <path d="M24,118 Q30,70 120,62 Q210,70 216,118 Q168,148 120,148 Q72,148 24,118 Z" fill="#c9a27a" />
+            <path d="M30,112 Q38,74 120,68 Q202,74 210,112 Q166,136 120,136 Q74,136 30,112 Z" fill="#8edb8f" />
+            <rect x="96" y="58" width="48" height="46" fill="#f1ecff" /><rect x="86" y="42" width="16" height="62" fill="#e4dcff" /><rect x="138" y="42" width="16" height="62" fill="#e4dcff" />
+            <polygon points="84,44 94,18 104,44" fill="@Color" /><polygon points="136,44 146,18 156,44" fill="@Color" /><polygon points="108,58 120,34 132,58" fill="@Color" />
+            <path d="M112,104 L112,88 Q120,80 128,88 L128,104 Z" fill="#4a3a7a" /><path d="M120,34 L120,22 L132,26 L120,30" fill="#ffc145" />
+            <rect x="48" y="96" width="20" height="16" fill="#fff6e6" /><polygon points="45,98 58,86 71,98" fill="#ff7a59" />
+            <circle cx="180" cy="100" r="11" fill="#5cc777" /><circle cx="196" cy="108" r="8" fill="#4fae62" /><circle cx="64" cy="76" r="9" fill="#5cc777" />
+            break;
+    }
+</svg>
+
+@code {
+    [Parameter] public string Theme { get; set; } = "kingdom";
+    [Parameter] public string Color { get; set; } = "#7c5cff";
+}

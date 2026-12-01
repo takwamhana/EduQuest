@@ -1,0 +1,24 @@
+@* The fox with a speech bubble. Messages come from FoxMessages (rule-based, not AI). *@
+<div class="fox-says @Class" role="status">
+    <div class="fox-says-art">
+        <Fox Stage="@(Companion?.Stage ?? CompanionStage.LittleExplorer)" Hat="@Companion?.HatArt" Scarf="@Companion?.ScarfArt"
+             Effect="@Companion?.EffectArt" Fur="@Companion?.FurArt" Mood="@Mood" Size="@Size" Name="@Companion?.Name" />
+    </div>
+    <div class="fox-bubble">
+        @if (!string.IsNullOrEmpty(Companion?.Name))
+        {
+            <strong>@Companion.Name</strong>
+        }
+        <p>@Message</p>
+        @ChildContent
+    </div>
+</div>
+
+@code {
+    [Parameter] public CompanionView? Companion { get; set; }
+    [Parameter] public string Message { get; set; } = string.Empty;
+    [Parameter] public string Mood { get; set; } = "happy";
+    [Parameter] public string Size { get; set; } = "96";
+    [Parameter] public string? Class { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

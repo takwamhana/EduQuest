@@ -1,0 +1,60 @@
+@page "/boss/start/{BossId:int}"
+@layout Layout.GameLayout
+@attribute [Authorize(Roles = Roles.Student)]
+@inject ICurrentUserService CurrentUser
+@inject IBossService BossService
+@inject NavigationManager Navigation
+
+<PageTitle>Entering the boss lair — EduQuest</PageTitle>
+
+<div class="arena" style="text-align:center;padding:2.5rem 1rem">
+    @if (Error is null)
+    {
+        <Fox Stage="CompanionStage.BraveAdventurer" Mood="neutral" Size="120" />
+        <h1 style="color:#fff;font-size:1.4rem">Entering the boss lair…</h1>
+        <div class="eq-loading" style="justify-content:center;color:#fff">Preparing the battle</div>
+    }
+    else
+    {
+        <Fox Stage="CompanionStage.LittleExplorer" Mood="sad" Size="120" />
+        <h1 style="color:#fff;font-size:1.4rem">This battle can't start yet</h1>
+        <p style="max-width:520px;margin:0 auto 1rem">@Error</p>
+        <div class="btn-row" style="justify-content:center">
+            <a class="btn-eq light" href="/student/bosses">Back to the bosses</a>
+            <a class="btn-eq accent" href="/student/skills">Train my skills</a>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public int BossId { get; set; }
+
+    private string? Error;
+
+    // Only once the interactive circuit is connected, so prerendering never creates a battle.
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+
+        try
+        {
+            var result = await BossService.StartOrResumeAsync(await CurrentUser.RequireUserIdAsync(), BossId);
+            if (result.BattleId is { } battleId)
+            {
+                Navigation.NavigateTo($"/boss/{battleId}", replace: true);
+                return;
+            }
+
+            Error = result.ErrorMessage ?? "The battle could not be prepared.";
+        }
+        catch (Exception)
+        {
+            Error = "The battle could not be prepared. Please try again.";
+        }
+
+        StateHasChanged();
+    }
+}

@@ -1,0 +1,244 @@
+@page "/admin/accessories"
+@layout Layout.AdminLayout
+@attribute [Authorize(Roles = Roles.Admin)]
+@inject IAdventureAdminService AdminService
+
+<PageTitle>Fox rewards — EduQuest admin</PageTitle>
+
+<div class="page-header">
+    <div>
+        <span class="eyebrow">Rewards</span><h1>Fox accessories 🎁</h1>
+        <p>Cosmetic rewards for the fox companion. Each one is unlocked by a real achievement, checked server-side after every activity.</p>
+    </div>
+    <button type="button" class="btn-eq" @onclick="New">＋ New accessory</button>
+</div>
+
+@if (Message is not null)
+{
+    <div class="eq-alert @(MessageIsError ? "error" : "success")" role="status">@Message</div>
+}
+
+@if (Form is not null)
+{
+    <section class="eq-card" style="margin-bottom:1rem">
+        <h2>@(Form.Id == 0 ? "New accessory" : "Edit accessory")</h2>
+        <EditForm Model="Form" OnValidSubmit="SaveAsync" class="eq-form" FormName="accessory-form">
+            <DataAnnotationsValidator />
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:1rem;align-items:start">
+                <div class="eq-form">
+                    <div class="row-3">
+                        <div class="eq-field">
+                            <label for="acc-code">Code</label>
+                            <InputText id="acc-code" @bind-Value="Form.Code" maxlength="50" />
+                            <ValidationMessage For="() => Form.Code" />
+                        </div>
+                        <div class="eq-field">
+                            <label for="acc-name">Name</label>
+                            <InputText id="acc-name" @bind-Value="Form.Name" maxlength="100" />
+                            <ValidationMessage For="() => Form.Name" />
+                        </div>
+                        <div class="eq-field">
+                            <label for="acc-slot">Slot</label>
+                            <InputSelect id="acc-slot" @bind-Value="Form.Slot">
+                                @foreach (var slot in Enum.GetValues<AccessorySlot>())
+                                {
+                                    <option value="@slot">@slot</option>
+                                }
+                            </InputSelect>
+                        </div>
+                    </div>
+                    <div class="row-3">
+                        <div class="eq-field">
+                            <label for="acc-art">Drawing</label>
+                            <InputSelect id="acc-art" @bind-Value="Form.Art">
+                                @foreach (var art in AdventureArt.AccessoryArt)
+                                {
+                                    <option value="@art">@art</option>
+                                }
+                            </InputSelect>
+                        </div>
+                        <div class="eq-field">
+                            <label for="acc-criteria">Unlocked by</label>
+                            <InputSelect id="acc-criteria" @bind-Value="Form.UnlockCriteria">
+                                @foreach (var criteria in Enum.GetValues<AccessoryUnlock>())
+                                {
+                                    <option value="@criteria">@criteria</option>
+                                }
+                            </InputSelect>
+                        </div>
+                        <div class="eq-field">
+                            @if (Form.UnlockCriteria == AccessoryUnlock.SpecificBoss)
+                            {
+                                <label for="acc-boss">Boss to defeat</label>
+                                <InputSelect id="acc-boss" @bind-Value="Form.BossId">
+                                    <option value="">Choose a boss…</option>
+                                    @foreach (var boss in Bosses)
+                                    {
+                                        <option value="@boss.Id">@boss.Name</option>
+                                    }
+                                </InputSelect>
+                            }
+                            else
+                            {
+                                <label for="acc-threshold">Threshold</label>
+                                <InputNumber id="acc-threshold" @bind-Value="Form.Threshold" />
+                                <ValidationMessage For="() => Form.Threshold" />
+                            }
+                        </div>
+                    </div>
+                    <div class="eq-field">
+                        <label for="acc-desc">Description</label>
+                        <InputTextArea id="acc-desc" @bind-Value="Form.Description" maxlength="300" />
+                        <ValidationMessage For="() => Form.Description" />
+                    </div>
+                    <div class="row-2">
+                        <div class="eq-field">
+                            <label for="acc-order">Display order</label>
+                            <InputNumber id="acc-order" @bind-Value="Form.DisplayOrder" />
+                        </div>
+                        <label class="eq-check" style="align-self:end"><InputCheckbox @bind-Value="Form.IsActive" /> Active (can be unlocked)</label>
+                    </div>
+                </div>
+                <EduQuest.Web.Components.Art.Fox Stage="CompanionStage.BraveAdventurer" Size="150" Animated="false"
+                     Hat="@(Form.Slot == AccessorySlot.Hat ? Form.Art : null)" Scarf="@(Form.Slot == AccessorySlot.Scarf ? Form.Art : null)"
+                     Effect="@(Form.Slot == AccessorySlot.Effect ? Form.Art : null)" Fur="@(Form.Slot == AccessorySlot.Fur ? Form.Art : null)" />
+            </div>
+            <div class="btn-row">
+                <button type="submit" class="btn-eq" disabled="@Busy">Save</button>
+                <button type="button" class="btn-eq secondary" @onclick="() => Form = null">Cancel</button>
+            </div>
+        </EditForm>
+    </section>
+}
+
+@if (Loading)
+{
+    <div class="eq-loading">Loading accessories…</div>
+}
+else
+{
+    <div class="eq-card flush">
+        <div class="table-wrap">
+            <table class="eq-table">
+                <thead><tr><th>Accessory</th><th>Slot</th><th>Unlock condition</th><th>Owned by</th><th>Status</th><th class="text-right">Actions</th></tr></thead>
+                <tbody>
+                    @foreach (var item in Items)
+                    {
+                        <tr>
+                            <td><strong>@item.Name</strong> <small class="muted">@item.Code</small><div class="small muted">@item.Description</div></td>
+                            <td>@item.Slot</td>
+                            <td class="small">@(item.UnlockCriteria == AccessoryUnlock.SpecificBoss ? $"Defeat the {item.BossName}" : $"{item.UnlockCriteria} ≥ {item.Threshold}")</td>
+                            <td>@item.PlayersUnlocked</td>
+                            <td><span class="chip @(item.IsActive ? "success" : "neutral")">@(item.IsActive ? "Active" : "Inactive")</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button type="button" class="btn-eq secondary sm" @onclick="() => Edit(item)">Edit</button>
+                                    <button type="button" class="btn-eq danger soft sm" @onclick="() => PendingDelete = item">Delete</button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+<ConfirmDialog Visible="PendingDelete is not null"
+               Title="Delete this accessory?"
+               Message="@($"'{PendingDelete?.Name}' will be deleted. If students already own it, it is deactivated instead and they keep it.")"
+               ConfirmText="Delete"
+               Danger="true"
+               Busy="Busy"
+               OnConfirm="DeleteAsync"
+               OnCancel="() => PendingDelete = null" />
+
+@code {
+    private IReadOnlyList<AccessoryAdminItem> Items = Array.Empty<AccessoryAdminItem>();
+    private IReadOnlyList<BossAdminItem> Bosses = Array.Empty<BossAdminItem>();
+    private AccessoryEditModel? Form;
+    private AccessoryAdminItem? PendingDelete;
+    private bool Loading = true;
+    private bool Busy;
+    private string? Message;
+    private bool MessageIsError;
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        try
+        {
+            Items = await AdminService.GetAccessoriesAsync();
+            Bosses = await AdminService.GetBossesAsync();
+        }
+        catch (Exception)
+        {
+            Show("The accessories could not be loaded.", true);
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+
+    private void New() => Form = new AccessoryEditModel();
+
+    private void Edit(AccessoryAdminItem item) => Form = new AccessoryEditModel
+    {
+        Id = item.Id, Code = item.Code, Name = item.Name, Description = item.Description, Slot = item.Slot, Art = item.Art,
+        UnlockCriteria = item.UnlockCriteria, Threshold = item.Threshold, BossId = item.BossId, DisplayOrder = item.DisplayOrder, IsActive = item.IsActive
+    };
+
+    private async Task SaveAsync()
+    {
+        if (Form is null) return;
+        Busy = true;
+        try
+        {
+            await AdminService.SaveAccessoryAsync(Form);
+            Show($"Accessory '{Form.Name.Trim()}' saved.", false);
+            Form = null;
+            await LoadAsync();
+        }
+        catch (ArgumentException exception)
+        {
+            Show(exception.Message, true);
+        }
+        catch (Exception)
+        {
+            Show("The accessory could not be saved.", true);
+        }
+        finally
+        {
+            Busy = false;
+        }
+    }
+
+    private async Task DeleteAsync()
+    {
+        if (PendingDelete is null) return;
+        Busy = true;
+        try
+        {
+            var result = await AdminService.DeleteAccessoryAsync(PendingDelete.Id);
+            Show(result.Message, result.Outcome is DeleteOutcome.Blocked or DeleteOutcome.NotFound);
+            await LoadAsync();
+        }
+        catch (Exception)
+        {
+            Show("The accessory could not be deleted.", true);
+        }
+        finally
+        {
+            Busy = false;
+            PendingDelete = null;
+        }
+    }
+
+    private void Show(string message, bool isError)
+    {
+        Message = message;
+        MessageIsError = isError;
+    }
+}

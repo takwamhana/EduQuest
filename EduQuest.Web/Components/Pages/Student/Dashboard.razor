@@ -3,13 +3,14 @@
 @attribute [Authorize(Roles = Roles.Student)]
 @inject ICurrentUserService CurrentUser
 @inject IAnalyticsService AnalyticsService
-@inject ICategoryService CategoryService
+@inject IProgressionService Progression
+@inject ICompanionService CompanionService
 
-<PageTitle>Dashboard — EduQuest</PageTitle>
+<PageTitle>My camp — EduQuest</PageTitle>
 
 @if (Loading)
 {
-    <div class="eq-loading">Preparing your learning space…</div>
+    <div class="eq-loading">Lighting the campfire…</div>
 }
 else if (Error is not null)
 {
@@ -17,188 +18,231 @@ else if (Error is not null)
 }
 else
 {
-    <section class="hero-banner">
-        <div>
-            <span class="eyebrow">Your learning space ✨</span>
-            <h1>Hi, @Metrics.DisplayName! 👋</h1>
-            <p>@(Metrics.TotalGames == 0 ? "Ready for your first adventure? Pick a subject and play a short game." : "Welcome back. Here is where you stand and what to do next.")</p>
-
-            <div class="level-meter">
-                <div class="row">
-                    <span>Level @Metrics.Level · @Metrics.LevelTitle</span>
-                    <span>@Metrics.XpIntoLevel / @Metrics.XpForNextLevel XP</span>
+    <div class="page-enter">
+        <section class="hub-hero">
+            <div>
+                <span class="eyebrow">Every lesson is an adventure ✨</span>
+                <h1>Hi, @Metrics.DisplayName!</h1>
+                <div class="chips">
+                    <span>🎚️ Level @Metrics.Level · @Metrics.LevelTitle</span>
+                    <span>⭐ @Snapshot.TotalStars stars</span>
+                    <span>🔥 @Metrics.CurrentStreak-day streak</span>
+                    <span>🦊 @Fox.StageInfo.Name</span>
                 </div>
-                <ProgressBar Value="Metrics.XpIntoLevel" Max="Metrics.XpForNextLevel" Label="Progress to the next level" Large="true" />
-            </div>
-
-            <div class="btn-row">
-                <a class="btn-eq light" href="@PrimaryAction.Url">@PrimaryAction.Label →</a>
-                <a class="btn-eq accent" href="/revision">🔁 Revision Room@(Metrics.DueReviews > 0 ? $" ({Metrics.DueReviews} due)" : "")</a>
-            </div>
-        </div>
-        <div class="mascot" aria-hidden="true">🦊</div>
-    </section>
-
-    <section class="section eq-grid" aria-label="Overview statistics">
-        <StatTile Icon="🎮" Label="Games completed" Value="@Metrics.TotalGames.ToString()" />
-        <StatTile Icon="❓" Tone="blue" Label="Questions answered" Value="@Metrics.TotalQuestionsAnswered.ToString()" Hint="@($"{Metrics.CorrectAnswers} correct")" />
-        <StatTile Icon="🎯" Tone="green" Label="Success rate" Value="@(Metrics.TotalQuestionsAnswered == 0 ? "—" : $"{Metrics.SuccessRate}%")" />
-        <StatTile Icon="⭐" Tone="orange" Label="XP points" Value="@Metrics.XpPoints.ToString()" Hint="@($"Level {Metrics.Level}")" />
-        <StatTile Icon="🔥" Tone="pink" Label="Learning streak" Value="@($"{Metrics.CurrentStreak} day{(Metrics.CurrentStreak == 1 ? "" : "s")}")" Hint="@($"Best: {Metrics.LongestStreak}")" />
-        <StatTile Icon="🏆" Label="Badges earned" Value="@Metrics.EarnedBadges.ToString()" Hint="@($"{Metrics.QuestionsMastered} questions mastered")" />
-    </section>
-
-    <div class="section eq-grid two">
-        <section class="eq-card">
-            <div class="eq-card-header">
-                <div><span class="eyebrow">Recommended for you</span><h2>Next steps</h2></div>
-            </div>
-            <div class="stack">
-                @foreach (var rec in Metrics.Recommendations)
-                {
-                    <article class="rec-card">
-                        <div class="ico" aria-hidden="true">@rec.Icon</div>
-                        <div>
-                            <h3>@rec.Title</h3>
-                            <p>@rec.Message</p>
-                            <a class="btn-eq sm" href="@rec.ActionUrl">@rec.ActionLabel</a>
-                        </div>
-                    </article>
-                }
-            </div>
-        </section>
-
-        <section class="eq-card">
-            <div class="eq-card-header">
-                <div><span class="eyebrow">Today</span><h2>Daily quests</h2></div>
-                <span class="chip accent">@Metrics.DailyQuests.Count(q => q.Completed)/@Metrics.DailyQuests.Count done</span>
-            </div>
-            @foreach (var quest in Metrics.DailyQuests)
-            {
-                <div class="quest @(quest.Completed ? "done" : "")">
-                    <span class="ico" aria-hidden="true">@(quest.Completed ? "✅" : quest.Icon)</span>
-                    <div>
-                        <strong>@quest.Title</strong>
-                        <ProgressBar Value="quest.Progress" Max="quest.Target" Label="@quest.Title" Tone="@(quest.Completed ? "success" : "")" />
+                <div class="level-meter">
+                    <div class="row">
+                        <span>Next level</span>
+                        <span>@Metrics.XpIntoLevel / @Metrics.XpForNextLevel XP</span>
                     </div>
-                    <span class="chip @(quest.Completed ? "success" : "neutral")">@quest.Progress/@quest.Target · +@quest.XpReward XP</span>
+                    <ProgressBar Value="Metrics.XpIntoLevel" Max="Metrics.XpForNextLevel" Label="Progress to the next level" Large="true" />
                 </div>
-            }
-            <p class="small muted" style="margin:.75rem 0 0">Quests reset every day at midnight (UTC).</p>
+                <div class="btn-row" style="margin-top:1rem">
+                    <a class="btn-eq light" href="/student/worlds">🗺️ Open the map</a>
+                    <a class="btn-eq accent" href="/revision">🔁 Revision Room@(Metrics.DueReviews > 0 ? $" ({Metrics.DueReviews} due)" : "")</a>
+                </div>
+            </div>
+            <FoxSays Companion="Fox" Mood="happy" Size="150" Message="@Greeting" Class="on-dark">
+                <a class="btn-eq ghost sm" href="/student/companion" style="margin-top:.35rem">Visit @Fox.Name →</a>
+            </FoxSays>
         </section>
-    </div>
 
-    <section class="section">
-        <div class="page-header" style="margin-bottom:1rem">
-            <div><span class="eyebrow">Explore and learn</span><h2>Progress by subject</h2></div>
-            <a class="btn-eq secondary sm" href="/student/play">All subjects</a>
+        @if (Suggestions.FirstOrDefault() is { } main)
+        {
+            <section class="section main-mission" aria-label="Main mission">
+                @if (main.Skill is { } skill)
+                {
+                    <MasteryRing Percent="skill.MasteryPercent" Size="64" Color="var(--eq-coral)" />
+                }
+                else
+                {
+                    <span style="font-size:2.4rem" aria-hidden="true">🐉</span>
+                }
+                <div>
+                    <span class="eyebrow" style="color:var(--eq-coral)">Main mission</span>
+                    <h2>@main.Title</h2>
+                    <p class="muted" style="margin:0">@main.Message</p>
+                </div>
+                <a class="btn-eq lg accent" href="@main.Url">@main.ActionLabel →</a>
+            </section>
+        }
+
+        <div class="section eq-grid two">
+            <section class="eq-card">
+                <div class="eq-card-header">
+                    <div><span class="eyebrow">Chosen for you</span><h2>Recommended missions</h2></div>
+                </div>
+                @if (Suggestions.Count <= 1)
+                {
+                    <div class="eq-empty"><span class="emoji">🧭</span>Explore the map to discover new missions.</div>
+                }
+                @foreach (var suggestion in Suggestions.Skip(1))
+                {
+                    <div class="suggestion">
+                        <span style="font-size:1.6rem" aria-hidden="true">@SuggestionIcon(suggestion.Kind)</span>
+                        <div><h3>@suggestion.Title</h3><p>@suggestion.Message</p></div>
+                        <a class="btn-eq sm" href="@suggestion.Url">@suggestion.ActionLabel</a>
+                    </div>
+                }
+            </section>
+
+            <section class="eq-card">
+                <div class="eq-card-header">
+                    <div><span class="eyebrow">Today</span><h2>Daily quests</h2></div>
+                    <span class="chip accent">@Metrics.DailyQuests.Count(q => q.Completed)/@Metrics.DailyQuests.Count done</span>
+                </div>
+                @foreach (var quest in Metrics.DailyQuests)
+                {
+                    <div class="quest @(quest.Completed ? "done" : "")">
+                        <span class="ico" aria-hidden="true">@(quest.Completed ? "✅" : quest.Icon)</span>
+                        <div>
+                            <strong>@quest.Title</strong>
+                            <ProgressBar Value="quest.Progress" Max="quest.Target" Label="@quest.Title" Tone="@(quest.Completed ? "success" : "")" />
+                        </div>
+                        <span class="chip @(quest.Completed ? "success" : "neutral")">@quest.Progress/@quest.Target · +@quest.XpReward XP</span>
+                    </div>
+                }
+                <p class="small muted" style="margin:.75rem 0 0">Quests reset every day at midnight (UTC).</p>
+            </section>
         </div>
-        @if (Categories.Count == 0)
-        {
-            <div class="eq-empty"><span class="emoji">📚</span>No subjects are available yet.</div>
-        }
-        else
-        {
-            <div class="eq-grid">
-                @for (var i = 0; i < Categories.Count; i++)
-                {
-                    var category = Categories[i];
-                    <CategoryCard Category="category" Index="i" Progress="@Metrics.Categories.FirstOrDefault(c => c.CategoryId == category.Id)" />
-                }
-            </div>
-        }
-    </section>
 
-    <div class="section eq-grid two">
-        <section class="eq-card">
-            <div class="eq-card-header">
-                <div><span class="eyebrow">Learning analytics</span><h2>Performance by topic</h2></div>
+        <section class="section">
+            <div class="page-header" style="margin-bottom:1rem">
+                <div><span class="eyebrow">The realm</span><h2>World progress</h2></div>
+                <a class="btn-eq secondary sm" href="/student/worlds">World map</a>
             </div>
-
-            @if (Metrics.Topics.Count == 0)
-            {
-                <div class="eq-empty"><span class="emoji">📈</span>Play a few games and your topic-by-topic results will appear here.</div>
-            }
-            else
-            {
-                @if (Metrics.StrongestTopics.Count > 0)
+            <div class="world-progress-grid">
+                @foreach (var world in Snapshot.Worlds)
                 {
-                    <h3 class="small muted" style="text-transform:uppercase;letter-spacing:.08em">💪 Strongest topics</h3>
-                    @foreach (var topic in Metrics.StrongestTopics)
-                    {
-                        <TopicRow Topic="topic" />
-                    }
-                }
-                @if (Metrics.WeakestTopics.Count > 0)
-                {
-                    <h3 class="small muted" style="text-transform:uppercase;letter-spacing:.08em;margin-top:1rem">🎯 Needs attention</h3>
-                    @foreach (var topic in Metrics.WeakestTopics)
-                    {
-                        <TopicRow Topic="topic" />
-                    }
-                }
-                <details style="margin-top:1rem">
-                    <summary class="small" style="cursor:pointer;font-weight:800;color:var(--eq-primary-strong)">All topics (@Metrics.Topics.Count)</summary>
-                    @foreach (var topic in Metrics.Topics)
-                    {
-                        <TopicRow Topic="topic" />
-                    }
-                </details>
-                <p class="small muted" style="margin:.75rem 0 0">A topic is classified after @Settings.MinimumAnswersForTopicInsight answers: 90%+ mastered, 70–89% on track, 50–69% needs practice, below 50% needs review.</p>
-            }
-        </section>
-
-        <section class="eq-card">
-            <div class="eq-card-header">
-                <div><span class="eyebrow">Recent activity</span><h2>Your latest steps</h2></div>
-                <a class="btn-eq ghost sm" href="/student/history">History</a>
-            </div>
-            @if (Metrics.RecentActivity.Count == 0)
-            {
-                <div class="eq-empty"><span class="emoji">🗺️</span>Nothing yet. Your games and badges will show up here.</div>
-            }
-            else
-            {
-                @foreach (var activity in Metrics.RecentActivity)
-                {
-                    <a class="activity" href="@(activity.Url ?? "#")">
-                        <span class="ico" aria-hidden="true">@activity.Icon</span>
-                        <span>@activity.Description<small>@activity.When.ToLocalTime().ToString("MMM d, HH:mm")</small></span>
+                    <a class="world-mini" href="/student/worlds/@world.CategoryId" style="--world:@world.Color">
+                        <WorldIsland Theme="@world.Theme" Color="@world.Color" />
+                        <span>
+                            <strong>@world.WorldName</strong>
+                            <small>🗝️ @world.ZonesUnlocked/@world.Zones.Count zones · 🌳 @world.SkillsMastered/@world.SkillCount skills</small>
+                            <Stars Count="world.Stars" Max="world.MaxStars" Small="true" />
+                            <ProgressBar Value="world.MasteryPercent" Max="100" Label="@($"{world.WorldName} mastery")" />
+                        </span>
                     </a>
                 }
-            }
+            </div>
+        </section>
+
+        <div class="section eq-grid three">
+            <section class="eq-card">
+                <div class="eq-card-header">
+                    <div><span class="eyebrow">Skill tree</span><h2>Recently trained</h2></div>
+                    <a class="btn-eq ghost sm" href="/student/skills">Tree</a>
+                </div>
+                @if (RecentSkills.Count == 0)
+                {
+                    <div class="eq-empty"><span class="emoji">🌱</span>Play a mission and your skills will start growing here.</div>
+                }
+                @foreach (var skill in RecentSkills)
+                {
+                    <a class="reward-line" href="/student/skills?skill=@skill.Id">
+                        <MasteryRing Percent="skill.MasteryPercent" Size="38" />
+                        <span><strong>@skill.Name</strong><small>@skill.ZoneName · @SkillMasteryRules.Label(skill.Status)</small></span>
+                    </a>
+                }
+            </section>
+
+            <section class="eq-card">
+                <div class="eq-card-header">
+                    <div><span class="eyebrow">Challenges</span><h2>Bosses</h2></div>
+                    <a class="btn-eq ghost sm" href="/student/bosses">All</a>
+                </div>
+                @{ var bosses = Snapshot.Bosses.OrderByDescending(b => b.Unlocked && !b.Defeated).ThenBy(b => b.Defeated).Take(3).ToList(); }
+                @if (bosses.Count == 0)
+                {
+                    <div class="eq-empty"><span class="emoji">🐉</span>No bosses yet.</div>
+                }
+                @foreach (var boss in bosses)
+                {
+                    <a class="reward-line" href="/student/bosses#boss-@boss.Id">
+                        <BossArt Kind="@boss.Illustration" Color="@boss.Color" Size="44" Name="@boss.Name" State="@(boss.Defeated ? "defeated" : "")" />
+                        <span>
+                            <strong>@boss.Name</strong>
+                            <small>@(boss.Defeated ? "Defeated ⭐" + boss.BestStars : boss.Unlocked ? "Ready to challenge!" : $"🔒 {boss.UnmetConditions.FirstOrDefault()}")</small>
+                        </span>
+                    </a>
+                }
+            </section>
+
+            <section class="eq-card">
+                <div class="eq-card-header">
+                    <div><span class="eyebrow">Treasure chest</span><h2>Latest rewards</h2></div>
+                </div>
+                @if (Rewards.Count == 0)
+                {
+                    <div class="eq-empty"><span class="emoji">🎁</span>Your mastered skills, unlocked zones and won battles will appear here.</div>
+                }
+                @foreach (var reward in Rewards)
+                {
+                    <a class="reward-line" href="@(reward.Url ?? "#")">
+                        <span class="ico" aria-hidden="true">@reward.Icon</span>
+                        <span><strong>@reward.Title</strong><small>@reward.When.ToLocalTime().ToString("MMM d, HH:mm")</small></span>
+                    </a>
+                }
+            </section>
+        </div>
+
+        <section class="section eq-grid" aria-label="Learning statistics">
+            <StatTile Icon="🎮" Label="Missions completed" Value="@Snapshot.MissionsCompleted.ToString()" />
+            <StatTile Icon="🎯" Tone="green" Label="Success rate" Value="@(Metrics.TotalQuestionsAnswered == 0 ? "—" : $"{Metrics.SuccessRate}%")" Hint="@($"{Metrics.CorrectAnswers} correct answers")" />
+            <StatTile Icon="🌳" Tone="blue" Label="Skills mastered" Value="@Snapshot.SkillsMastered.ToString()" Hint="@($"of {Snapshot.Skills.Count()}")" />
+            <StatTile Icon="🏆" Tone="orange" Label="Badges" Value="@Metrics.EarnedBadges.ToString()" Hint="@($"{Metrics.QuestionsMastered} questions revised")" />
         </section>
     </div>
 }
 
 @code {
-    [Inject] private EduQuest.Application.Settings.LearningSettings Settings { get; set; } = null!;
-
     private StudentDashboardMetrics Metrics = new();
-    private IReadOnlyList<Category> Categories = Array.Empty<Category>();
+    private AdventureSnapshot Snapshot = new();
+    private CompanionView Fox = new();
+    private IReadOnlyList<MissionSuggestion> Suggestions = Array.Empty<MissionSuggestion>();
+    private IReadOnlyList<RewardEventView> Rewards = Array.Empty<RewardEventView>();
+    private IReadOnlyList<SkillView> RecentSkills = Array.Empty<SkillView>();
+    private string Greeting = string.Empty;
     private bool Loading = true;
     private string? Error;
-
-    private (string Label, string Url) PrimaryAction =>
-        Metrics.Recommendations.FirstOrDefault(r => r.Kind != RecommendationKind.Revision) is { } rec
-            ? (rec.ActionLabel, rec.ActionUrl)
-            : ("Choose a subject", "/student/play");
 
     protected override async Task OnInitializedAsync()
     {
         try
         {
+            // The scoped DbContext is not thread-safe: load sequentially.
             var playerId = await CurrentUser.RequireUserIdAsync();
-            Categories = await CategoryService.GetActiveCategoriesAsync();
+            Fox = await CompanionService.GetCompanionAsync(playerId);
             Metrics = await AnalyticsService.GetStudentMetricsAsync(playerId);
+            Snapshot = await Progression.GetSnapshotAsync(playerId);
+            Rewards = await Progression.GetRecentRewardsAsync(playerId, 6);
+            Suggestions = AdventureGuide.Suggest(Snapshot, 4);
+            RecentSkills = Snapshot.Skills.Where(s => s.LastPracticedAt is not null).OrderByDescending(s => s.LastPracticedAt).Take(4).ToList();
+
+            var context = new FoxContext(Metrics.DisplayName, Fox.Name, Count: Metrics.DailyQuests.Count(q => !q.Completed));
+            var seed = FoxMessages.DailySeed(playerId, DateTime.UtcNow);
+            Greeting = Metrics.TotalGames == 0
+                ? FoxMessages.Say(FoxMoment.FirstVisit, context, seed)
+                : Metrics.DailyQuests.Count > 0 && Metrics.DailyQuests.All(q => q.Completed)
+                    ? FoxMessages.Say(FoxMoment.AllDone, context, seed)
+                    : seed % 2 == 0
+                        ? FoxMessages.Say(FoxMoment.Greeting, context, seed / 2)
+                        : FoxMessages.Say(FoxMoment.DailyMissions, context, seed / 2);
         }
         catch (Exception)
         {
-            Error = "Your dashboard could not be loaded. Please refresh the page.";
+            Error = "Your camp could not be loaded. Please refresh the page.";
         }
         finally
         {
             Loading = false;
         }
     }
+
+    private static string SuggestionIcon(SuggestionKind kind) => kind switch
+    {
+        SuggestionKind.Boss => "🐉",
+        SuggestionKind.TrainWeakSkill => "🎯",
+        SuggestionKind.NewSkill => "🌱",
+        _ => "⚡"
+    };
 }

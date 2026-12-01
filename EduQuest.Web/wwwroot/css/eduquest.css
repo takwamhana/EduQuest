@@ -1,16 +1,16 @@
 /* =============================================================================================
    EduQuest design system
-   Identity: violet primary, deep navy navigation, warm orange accent, fox mascot.
+   Identity "Magical Adventure": magic violet, sky blue, turquoise, coral, golden yellow and warm off-white; the fox companion.
    ============================================================================================= */
 
 :root {
-    --eq-primary: #6f63f6;
-    --eq-primary-strong: #5a4df0;
-    --eq-primary-soft: #efedff;
-    --eq-primary-ink: #4337c9;
-    --eq-accent: #ff9f40;
-    --eq-accent-soft: #fff2e3;
-    --eq-accent-ink: #a55a12;
+    --eq-primary: #7055f5;
+    --eq-primary-strong: #5b3ee6;
+    --eq-primary-soft: #f0ebff;
+    --eq-primary-ink: #4429c4;
+    --eq-accent: #ff7a59;
+    --eq-accent-soft: #fff0ea;
+    --eq-accent-ink: #b2412a;
     --eq-success: #2c9d66;
     --eq-success-soft: #e6f7ee;
     --eq-danger: #d4475a;
@@ -19,16 +19,16 @@
     --eq-warning-soft: #fff6db;
     --eq-info-soft: #eaf3ff;
     --eq-info: #2f6fca;
-    --eq-navy: #25205b;
-    --eq-navy-deep: #17143f;
+    --eq-navy: #2a1f66;
+    --eq-navy-deep: #1a1245;
     --eq-navy-soft: #3a3275;
     --eq-text: #22213a;
     --eq-muted: #6e6b87;
     --eq-subtle: #9a97b0;
-    --eq-border: #e9e6f8;
+    --eq-border: #ebe5f7;
     --eq-surface: #ffffff;
-    --eq-surface-alt: #faf9ff;
-    --eq-bg: #f6f7ff;
+    --eq-surface-alt: #fbf8ff;
+    --eq-bg: #fbf7f2;
     --eq-radius-sm: 10px;
     --eq-radius: 16px;
     --eq-radius-lg: 24px;
@@ -36,6 +36,14 @@
     --eq-shadow-sm: 0 4px 14px rgba(40, 34, 90, 0.06);
     --eq-font: "Nunito", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
     --eq-sidebar-width: 264px;
+    --eq-sky: #38b6f5;
+    --eq-sky-soft: #e6f6ff;
+    --eq-teal: #1fb5a3;
+    --eq-teal-soft: #e3f8f4;
+    --eq-coral: #ff7a59;
+    --eq-gold: #ffc145;
+    --eq-gold-soft: #fff6dc;
+    --eq-gold-ink: #8a5a00;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

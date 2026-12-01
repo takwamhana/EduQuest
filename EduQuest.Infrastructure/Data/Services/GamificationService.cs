@@ -13,10 +13,47 @@ namespace EduQuest.Infrastructure.Data.Services;
 public class GamificationService : IGamificationService
 {
     private readonly EduQuestDbContext _context;
+    private readonly IProgressionService _progression;
 
-    public GamificationService(EduQuestDbContext context)
+    public GamificationService(EduQuestDbContext context, IProgressionService progression)
     {
         _context = context;
+        _progression = progression;
+    }
+
+    public async Task<RewardSummary> OnBossBattleCompletedAsync(string playerId, int battleId)
+    {
+        var progress = await GetOrCreateProgressAsync(playerId);
+        var summary = new RewardSummary { LevelBefore = XpRules.LevelForXp(progress.XpPoints) };
+
+        var battle = await _context.BossBattles.AsNoTracking()
+            .Include(item => item.Boss)
+            .FirstOrDefaultAsync(item => item.Id == battleId && item.PlayerId == playerId);
+
+        if (battle is null || battle.Outcome == BossBattleOutcome.InProgress)
+        {
+            summary.LevelAfter = summary.LevelBefore;
+            return summary;
+        }
+
+        // The first victory against a boss is recorded and rewarded once; later victories only improve the stars.
+        if (battle.Outcome == BossBattleOutcome.Victory
+            && await RewardLedger.AddRewardAsync(_context, playerId, RewardKind.BossDefeated, battle.BossId, $"Defeated the {battle.Boss.Name}"))
+        {
+            summary.DefeatedBoss = battle.Boss.Name;
+            await AddLedgerAsync(playerId, $"boss:{battle.BossId}", battle.Boss.XpReward, $"Boss defeated: {battle.Boss.Name}", summary);
+        }
+
+        await FinishActivityAsync(playerId, progress, summary);
+        return summary;
+    }
+
+    public async Task<RewardSummary> SyncProgressAsync(string playerId)
+    {
+        var progress = await GetOrCreateProgressAsync(playerId);
+        var summary = new RewardSummary { LevelBefore = XpRules.LevelForXp(progress.XpPoints) };
+        await ApplyProgressionAsync(playerId, progress, summary);
+        return summary;
     }
 
     public async Task<RewardSummary> OnGameCompletedAsync(string playerId, int sessionId)
@@ -200,14 +237,32 @@ public class GamificationService : IGamificationService
         await _context.SaveChangesAsync();
 
         await AwardQuestsAsync(playerId, today, summary);
-        await AwardBadgesAsync(playerId, progress.LongestStreak, summary);
+        await ApplyProgressionAsync(playerId, progress, summary);
+    }
 
+    /// <summary>
+    /// Skills and zones first (they grant XP and count for badges), then badges, then the XP balance,
+    /// and finally what depends on the final XP: fox evolution and accessories.
+    /// </summary>
+    private async Task ApplyProgressionAsync(string playerId, PlayerProgress progress, RewardSummary summary)
+    {
+        await _progression.ApplyLearningRewardsAsync(playerId, summary);
+        await AwardBadgesAsync(playerId, progress.LongestStreak, summary);
+        await RefreshBalanceAsync(playerId, progress);
+
+        await _progression.ApplyCompanionRewardsAsync(playerId, summary);
+        // Zones unlocked by the new level may have granted XP as well.
+        await RefreshBalanceAsync(playerId, progress);
+
+        summary.LevelAfter = progress.CurrentLevel;
+    }
+
+    private async Task RefreshBalanceAsync(string playerId, PlayerProgress progress)
+    {
         // The balance is always the sum of the ledger, so it can never drift from the recorded rewards.
         progress.XpPoints = await _context.XpTransactions.Where(item => item.PlayerId == playerId).SumAsync(item => item.Amount);
         progress.CurrentLevel = XpRules.LevelForXp(progress.XpPoints);
         await _context.SaveChangesAsync();
-
-        summary.LevelAfter = progress.CurrentLevel;
     }
 
     private async Task AwardQuestsAsync(string playerId, DateTime today, RewardSummary summary)
@@ -240,13 +295,8 @@ public class GamificationService : IGamificationService
         foreach (var badge in candidates.Where(badge => stats.ValueFor(badge) >= badge.Threshold))
         {
             _context.UserBadges.Add(new UserBadge { PlayerId = playerId, BadgeId = badge.Id, EarnedAt = DateTime.UtcNow });
-            try
+            if (!await RewardLedger.TrySaveAsync<UserBadge>(_context))
             {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateException)
-            {
-                DetachAdded<UserBadge>();
                 continue; // Awarded concurrently.
             }
 
@@ -307,55 +357,21 @@ public class GamificationService : IGamificationService
             CorrectAnswers = correctByCategory.Sum(row => row.Count),
             QuestionsMastered = await _context.QuestionReviews.CountAsync(review => review.PlayerId == playerId && review.IsMastered),
             RevisionsCompleted = await _context.RevisionAttempts.CountAsync(attempt => attempt.PlayerId == playerId && attempt.IsCorrect),
-            LongestStreak = longestStreak
+            LongestStreak = longestStreak,
+            Rewards = (await _context.PlayerRewards.AsNoTracking()
+                    .Where(reward => reward.PlayerId == playerId)
+                    .GroupBy(reward => reward.Kind)
+                    .Select(group => new { group.Key, Count = group.Count() })
+                    .ToListAsync())
+                .ToDictionary(row => row.Key, row => row.Count)
         };
     }
 
-    private async Task<bool> LedgerHasAsync(string playerId, string key) =>
-        await _context.XpTransactions.AnyAsync(item => item.PlayerId == playerId && item.SourceKey == key);
+    private Task<bool> LedgerHasAsync(string playerId, string key) => RewardLedger.HasXpAsync(_context, playerId, key);
 
     /// <summary>Adds a ledger entry unless one already exists for the key. Returns true when added.</summary>
-    private async Task<bool> AddLedgerAsync(string playerId, string key, int amount, string reason, RewardSummary summary)
-    {
-        if (await LedgerHasAsync(playerId, key))
-        {
-            return false;
-        }
-
-        _context.XpTransactions.Add(new XpTransaction
-        {
-            PlayerId = playerId,
-            SourceKey = key,
-            Amount = Math.Max(0, amount),
-            Reason = reason.Length > 200 ? reason[..200] : reason,
-            CreatedAt = DateTime.UtcNow
-        });
-
-        try
-        {
-            await _context.SaveChangesAsync();
-        }
-        catch (DbUpdateException)
-        {
-            DetachAdded<XpTransaction>();
-            return false; // The unique (PlayerId, SourceKey) index rejected a concurrent duplicate.
-        }
-
-        if (amount > 0)
-        {
-            summary.XpGained += amount;
-            summary.Reasons.Add($"+{amount} XP · {reason}");
-        }
-        return true;
-    }
-
-    private void DetachAdded<T>() where T : class
-    {
-        foreach (var entry in _context.ChangeTracker.Entries<T>().Where(entry => entry.State == EntityState.Added).ToList())
-        {
-            entry.State = EntityState.Detached;
-        }
-    }
+    private Task<bool> AddLedgerAsync(string playerId, string key, int amount, string reason, RewardSummary summary) =>
+        RewardLedger.AddXpAsync(_context, playerId, key, amount, reason, summary);
 
     private async Task<PlayerProgress> GetOrCreateProgressAsync(string playerId)
     {
@@ -386,9 +402,13 @@ public class GamificationService : IGamificationService
         public int LongestStreak { get; init; }
         public Dictionary<int, int> GamesByCategory { get; init; } = new();
         public Dictionary<int, int> CorrectByCategory { get; init; } = new();
+        public Dictionary<RewardKind, int> Rewards { get; init; } = new();
 
         public int ValueFor(Badge badge) => badge.Criteria switch
         {
+            BadgeCriteria.BossesDefeated => Rewards.GetValueOrDefault(RewardKind.BossDefeated),
+            BadgeCriteria.SkillsMastered => Rewards.GetValueOrDefault(RewardKind.SkillMastered),
+            BadgeCriteria.ZonesCompleted => Rewards.GetValueOrDefault(RewardKind.ZoneCompleted),
             BadgeCriteria.GamesCompleted => GamesCompleted,
             BadgeCriteria.PerfectGames => PerfectGames,
             BadgeCriteria.CategoryGamesCompleted => badge.CategoryId is { } id && GamesByCategory.TryGetValue(id, out var games) ? games : 0,

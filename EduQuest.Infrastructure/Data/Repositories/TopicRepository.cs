@@ -44,7 +44,12 @@ public class TopicRepository : GenericRepository<Topic>, ITopicRepository
                 topic.CategoryId,
                 topic.Category.Name,
                 topic.IsActive,
-                topic.Questions.Count))
+                topic.Questions.Count,
+                topic.ZoneName,
+                topic.Landmark,
+                topic.DisplayOrder,
+                topic.RequiredPlayerLevel,
+                topic.Skills.Count))
             .ToListAsync();
     }
 
@@ -58,5 +63,10 @@ public class TopicRepository : GenericRepository<Topic>, ITopicRepository
     public Task<int> CountQuestionsAsync(int topicId)
     {
         return _context.Questions.CountAsync(question => question.TopicId == topicId);
+    }
+
+    public Task<int> CountSkillsAsync(int topicId)
+    {
+        return _context.Skills.CountAsync(skill => skill.TopicId == topicId);
     }
 }

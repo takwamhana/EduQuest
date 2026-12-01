@@ -1,0 +1,298 @@
+@page "/admin/skills"
+@layout Layout.AdminLayout
+@attribute [Authorize(Roles = Roles.Admin)]
+@inject IAdventureAdminService AdminService
+@inject ICategoryService CategoryService
+@inject ITopicService TopicService
+@inject ILevelService LevelService
+
+<PageTitle>Skills — EduQuest admin</PageTitle>
+
+<div class="page-header">
+    <div>
+        <span class="eyebrow">Skill tree</span><h1>Skills 🌳</h1>
+        <p>A skill is one zone at one level: its questions are that zone's questions at that level. Prerequisites decide when a skill — and its zone — unlocks.</p>
+    </div>
+    <button type="button" class="btn-eq" @onclick="New" disabled="@(Topics.Count == 0)">＋ New skill</button>
+</div>
+
+@if (Message is not null)
+{
+    <div class="eq-alert @(MessageIsError ? "error" : "success")" role="status">@Message</div>
+}
+
+@if (Form is not null)
+{
+    <section class="eq-card" style="margin-bottom:1rem">
+        <h2>@(Form.Id == 0 ? "New skill" : "Edit skill")</h2>
+        <EditForm Model="Form" OnValidSubmit="SaveAsync" class="eq-form" FormName="skill-form">
+            <DataAnnotationsValidator />
+            <div class="row-2">
+                <div class="eq-field">
+                    <label for="skill-name">Name</label>
+                    <InputText id="skill-name" @bind-Value="Form.Name" maxlength="100" />
+                    <ValidationMessage For="() => Form.Name" />
+                </div>
+                <div class="eq-field">
+                    <label for="skill-threshold">Mastery threshold (%)</label>
+                    <InputNumber id="skill-threshold" @bind-Value="Form.MasteryThreshold" min="50" max="100" />
+                    <ValidationMessage For="() => Form.MasteryThreshold" />
+                </div>
+            </div>
+            <div class="row-2">
+                <div class="eq-field">
+                    <label for="skill-topic">Zone (topic)</label>
+                    <InputSelect id="skill-topic" @bind-Value="Form.TopicId">
+                        <option value="0">Choose a zone…</option>
+                        @foreach (var group in Topics.GroupBy(t => t.CategoryName))
+                        {
+                            <optgroup label="@group.Key">
+                                @foreach (var topic in group)
+                                {
+                                    <option value="@topic.Id">@(string.IsNullOrWhiteSpace(topic.ZoneName) ? topic.Name : topic.ZoneName) (@topic.Name)</option>
+                                }
+                            </optgroup>
+                        }
+                    </InputSelect>
+                    <ValidationMessage For="() => Form.TopicId" />
+                </div>
+                <div class="eq-field">
+                    <label for="skill-level">Level</label>
+                    <InputSelect id="skill-level" @bind-Value="Form.LevelId">
+                        <option value="0">Choose a level…</option>
+                        @foreach (var level in Levels)
+                        {
+                            <option value="@level.Id">@level.Name</option>
+                        }
+                    </InputSelect>
+                    <ValidationMessage For="() => Form.LevelId" />
+                </div>
+            </div>
+            <div class="eq-field">
+                <label for="skill-desc">What the student learns</label>
+                <InputTextArea id="skill-desc" @bind-Value="Form.Description" maxlength="500" />
+                <ValidationMessage For="() => Form.Description" />
+            </div>
+
+            <fieldset class="eq-field" style="border:1px solid var(--eq-border);border-radius:12px;padding:.75rem">
+                <legend class="eq-label" style="padding:0 .4rem">Prerequisites (must be mastered first)</legend>
+                @{ var candidates = Skills.Where(s => s.Id != Form.Id && (FormWorldId is null || s.CategoryId == FormWorldId)).ToList(); }
+                @if (candidates.Count == 0)
+                {
+                    <span class="hint">No other skill in this world yet: this skill will be open from the start.</span>
+                }
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.3rem .9rem">
+                    @foreach (var candidate in candidates)
+                    {
+                        <label class="eq-check">
+                            <input type="checkbox" checked="@Form.PrerequisiteIds.Contains(candidate.Id)" @onchange="e => TogglePrerequisite(candidate.Id, e)" />
+                            @candidate.Name <small class="muted">· @candidate.ZoneName L@(candidate.LevelNumber)</small>
+                        </label>
+                    }
+                </div>
+                <span class="hint">Loops are rejected (a skill can never end up requiring itself).</span>
+            </fieldset>
+
+            <label class="eq-check"><InputCheckbox @bind-Value="Form.IsActive" /> Active (shown in the tree and used for unlocking)</label>
+            <div class="btn-row">
+                <button type="submit" class="btn-eq" disabled="@Busy">Save</button>
+                <button type="button" class="btn-eq secondary" @onclick="() => Form = null">Cancel</button>
+            </div>
+        </EditForm>
+    </section>
+}
+
+<div class="toolbar" style="margin-bottom:1rem">
+    <div class="eq-field">
+        <label for="filter-world">World</label>
+        <select id="filter-world" value="@(FilterCategoryId?.ToString() ?? "")" @onchange="OnFilterChanged">
+            <option value="">All worlds</option>
+            @foreach (var category in Categories)
+            {
+                <option value="@category.Id">@category.DisplayWorldName</option>
+            }
+        </select>
+    </div>
+</div>
+
+@if (Loading)
+{
+    <div class="eq-loading">Loading skills…</div>
+}
+else if (Shown.Count == 0)
+{
+    <div class="eq-empty">No skills yet.</div>
+}
+else
+{
+    <div class="eq-card flush">
+        <div class="table-wrap">
+            <table class="eq-table">
+                <thead><tr><th>Skill</th><th>Zone · level</th><th>Requires</th><th>Questions</th><th>Mastered by</th><th>Status</th><th class="text-right">Actions</th></tr></thead>
+                <tbody>
+                    @foreach (var item in Shown)
+                    {
+                        <tr>
+                            <td><strong>@item.Name</strong><div class="small muted cell-text">@item.Description</div></td>
+                            <td>@item.ZoneName<div class="small muted">@item.WorldName · @item.LevelName · @item.MasteryThreshold%</div></td>
+                            <td class="small">@(item.PrerequisiteNames.Count == 0 ? "— (open)" : string.Join(", ", item.PrerequisiteNames))</td>
+                            <td><span class="chip @(item.QuestionCount >= 8 ? "success" : item.QuestionCount > 0 ? "warning" : "danger")">@item.QuestionCount</span></td>
+                            <td>@item.PlayersMastered</td>
+                            <td><span class="chip @(item.IsActive ? "success" : "neutral")">@(item.IsActive ? "Active" : "Inactive")</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button type="button" class="btn-eq secondary sm" @onclick="() => EditAsync(item.Id)">Edit</button>
+                                    <button type="button" class="btn-eq danger soft sm" @onclick="() => PendingDelete = item">Delete</button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <p class="small muted" style="margin-top:.5rem">Fewer than 8 questions: students can still master the skill, but with less variety.</p>
+}
+
+<ConfirmDialog Visible="PendingDelete is not null"
+               Title="Delete this skill?"
+               Message="@($"'{PendingDelete?.Name}' will be deleted. Skills required by other skills or used by bosses cannot be deleted; skills students already mastered are deactivated instead.")"
+               ConfirmText="Delete"
+               Danger="true"
+               Busy="Busy"
+               OnConfirm="DeleteAsync"
+               OnCancel="() => PendingDelete = null" />
+
+@code {
+    [SupplyParameterFromQuery(Name = "category")] public int? CategoryQuery { get; set; }
+
+    private IReadOnlyList<Category> Categories = Array.Empty<Category>();
+    private IReadOnlyList<TopicListItem> Topics = Array.Empty<TopicListItem>();
+    private IReadOnlyList<Level> Levels = Array.Empty<Level>();
+    private IReadOnlyList<SkillAdminItem> Skills = Array.Empty<SkillAdminItem>();
+    private int? FilterCategoryId;
+    private SkillEditModel? Form;
+    private SkillAdminItem? PendingDelete;
+    private bool Loading = true;
+    private bool Busy;
+    private string? Message;
+    private bool MessageIsError;
+
+    private IReadOnlyList<SkillAdminItem> Shown => Skills.Where(s => FilterCategoryId is null || s.CategoryId == FilterCategoryId).ToList();
+    private int? FormWorldId => Topics.FirstOrDefault(t => t.Id == Form?.TopicId)?.CategoryId;
+
+    protected override async Task OnInitializedAsync()
+    {
+        FilterCategoryId = CategoryQuery;
+        try
+        {
+            Categories = (await CategoryService.GetAllCategoriesAsync()).OrderBy(c => c.DisplayOrder).ThenBy(c => c.Name).ToList();
+            Topics = (await TopicService.GetTopicListAsync(null)).OrderBy(t => t.CategoryName).ThenBy(t => t.DisplayOrder).ToList();
+            Levels = (await LevelService.GetAllLevelsAsync()).OrderBy(l => l.LevelNumber).ToList();
+        }
+        catch (Exception)
+        {
+            Show("The worlds and zones could not be loaded.", true);
+        }
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        try
+        {
+            Skills = await AdminService.GetSkillsAsync(null);
+        }
+        catch (Exception)
+        {
+            Show("The skills could not be loaded.", true);
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+
+    private void OnFilterChanged(ChangeEventArgs args) =>
+        FilterCategoryId = int.TryParse(args.Value?.ToString(), out var id) ? id : null;
+
+    private void New() => Form = new SkillEditModel
+    {
+        TopicId = Topics.FirstOrDefault(t => FilterCategoryId is null || t.CategoryId == FilterCategoryId)?.Id ?? 0,
+        LevelId = Levels.FirstOrDefault()?.Id ?? 0
+    };
+
+    private async Task EditAsync(int id)
+    {
+        try
+        {
+            Form = await AdminService.GetSkillAsync(id);
+        }
+        catch (Exception)
+        {
+            Show("The skill could not be loaded.", true);
+        }
+    }
+
+    private void TogglePrerequisite(int id, ChangeEventArgs args)
+    {
+        if (Form is null) return;
+        if (args.Value is true) { if (!Form.PrerequisiteIds.Contains(id)) Form.PrerequisiteIds.Add(id); }
+        else Form.PrerequisiteIds.Remove(id);
+    }
+
+    private async Task SaveAsync()
+    {
+        if (Form is null) return;
+        Busy = true;
+        try
+        {
+            // Prerequisites outside the skill's world are not shown, so they are not kept either.
+            var world = FormWorldId;
+            Form.PrerequisiteIds = Form.PrerequisiteIds.Where(id => Skills.Any(s => s.Id == id && (world is null || s.CategoryId == world))).ToList();
+            await AdminService.SaveSkillAsync(Form);
+            Show($"Skill '{Form.Name.Trim()}' saved.", false);
+            Form = null;
+            await LoadAsync();
+        }
+        catch (ArgumentException exception)
+        {
+            Show(exception.Message, true);
+        }
+        catch (Exception)
+        {
+            Show("The skill could not be saved.", true);
+        }
+        finally
+        {
+            Busy = false;
+        }
+    }
+
+    private async Task DeleteAsync()
+    {
+        if (PendingDelete is null) return;
+        Busy = true;
+        try
+        {
+            var result = await AdminService.DeleteSkillAsync(PendingDelete.Id);
+            Show(result.Message, result.Outcome is DeleteOutcome.Blocked or DeleteOutcome.NotFound);
+            await LoadAsync();
+        }
+        catch (Exception)
+        {
+            Show("The skill could not be deleted.", true);
+        }
+        finally
+        {
+            Busy = false;
+            PendingDelete = null;
+        }
+    }
+
+    private void Show(string message, bool isError)
+    {
+        Message = message;
+        MessageIsError = isError;
+    }
+}

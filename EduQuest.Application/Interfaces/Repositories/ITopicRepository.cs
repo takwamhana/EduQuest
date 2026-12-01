@@ -15,4 +15,6 @@ public interface ITopicRepository : IGenericRepository<Topic>
     Task<bool> NameExistsAsync(int categoryId, string name, int? excludeTopicId = null);
 
     Task<int> CountQuestionsAsync(int topicId);
+
+    Task<int> CountSkillsAsync(int topicId);
 }

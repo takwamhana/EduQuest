@@ -60,7 +60,11 @@ public class TopicService : ITopicService
             Name = topic.Name.Trim(),
             Description = topic.Description?.Trim() ?? string.Empty,
             CategoryId = topic.CategoryId,
-            IsActive = topic.IsActive
+            IsActive = topic.IsActive,
+            ZoneName = topic.ZoneName?.Trim() ?? string.Empty,
+            Landmark = topic.Landmark,
+            DisplayOrder = topic.DisplayOrder,
+            RequiredPlayerLevel = topic.RequiredPlayerLevel
         };
 
         await _topicRepository.AddAsync(entity);
@@ -75,9 +79,9 @@ public class TopicService : ITopicService
         var entity = await _topicRepository.GetByIdAsync(topic.Id)
             ?? throw new KeyNotFoundException("Topic not found.");
 
-        if (entity.CategoryId != topic.CategoryId && await _topicRepository.CountQuestionsAsync(topic.Id) > 0)
+        if (entity.CategoryId != topic.CategoryId && (await _topicRepository.CountQuestionsAsync(topic.Id) > 0 || await _topicRepository.CountSkillsAsync(topic.Id) > 0))
         {
-            throw new ArgumentException("This topic has questions, so it cannot be moved to another category.");
+            throw new ArgumentException("This topic has questions or skills, so it cannot be moved to another category.");
         }
 
         await ValidateAsync(topic, topic.Id);
@@ -86,6 +90,10 @@ public class TopicService : ITopicService
         entity.Description = topic.Description?.Trim() ?? string.Empty;
         entity.CategoryId = topic.CategoryId;
         entity.IsActive = topic.IsActive;
+        entity.ZoneName = topic.ZoneName?.Trim() ?? string.Empty;
+        entity.Landmark = topic.Landmark;
+        entity.DisplayOrder = topic.DisplayOrder;
+        entity.RequiredPlayerLevel = topic.RequiredPlayerLevel;
         await _topicRepository.SaveChangesAsync();
     }
 
@@ -105,6 +113,12 @@ public class TopicService : ITopicService
                 "This topic still has questions. Deactivate it instead, or move or delete its questions first.");
         }
 
+        if (await _topicRepository.CountSkillsAsync(id) > 0)
+        {
+            return new DeleteResult(DeleteOutcome.Blocked,
+                "This zone still has skills in the skill tree. Delete or move its skills first, or deactivate the topic.");
+        }
+
         _topicRepository.Delete(topic);
         await _topicRepository.SaveChangesAsync();
         return new DeleteResult(DeleteOutcome.Deleted, $"Topic '{topic.Name}' deleted.");
@@ -118,6 +132,12 @@ public class TopicService : ITopicService
             throw new ArgumentException("Topic name is limited to 100 characters.");
         if ((topic.Description?.Length ?? 0) > 500)
             throw new ArgumentException("Description is limited to 500 characters.");
+        if ((topic.ZoneName?.Trim().Length ?? 0) > 100)
+            throw new ArgumentException("The zone name is limited to 100 characters.");
+        if (!AdventureArt.Landmarks.Contains(topic.Landmark))
+            throw new ArgumentException("Choose one of the available zone illustrations.");
+        if (topic.RequiredPlayerLevel is < 1 or > 50)
+            throw new ArgumentException("The required player level must be between 1 and 50.");
         if (await _categoryRepository.GetByIdAsync(topic.CategoryId) is null)
             throw new ArgumentException("Select a valid category.");
         if (await _topicRepository.NameExistsAsync(topic.CategoryId, topic.Name.Trim(), existingId))

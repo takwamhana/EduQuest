@@ -86,9 +86,11 @@ public sealed record DeleteResult(DeleteOutcome Outcome, string Message);
 
 public sealed record ImportReport(int CategoriesCreated, int TopicsCreated, int QuestionsImported, int QuestionsSkipped, IReadOnlyList<string> Errors);
 
-public sealed record TopicListItem(int Id, string Name, string Description, int CategoryId, string CategoryName, bool IsActive, int QuestionCount);
+public sealed record TopicListItem(int Id, string Name, string Description, int CategoryId, string CategoryName, bool IsActive, int QuestionCount,
+    string ZoneName = "", string Landmark = "village", int DisplayOrder = 0, int RequiredPlayerLevel = 1, int SkillCount = 0);
 
-public sealed record CategoryListItem(int Id, string Name, string Description, string Icon, bool IsActive, int TopicCount, int QuestionCount);
+public sealed record CategoryListItem(int Id, string Name, string Description, string Icon, bool IsActive, int TopicCount, int QuestionCount,
+    string WorldName = "", string Theme = "kingdom", string Color = "#7c5cff", int DisplayOrder = 0);
 
 public sealed record LevelListItem(int Id, string Name, int LevelNumber, int RequiredScore, int QuestionCount);
 
